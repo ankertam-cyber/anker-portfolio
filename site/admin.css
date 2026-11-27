@@ -19,3 +19,17 @@
 #remove-media-file-details{margin-top:14px}#remove-media-files{overflow-wrap:anywhere;font-size:11px}#remove-media-dialog .modal-actions{position:sticky;bottom:0;z-index:1;background:#111d2b;padding-top:12px}
 
 .project-select{display:flex;align-items:center;gap:11px}.project-folder-thumb,.project-folder-placeholder{flex:0 0 60px;width:60px;height:48px;border:1px solid #b7d0e130;border-radius:3px;object-fit:cover;background:#050c14}.project-folder-placeholder{display:grid;place-items:center;font-size:8px;color:#99adbd;letter-spacing:.09em}.project-folder-copy{min-width:0;display:block}.project-media-count{display:block;font-size:10px;color:#a7c1d1;margin-top:3px}.photo-upload-dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:24px 18px;margin:15px 0 13px;border:1px dashed #bedced66;border-radius:5px;background:#b6ddf505;cursor:pointer;text-align:center;box-shadow:inset 0 0 24px #b6ddf503}.photo-upload-dropzone strong{font-weight:500;font-size:14px}.photo-upload-dropzone:hover,.photo-upload-dropzone.drag-over{border-color:#c5e8ff;background:#b6ddf50c;box-shadow:0 0 18px #b6ddf51c}.photo-upload-dropzone .small{max-width:650px}.upload-status{white-space:pre-line}input[type=file]::file-selector-button{font:inherit;border:1px solid #b7d0e150;background:#182b3b;color:#edf3f7;border-radius:3px;padding:7px 10px;margin-right:12px;cursor:pointer}#project-dialog input[type=file]{padding:7px}#project-dialog textarea{min-height:90px}@media(max-width:760px){.project-folder-thumb,.project-folder-placeholder{flex-basis:52px;width:52px;height:44px}.photo-upload-dropzone{padding:22px 13px}.photo-upload-dropzone strong{font-size:13px}}
+
+/* Owner project controls: no drag required, including when a Cinema is selected. */
+.project-row{grid-template-columns:minmax(0,1fr);gap:0;padding:8px 0}
+.project-select{width:100%;overflow-wrap:anywhere}
+.row-moves{flex-direction:row;justify-content:flex-start;gap:6px;padding:0 10px 5px}
+.row-moves button{min-width:44px;min-height:36px;padding:4px 7px;font-size:12px;border:1px solid var(--line);touch-action:manipulation}
+.row-moves .visibility-toggle{margin-inline-start:auto;color:var(--ink)}
+#editor{scroll-margin-top:12px}
+@media(max-width:760px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .project-list{max-height:46vh;overscroll-behavior-y:contain}
+ .row-moves button{min-height:44px;min-width:54px}
+ .sidebar input,.sidebar select,.editor input,.editor select,.editor textarea{font-size:16px}
+}
