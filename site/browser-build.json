@@ -1,6 +1,6 @@
 {
-  "entry": "browser-app.6d920cf2a373.js",
-  "sha256": "6d920cf2a3736a73006337bc5177851e5037a834689b1b7712412f146d66b554",
+  "entry": "browser-app.95ed88bfa9cb.js",
+  "sha256": "95ed88bfa9cb193df0f4aa2cab120468d3a9505e39fde1a5932d814724b7b243",
   "modules": [
     "app.mjs",
     "video-delivery.mjs",

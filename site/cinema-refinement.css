@@ -1,0 +1,88 @@
+/* Fit the original 4:3 scene as one composition on phones; do not crop
+   the pencil, wrists, poodle or monitor to move the profile higher. */
+@media (max-width:760px) and (orientation:portrait){
+  .opening .hero-scene{
+    width:min(93vw,54svh);
+    max-width:none;
+    right:50%;
+    bottom:max(calc(68px + env(safe-area-inset-bottom,0px)),12svh);
+    transform:translateX(50%);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 93%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 12%,#000 93%,transparent 100%);
+  }
+}
+@media (max-width:760px) and (max-height:690px) and (orientation:portrait){
+  .opening .tagline-wrap{width:min(70vw,34svh);top:max(73px,12svh)}
+}
+
+/* The picture lives on a centered front-facing plane outside the turning
+   seat world. The frame fits the available 16:9 stage without cropping. */
+#seat-journey{
+  --pov-head:calc(58px + env(safe-area-inset-top,0px));
+  --pov-info-rail:calc(104px + env(safe-area-inset-bottom,0px));
+  --pov-show-rail:48px;
+  --pov-gutter:clamp(12px,1.8vw,32px);
+}
+#seat-journey .pov-screen-frame{
+  position:absolute;z-index:1;display:grid;place-items:center;
+  inset:var(--pov-head) max(var(--pov-gutter),env(safe-area-inset-right,0px))
+    calc(var(--pov-info-rail) + var(--pov-show-rail) + 6px)
+    max(var(--pov-gutter),env(safe-area-inset-left,0px));
+  container-type:size;pointer-events:none;
+}
+#seat-journey .pov-screen{
+  position:relative;inset:auto;
+  width:min(100%,calc((100dvh - var(--pov-head) - var(--pov-info-rail) - var(--pov-show-rail) - 6px) * 16 / 9));
+  width:min(100cqw,177.7778cqh);
+  height:auto;aspect-ratio:16/9;pointer-events:auto;
+  transform:translateY(var(--pov-arrival-lift,0px)) scale(var(--pov-arrival-scale,1));
+  border:1px solid #c0d5e2a6;border-radius:3px;
+  box-shadow:0 0 0 1px #1d3043,0 0 36px #79a8d92d,0 0 95px #629cdb27;
+  background:#020408;
+}
+#seat-journey .pov-screen-placeholder{padding:12px;font-size:14px}
+#seat-journey .pov-vignette{z-index:0}
+#seat-journey .pov-show-nav{inset:auto max(var(--pov-gutter),env(safe-area-inset-right,0px)) var(--pov-info-rail) max(var(--pov-gutter),env(safe-area-inset-left,0px));transform:none}
+#seat-journey .pov-show-nav button{min-height:44px}
+#seat-journey .pov-info{
+  height:var(--pov-info-rail);box-sizing:border-box;
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:minmax(0,1fr);
+  align-items:center;gap:12px;padding:8px 22px calc(8px + env(safe-area-inset-bottom,0px));
+}
+#seat-journey .pov-info>div:first-child{max-width:none;min-width:0}
+#seat-journey .pov-info .eyebrow,#seat-journey .pov-gesture-hint,#seat-journey .pov-synopsis{display:none}
+#seat-journey .pov-title{font-size:clamp(19px,2.1vw,32px);line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:wrap}
+#seat-journey .pov-actions{grid-column:auto;gap:4px 14px;justify-content:flex-end}
+#seat-journey .pov-sitting-label{bottom:calc(var(--pov-info-rail) + 9px)}
+@media(max-width:760px) and (orientation:portrait){
+  #seat-journey{--pov-gutter:5px;--pov-info-rail:calc(138px + env(safe-area-inset-bottom,0px));--pov-show-rail:48px}
+  #seat-journey .pov-show-nav{margin-inline:8px}
+  #seat-journey .pov-info{padding-inline:13px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) 44px;gap:2px 8px}
+  #seat-journey .pov-title{font-size:clamp(18px,5.3vw,26px)}
+  #seat-journey .pov-actions{grid-column:1/-1;justify-content:space-between;gap:5px}
+  #seat-journey .pov-image-label{display:none}
+  #seat-journey .pov-image-nav{gap:4px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #seat-journey{--pov-head:calc(49px + env(safe-area-inset-top,0px));--pov-info-rail:calc(55px + env(safe-area-inset-bottom,0px));--pov-show-rail:0px}
+  #seat-journey .pov-show-nav{inset:var(--pov-head) max(7px,env(safe-area-inset-right,0px)) var(--pov-info-rail) max(7px,env(safe-area-inset-left,0px));align-items:center}
+  #seat-journey .pov-show-nav button>span:not([aria-hidden]){display:none}
+  #seat-journey .pov-show-nav button{width:44px;padding:0;justify-content:center}
+  #seat-journey .pov-screen-frame{--pov-gutter:56px}
+  #seat-journey .pov-info{padding-inline:14px;gap:6px}
+  #seat-journey .pov-title{font-size:17px}
+  #seat-journey .pov-actions{gap:6px}
+  #seat-journey .pov-actions button{font-size:8px}
+  #seat-journey .pov-image-label{display:none}
+}
+
+/* Match the slight screen tilt to the seat camera during the head turn.
+   The large frame remains front-facing and unchanged at rest. */
+#seat-journey .pov-screen{
+  transform:perspective(1050px) translate3d(var(--pov-turn-x,0px),var(--pov-arrival-lift,0px),0)
+    rotateY(var(--pov-turn-yaw,0rad)) scale(var(--pov-arrival-scale,1)) scale(var(--pov-turn-scale,1));
+}
+@media (max-width:760px){
+  #seat-journey .pov-screen{transform:perspective(560px) translate3d(var(--pov-turn-x,0px),var(--pov-arrival-lift,0px),0)
+    rotateY(var(--pov-turn-yaw,0rad)) scale(var(--pov-arrival-scale,1)) scale(var(--pov-turn-scale,1));}
+}

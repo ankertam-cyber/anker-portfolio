@@ -4,13 +4,13 @@ const ease=(start,end,value)=>{const t=clamp((value-start)/(end-start));return t
 export function openingFrame(progress,motion=true){
   const p=clamp(Number.isFinite(progress)?progress:0);
   if(!motion)return {curtain:0,hero:1,heroLift:0,reveal:0,revealLift:0,stage:1,cinema:1,title:1,titleLift:0,screen:1,screenLift:0,screenScale:1,projection:0};
-  const hero=1-ease(.02,.24,p),screen=ease(.62,1,p),title=ease(.60,.88,p);
+  const hero=1-ease(.06,.30,p),screen=ease(.57,1,p),title=ease(.55,.85,p);
   return {
-    curtain:ease(.02,.50,p),hero,heroLift:-16*(1-hero),
-    reveal:ease(.10,.30,p)*(1-ease(.54,.78,p)),
+    curtain:ease(.045,.49,p),hero,heroLift:-16*(1-hero),
+    reveal:ease(.16,.36,p)*(1-ease(.54,.78,p)),
     revealLift:18*(1-ease(.10,.30,p))-64*ease(.54,.78,p),
-    stage:1-ease(.76,1,p),cinema:ease(.50,.96,p),
-    title,titleLift:28*(1-title),screen,screenLift:60*(1-screen),screenScale:.94+.06*screen,
+    stage:1-ease(.76,1,p),cinema:ease(.47,.92,p),
+    title,titleLift:20*(1-title),screen,screenLift:36*(1-screen),screenScale:.974+.026*screen,
     projection:Math.sin(screen*Math.PI)*.16
   };
 }

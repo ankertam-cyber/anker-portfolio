@@ -4,21 +4,21 @@ import {projectMedia} from './project-media.mjs';
 import {loadPortfolioImage} from './image-loader.mjs';
 import {projectStoryFor} from './project-stories.mjs';
 
-export const SEAT_JOURNEY_MS=2100;
-export const SEAT_TURN_MS=980;
+export const SEAT_JOURNEY_MS=1660;
+export const SEAT_TURN_MS=880;
 export function seatEntranceElapsed(start,now){return Math.min(SEAT_JOURNEY_MS,Math.max(0,now-start));}
 const clamp=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
 const blend=(a,b,t)=>a+(b-a)*t;
 const ease=t=>{const x=clamp(t);return x*x*(3-2*x);};
 export function headTurnFrame(progress,direction=1,motion=true){
   const p=motion?clamp(progress):1;
-  return {yaw:(direction<0?-1:1)*.48*Math.sin(Math.PI*p)**2,screenOpacity:p<.5?1-ease((p-.28)/.22):ease((p-.5)/.24),swap:p>=.5,done:p===1};
+  return {yaw:(direction<0?-1:1)*.34*Math.sin(Math.PI*p)**2,screenOpacity:p<.5?1-ease((p-.28)/.22):ease((p-.5)/.24),swap:p>=.5,done:p===1};
 }
 export function adjacentScreening(index,delta,count){return count>0?((index+Math.sign(delta))%count+count)%count:0;}
 // One camera path for every project: approach, sit, then lift the gaze to the screen.
 const CAMERA_STOPS=Object.freeze([
-  {at:0,y:-1400,z:2400,lookY:80,lookZ:800},
-  {at:.42,y:-100,z:1750,lookY:230,lookZ:1150},
+  {at:0,y:-990,z:2260,lookY:80,lookZ:800},
+  {at:.42,y:-100,z:1750,lookY:165,lookZ:1150},
   {at:.67,y:105,z:1610,lookY:-40,lookZ:180},
   {at:1,y:90,z:1560,lookY:-330,lookZ:0}
 ]);
@@ -75,13 +75,20 @@ export function mountSeatJourney(dialog,getMotion,{onGallery,onProject,onSelect,
     const width=viewport.clientWidth,height=viewport.clientHeight;
     const reserved=(info.offsetHeight||0)+(width<=760?68:20);
     const frame=seatCameraFrame(elapsed/SEAT_JOURNEY_MS,width,height,getMotion(),reserved);
-    const endpoint=seatCameraFrame(1,width,height,true,reserved),screenBottom=projectCinemaPoint({x:0,y:-48.75,z:0},endpoint,width,height).y;
-    dialog.style.setProperty('--pov-nav-top',`${screenBottom+14}px`);
     const change=turn?headTurnFrame(turn.elapsed/SEAT_TURN_MS,turn.direction,getMotion()):{yaw:0,screenOpacity:1};frame.yaw=change.yaw;
     viewport.style.perspective=`${frame.focal}px`;
     world.style.transform=`translateZ(${frame.focal}px) rotateY(${frame.yaw}rad) rotateX(${frame.angle}rad) translate3d(0,${-frame.y}px,${-frame.z}px)`;
     viewport.style.opacity=String(frame.opacity);
-    screen.style.opacity=String(change.screenOpacity);
+    const arrival=1-(1-frame.progress)**2;
+    screen.style.setProperty('--pov-arrival-scale',String(.82+.18*arrival));
+    screen.style.setProperty('--pov-arrival-lift',`${19*(1-arrival)}px`);
+    // Use the same head turn for the real seat world and the large screen.
+    // Width is read from layout, not its transformed bounding box.
+    const yaw=frame.yaw;
+    screen.style.setProperty('--pov-turn-x',`${-Math.sin(yaw)*screen.offsetWidth*.78}px`);
+    screen.style.setProperty('--pov-turn-yaw',`${yaw}rad`);
+    screen.style.setProperty('--pov-turn-scale',String(1-.13*Math.abs(Math.sin(yaw))));
+    screen.style.opacity=String(turn?.elapsed?(.22+.78*change.screenOpacity):1);
     for(const seat of seats)seat.node.style.visibility=projectCinemaPoint(seat,frame,width,height).depth < -100?'visible':'hidden';
     if(frame.settled&&!turn)settle();
   }
