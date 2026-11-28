@@ -53,3 +53,13 @@
  .media-select:where(input[type=checkbox]){width:32px;height:32px}
  dialog input:not([type=checkbox]):not([type=radio]),dialog select,dialog textarea{font-size:16px}
 }
+
+.draft-recovery{scroll-margin-top:16px;border:1px solid #ddb47772;border-radius:6px;background:#322b21;padding:14px;margin-bottom:12px}
+.draft-recovery h2{font-size:17px;font-weight:700;color:#ffe0a9}
+.draft-recovery p{font-size:13px;margin:5px 0 10px}
+.draft-recovery-actions{display:flex;flex-wrap:wrap;gap:6px}
+.draft-recovery-actions a{display:inline-flex;align-items:center;padding:6px 9px}
+.draft-recovery-actions button,.draft-recovery-actions a{min-height:44px}
+#mobile-recovery{display:inline-flex;align-items:center;padding-inline:5px;min-height:44px;font-size:14px}
+.saved-recovery{margin:0 0 14px}
+.saved-recovery .draft-recovery-actions{margin-top:8px}

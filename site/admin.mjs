@@ -12,6 +12,8 @@ import {ownerUploads,uploadedImageSource} from './upload-store.mjs';
 import {preparePhotoUpload} from './photo-upload.mjs';
 
 const $=id=>document.getElementById(id),SITE=new URL('../',location.href),PENDING_KEY='anker-portfolio-pending-v1';
+const RECOVERY_PREFIX=DRAFT_KEY+'-recovery-';
+let conflictSnapshot=null;
 const publisher=createGitHubPublisher();
 const videoPreview=mountAdminVideoPreview($('video-preview-dialog'),{site:SITE});
 const photoDuplicates=mountPhotoDuplicateManager($('duplicate-dialog'),{site:SITE,getProject:id=>projectById(id),getItems:(scope,id)=>{const names=new Map(currentEntries().map(p=>[p.id,p.title])),inventory=libraryInventory(entries,draft),bySource=new Map(inventory.map(item=>[item.src,item]));const items=scope==='project'?mediaForEditor(projectById(id)||{}):inventory.filter(item=>!item.removed);return items.map(item=>({...item,projectNames:(bySource.get(item.src)?.projectIds||[]).map(id=>names.get(id)).filter(Boolean)}));},onRemove:removeMedia});
@@ -36,6 +38,7 @@ function save(){
  catch{storageOK=false;$('draft-status').textContent='瀏覽器無法儲存草稿，請下載備份';notice('草稿未能儲存。請先下載備份，並檢查瀏覽器儲存空間。',true);}
  updateToolbar();
 }
+function setConflict(reason,original){if(!stale){conflictSnapshot=original??JSON.stringify({draft,baseline:canonical(published)});}stale=reason;}
 function updateToolbar(){
  const changed=canonical(draft)!==canonical(published);
  for(const id of ['export-draft','import-draft','reload-published','preview','add-project'])$(id).disabled=!ready||busy;
@@ -52,7 +55,11 @@ function updateToolbar(){
  $('mobile-save').disabled=!ready||busy||stale;
  $('mobile-publish').disabled=!ready||busy||stale;
  $('mobile-projects').disabled=!ready||busy;
- mobileFeedback(stale?'草稿版本唔同，請先到頁頂備份。':busy?'處理中…':!storageOK?'草稿未能儲存，請先下載備份。':changed?'草稿已儲存 · 尚未發佈':'未有待發佈改動',stale||!storageOK);
+ $('draft-recovery').hidden=!stale;
+ $('mobile-recovery').hidden=!stale;
+ $('resume-published').disabled=busy;
+ if(stale)$('draft-recovery-copy').textContent=stale==='other-tab'?'另一個分頁已儲存草稿。可以先重開後台讀返嗰份草稿，唔使清除資料。':stale==='invalid'?'原有草稿未能讀取。可以保留原始備份，再用正式版本繼續。':'呢份草稿用緊較舊嘅正式版本。可以先保留備份，再用最新正式版本繼續。';
+ mobileFeedback(stale?'作品暫停編輯 · 舊草稿仍保留':busy?'處理中…':!storageOK?'草稿未能儲存，請先下載備份。':changed?'草稿已儲存 · 尚未發佈':'未有待發佈改動',stale||!storageOK);
 }
 function mutate(action,{render=true,list=true}={}){
  if(busy||stale)return;const before=clone(draft);action();if(canonical(before)===canonical(draft))return;
@@ -240,12 +247,47 @@ function duplicate(p){const id='owner-'+crypto.randomUUID(),copy={id,title:p.tit
 function openMedia(){for(const id of ['media-url','media-label','media-poster'])$(id).value='';$('media-error').hidden=true;$('media-dialog').showModal();}
 $('media-submit').addEventListener('click',()=>{try{const kind=$('media-type').value,src=kind==='vimeo'?normalizeVimeoInput($('media-url').value):$('media-url').value.trim();const item={type:kind==='photo'||kind==='graphic'?'image':kind,mediaKind:kind==='graphic'?'graphic':kind==='photo'?'photo':'video',src,label:$('media-label').value.trim()};if($('media-poster').value.trim())item.poster=$('media-poster').value.trim();const media=orderedMedia([...mediaForEditor(projectById(selected)),item]);const candidate=clone(draft);candidate.overrides[selected]??={};candidate.overrides[selected].media=media;validateContent(candidate,entries);mutate(()=>{rememberLibrary(draft,[item]);restoreLibraryMedia(draft,[item.src]);patchProject(selected,'media',media);});$('media-dialog').close();}catch(error){$('media-error').textContent=error.message;$('media-error').hidden=false;}});
 function preview(){try{assertDraft();save();const url=new URL(SITE);url.searchParams.set('owner-preview','1');url.searchParams.set('draft',crypto.randomUUID());if(view==='profile')url.hash='about';else if(selected&&!projectById(selected)?.hidden)url.hash='project='+encodeURIComponent(selected);else url.hash='work';const opened=window.open(url.href,'anker-owner-preview');if(!opened)notice('瀏覽器阻止咗預覽視窗，請允許呢個網站開新視窗。',true);}catch(error){notice(error.message,true);}}
-function download(){const payload={format:'anker-portfolio-draft-v1',baseline:canonical(published),draft,savedAt:new Date().toISOString()},url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),link=node('a');link.href=url;link.download='anker-portfolio-draft-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function recoveryKeys(){
+ const found=[];try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(RECOVERY_PREFIX))found.push(key);}}catch{}return found.sort();
+}
+function showSavedRecovery(){
+ const keys=recoveryKeys().reverse();$('saved-recovery').hidden=!keys.length;
+ $('saved-recovery-list').replaceChildren(...keys.map((key,i)=>button('下載備份 '+(i+1)+' · '+key.slice(RECOVERY_PREFIX.length,RECOVERY_PREFIX.length+10),()=>{
+  try{const raw=localStorage.getItem(key);if(raw!==null)downloadRaw(raw);}catch{notice('未能讀取備份。原有資料未改動。',true);}
+ })));
+}
+function downloadRaw(raw){
+ let bytes=raw,ext='txt';
+ try{const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed)){bytes=JSON.stringify({format:'anker-portfolio-draft-v1',...parsed},null,2);ext='json';}}catch{}
+ const url=URL.createObjectURL(new Blob([bytes],{type:ext==='json'?'application/json':'text/plain'})),link=node('a');
+ link.href=url;link.download='anker-portfolio-draft-'+new Date().toISOString().slice(0,10)+'.'+ext;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+function download(){downloadRaw(stale&&conflictSnapshot!==null?conflictSnapshot:JSON.stringify({baseline:canonical(published),draft,savedAt:new Date().toISOString()}));}
+async function startFromPublished(){
+ if(!ready||busy||!await ask('會先喺呢個瀏覽器備份舊草稿，再用正式版本繼續編輯。唔會改公開網站，亦唔會刪除待上載相片。繼續？'))return;
+ busy=true;updateToolbar();
+ try{
+  const data=await readPublished();
+  const old=localStorage.getItem(DRAFT_KEY),stamp=new Date().toISOString();
+  const inMemory=stale?conflictSnapshot:JSON.stringify({baseline:canonical(published),draft});
+  const copies=new Set([old,inMemory].filter(value=>value!==null));
+  try{const a=JSON.parse(old),b=JSON.parse(inMemory);if(a?.baseline===b?.baseline&&canonical(a?.draft)===canonical(b?.draft))copies.delete(inMemory===old?null:inMemory);}catch{}
+  let n=0;
+  for(const raw of copies)localStorage.setItem(RECOVERY_PREFIX+stamp+'-'+crypto.randomUUID()+'-'+(++n),raw);
+  if(localStorage.getItem(DRAFT_KEY)!==old)throw Error('另一個分頁啱啱儲存咗草稿；未取代你原有資料。請重開後台再試。');
+  localStorage.setItem(DRAFT_KEY,JSON.stringify({baseline:canonical(data.content),draft:data.content,savedAt:stamp}));
+  entries=data.entries;published=data.content;draft=clone(published);stale=false;conflictSnapshot=null;storageOK=true;undo=[];redo=[];publisher.disconnect();
+  if(!projectById(selected))selected=currentEntries()[0]?.id||'';
+  renderView();showSavedRecovery();
+  notice('舊草稿已備份。你而家可以繼續編輯；正式網站未改動。');
+ }catch(error){notice('未能轉用正式版本，舊草稿仍保留。'+error.message,true);mobileFeedback('未能繼續，舊草稿仍保留。',true);}
+ finally{busy=false;updateToolbar();}
+}
 async function readPublished(){return readPublishedContent(SITE,{onStatus:copy=>{if(!ready)$('draft-status').textContent=copy;}});}
 async function initialize(){
- try{const data=await readPublished();try{await ownerUploads.restore();}catch{notice('待上載相片未能讀取，原有資料保留。請用一般瀏覽模式重新載入。',true);}entries=data.entries;published=data.content;draft=clone(published);let saved=null;try{saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}catch{notice('未能讀取舊草稿。舊資料未被覆寫；你可以先下載現有內容備份。',true);stale=true;}
-  if(saved?.draft){const restored=restoreOwnerDraft(saved,published,entries);draft=restored.draft;if(restored.state==='purged'){save();notice('已同步確認嘅永久刪除；其他未發佈草稿修改保留。');}else if(restored.state==='merged'){save();notice('已合併正式網站確認嘅重複相片清理；你未發佈嘅文字、排序同其他草稿修改保留。');}else if(restored.state==='refreshed'){save();notice('已讀取最新正式內容；原有草稿冇未發佈改動。');}else if(restored.state==='conflict'){stale=true;notice('內容已讀取，但呢份本機草稿係按較舊版本編輯。請先下載草稿備份，再撳「重新載入正式內容」，避免覆蓋較新更新。',true);}else if(restored.state==='restored')notice('已還原你上次喺呢個瀏覽器未發佈嘅草稿。');}
-  ready=true;selected=currentEntries()[0]?.id||'';renderView();$('office').dataset.loadState='ready';dispatchEvent(new Event('anker-admin-ready'));let pending=null;try{pending=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch{}if(pending?.sha)void monitorDeployment(pending);
+ try{const data=await readPublished();try{await ownerUploads.restore();}catch{notice('待上載相片未能讀取，原有資料保留。請用一般瀏覽模式重新載入。',true);}entries=data.entries;published=data.content;draft=clone(published);let saved=null,raw=null;try{raw=localStorage.getItem(DRAFT_KEY);saved=JSON.parse(raw||'null');}catch{setConflict('invalid',raw);}
+  if(saved?.draft)try{const restored=restoreOwnerDraft(saved,published,entries);draft=restored.draft;if(restored.state==='purged'){save();notice('已同步確認嘅永久刪除；其他未發佈草稿修改保留。');}else if(restored.state==='merged'){save();notice('已合併正式網站確認嘅重複相片清理；你未發佈嘅文字、排序同其他草稿修改保留。');}else if(restored.state==='refreshed'){save();notice('已讀取最新正式內容；原有草稿冇未發佈改動。');}else if(restored.state==='conflict'){setConflict('published',raw);}else if(restored.state==='restored')notice('已還原你上次喺呢個瀏覽器未發佈嘅草稿。');}catch{setConflict('invalid',raw);}
+  showSavedRecovery();ready=true;selected=currentEntries()[0]?.id||'';renderView();$('office').dataset.loadState='ready';dispatchEvent(new Event('anker-admin-ready'));let pending=null;try{pending=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch{}if(pending?.sha)void monitorDeployment(pending);
  }catch(error){loadError=true;updateToolbar();notice(error.message,true);$('draft-status').textContent='網站內容未能載入';$('office').dataset.loadState='error';$('office').setAttribute('aria-busy','false');dispatchEvent(new CustomEvent('anker-admin-error',{detail:error.message+'。原有草稿仍保留。'}));}
 }
 async function review(){
@@ -290,11 +332,13 @@ $('project-search').addEventListener('input',renderList);$('project-filter').add
 $('undo').addEventListener('click',()=>{if(!undo.length)return;redo.push(clone(draft));draft=undo.pop();save();renderView();});$('redo').addEventListener('click',()=>{if(!redo.length)return;undo.push(clone(draft));draft=redo.pop();save();renderView();});
 $('export-draft').addEventListener('click',download);$('import-draft').addEventListener('click',()=>$('draft-file').click());
 $('draft-file').addEventListener('change',async()=>{try{const file=$('draft-file').files[0];if(!file)return;if(file.size>1200000)throw Error('草稿備份檔案太大');const imported=JSON.parse(await file.text());if(imported.format!=='anker-portfolio-draft-v1')throw Error('唔係本網站嘅草稿備份');validateContent(imported.draft,entries);if(imported.baseline!==canonical(published))throw Error('呢份備份係較舊正式版本嘅草稿，請先核對版本，避免覆蓋較新內容');if(await ask('匯入備份會取代目前草稿。繼續？')){mutate(()=>draft=clone(imported.draft));renderView();notice('已匯入草稿備份，未發佈。');}}catch(error){notice(error.message,true);}finally{$('draft-file').value='';}});
-$('reload-published').addEventListener('click',async()=>{if(!await ask('重新載入會清除目前草稿修改。請先下載需要保留嘅草稿備份。繼續？'))return;try{const data=await readPublished();entries=data.entries;published=data.content;draft=clone(published);stale=false;undo=[];redo=[];publisher.disconnect();save();selected=currentEntries()[0]?.id||'';renderView();notice('已重新載入正式內容。');}catch(error){notice(error.message,true);}});
+$('reload-published').addEventListener('click',startFromPublished);
+$('resume-published').addEventListener('click',startFromPublished);
+$('download-stale').addEventListener('click',download);
 $('mobile-projects').addEventListener('click',()=>{if(view!=='projects'){view='projects';renderView();}$('section-tabs').scrollIntoView({block:'start'});$('section-tabs').focus({preventScroll:true});});
 $('mobile-save').addEventListener('click',()=>{if(!ready||busy||stale)return;save();if(storageOK)mobileFeedback('已儲存喺呢部手機，未公開。');});
 $('mobile-publish').addEventListener('click',review);
 $('preview').addEventListener('click',preview);$('review-preview').addEventListener('click',preview);$('publish-open').addEventListener('click',review);$('publish-confirm').addEventListener('click',()=>void publish());
-addEventListener('storage',event=>{if(event.key!==DRAFT_KEY||!ready||busy)return;try{const incoming=JSON.parse(event.newValue||'null');if(incoming?.baseline===canonical(published)&&canonical(incoming.draft)===canonical(draft))return;}catch{}stale=true;notice('另一個後台分頁更新咗草稿。為免互相覆蓋，呢個分頁已停止儲存；請先下載需要保留嘅備份，再重新整理。',true);updateToolbar();$('editor').inert=true;});
+addEventListener('storage',event=>{if(event.key!==DRAFT_KEY||!ready||busy)return;try{const incoming=JSON.parse(event.newValue||'null');if(incoming?.baseline===canonical(published)&&canonical(incoming.draft)===canonical(draft))return;}catch{}setConflict('other-tab');updateToolbar();});
 addEventListener('pagehide',()=>{publisher.disconnect();ownerUploads.release();});
 updateToolbar();void initialize();
