@@ -33,3 +33,23 @@
  .row-moves button{min-height:44px;min-width:54px}
  .sidebar input,.sidebar select,.editor input,.editor select,.editor textarea{font-size:16px}
 }
+
+/* Phone controls stay within reach without covering the media grid. */
+.mobile-office-bar{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}
+ html{scroll-padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}
+ .office-header{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+ .office-header,.page-heading{scroll-margin-top:env(safe-area-inset-top,0px)}
+ #section-tabs{scroll-margin-top:calc(10px + env(safe-area-inset-top,0px))}
+ .mobile-office-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:12;background:#101b28;border-top:1px solid #b7d0e155;box-shadow:0 -4px 24px #02060b66;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+ .mobile-office-actions{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px}
+ .mobile-office-actions button{width:100%;min-width:0;padding:5px 4px;font-size:13px}
+ .mobile-office-status{margin:0 0 5px;font-size:12px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+ .mobile-office-status.error{color:#f5bcb6}
+ .media-bulk-bar{position:static;z-index:auto;box-shadow:none}
+ :where(.header-actions,.toolbar,.workspace,.mobile-office-bar,dialog) button{min-height:44px;touch-action:manipulation}
+ .header-actions button,.media-controls button,.media-grid .media-controls button,.media-preview-play{min-height:44px;touch-action:manipulation}
+ .media-select:where(input[type=checkbox]){width:32px;height:32px}
+ dialog input:not([type=checkbox]):not([type=radio]),dialog select,dialog textarea{font-size:16px}
+}

@@ -28,6 +28,7 @@ function requireGitHub(){if(publisher.connected())return Promise.resolve(true);$
 function ask(copy){$('confirm-copy').textContent=copy;$('confirm-dialog').showModal();return new Promise(resolve=>confirmResolve=resolve);}
 function answer(value){$('confirm-dialog').close();const resolve=confirmResolve;confirmResolve=null;resolve?.(value);}
 $('confirm-cancel').addEventListener('click',()=>answer(false));$('confirm-accept').addEventListener('click',()=>answer(true));$('confirm-dialog').addEventListener('cancel',event=>{event.preventDefault();answer(false);});
+function mobileFeedback(copy,error=false){const status=$('mobile-status');if(status.textContent!==copy)status.textContent=copy;status.classList.toggle('error',error);}
 function notice(message,error=false){$('notice').hidden=!message;$('notice').textContent=message;$('notice').classList.toggle('error',error);}
 function button(copy,onClick,cls=''){const el=node('button',cls,copy);el.type='button';el.addEventListener('click',onClick);return el;}
 function save(){
@@ -47,6 +48,11 @@ function updateToolbar(){
  $('office').setAttribute('aria-busy',String(!ready||busy));
  $('connection-status').textContent=publisher.connected()?'GitHub 已連接':'GitHub 未連接';$('connection-status').classList.toggle('connected',publisher.connected());
  $('draft-status').textContent=ownerDraftStatus({ready,busy,stale,changed,storageOK,loadError});
+ $('mobile-office-bar').hidden=!ready||loadError;
+ $('mobile-save').disabled=!ready||busy||stale;
+ $('mobile-publish').disabled=!ready||busy||stale;
+ $('mobile-projects').disabled=!ready||busy;
+ mobileFeedback(stale?'草稿版本唔同，請先到頁頂備份。':busy?'處理中…':!storageOK?'草稿未能儲存，請先下載備份。':changed?'草稿已儲存 · 尚未發佈':'未有待發佈改動',stale||!storageOK);
 }
 function mutate(action,{render=true,list=true}={}){
  if(busy||stale)return;const before=clone(draft);action();if(canonical(before)===canonical(draft))return;
@@ -242,7 +248,19 @@ async function initialize(){
   ready=true;selected=currentEntries()[0]?.id||'';renderView();$('office').dataset.loadState='ready';dispatchEvent(new Event('anker-admin-ready'));let pending=null;try{pending=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch{}if(pending?.sha)void monitorDeployment(pending);
  }catch(error){loadError=true;updateToolbar();notice(error.message,true);$('draft-status').textContent='網站內容未能載入';$('office').dataset.loadState='error';$('office').setAttribute('aria-busy','false');dispatchEvent(new CustomEvent('anker-admin-error',{detail:error.message+'。原有草稿仍保留。'}));}
 }
-function review(){try{assertDraft();if(!publisher.connected()){notice('首次發佈需要先連接 GitHub。你嘅草稿已保留。');$('connect-dialog').showModal();return;}const changes=changeSummary(published,draft,entries);if(!changes.length)throw Error('未有需要發佈嘅內容改動');$('review-list').replaceChildren(...changes.map(copy=>node('li','',copy)));$('publish-error').hidden=true;$('review-dialog').showModal();}catch(error){notice(error.message,true);}}
+async function review(){
+ try{
+  if(busy||stale||!ready||$('connect-dialog').open||$('review-dialog').open)return;
+  assertDraft();
+  let changes=changeSummary(published,draft,entries);
+  if(!changes.length){mobileFeedback('未有待發佈改動。修改作品後再撳呢個掣。');return;}
+  if(!publisher.connected()&&!await requireGitHub())return;
+  assertDraft();changes=changeSummary(published,draft,entries);
+  if(!changes.length)return;
+  $('review-list').replaceChildren(...changes.map(copy=>node('li','',copy)));
+  $('publish-error').hidden=true;$('review-dialog').showModal();
+ }catch(error){notice(error.message,true);mobileFeedback(error.message,true);}
+}
 async function publish(){
  if(busy)return;try{assertDraft();const snapshot=clone(draft);snapshot.revision=crypto.randomUUID();snapshot.updatedAt=new Date().toISOString();busy=true;updateToolbar();$('publish-confirm').disabled=true;$('publish-error').hidden=true;
   const pending=await publisher.publish(snapshot,published,{entries,uploads:ownerUploads.referenced(snapshot),onProgress:progress=>{uploadProgress('正在上載 '+progress.completed+' / '+progress.total+' 個相片檔案 · '+progress.name);$('draft-status').textContent='正在上載相片 '+progress.completed+' / '+progress.total+'…';}});published=clone(snapshot);draft=clone(snapshot);undo=[];redo=[];save();try{localStorage.setItem(PENDING_KEY,JSON.stringify(pending));}catch{}$('review-dialog').close();notice('已提交 GitHub，正式網站正等待部署。你可以繼續編輯下一份草稿。');void monitorDeployment(pending);
@@ -250,7 +268,7 @@ async function publish(){
 }
 async function monitorDeployment(pending){
  const run=++monitorId,start=Date.now(),status=$('deployment');status.hidden=false;let lastUrl=pending.url;
- const show=(copy,url)=>{status.replaceChildren(document.createTextNode(copy+' '));if(url){const link=node('a','','查看 GitHub 發佈記錄');link.href=url;link.target='_blank';link.rel='noopener noreferrer';status.append(link);}};
+ const show=(copy,url)=>{status.replaceChildren(document.createTextNode(copy+' '));mobileFeedback(copy);if(url){const link=node('a','','查看 GitHub 發佈記錄');link.href=url;link.target='_blank';link.rel='noopener noreferrer';status.append(link);}};
  while(run===monitorId&&Date.now()-start<15*60*1000){
   try{const state=await publisher.deployment(pending.sha);if(run!==monitorId)return;if(state?.url)lastUrl=state.url;
    if(state?.status==='completed'&&state.conclusion!=='success'){show('部署未完成（'+state.conclusion+'）。GitHub 已保留提交，請查看記錄。',lastUrl);return;}
@@ -273,6 +291,9 @@ $('undo').addEventListener('click',()=>{if(!undo.length)return;redo.push(clone(d
 $('export-draft').addEventListener('click',download);$('import-draft').addEventListener('click',()=>$('draft-file').click());
 $('draft-file').addEventListener('change',async()=>{try{const file=$('draft-file').files[0];if(!file)return;if(file.size>1200000)throw Error('草稿備份檔案太大');const imported=JSON.parse(await file.text());if(imported.format!=='anker-portfolio-draft-v1')throw Error('唔係本網站嘅草稿備份');validateContent(imported.draft,entries);if(imported.baseline!==canonical(published))throw Error('呢份備份係較舊正式版本嘅草稿，請先核對版本，避免覆蓋較新內容');if(await ask('匯入備份會取代目前草稿。繼續？')){mutate(()=>draft=clone(imported.draft));renderView();notice('已匯入草稿備份，未發佈。');}}catch(error){notice(error.message,true);}finally{$('draft-file').value='';}});
 $('reload-published').addEventListener('click',async()=>{if(!await ask('重新載入會清除目前草稿修改。請先下載需要保留嘅草稿備份。繼續？'))return;try{const data=await readPublished();entries=data.entries;published=data.content;draft=clone(published);stale=false;undo=[];redo=[];publisher.disconnect();save();selected=currentEntries()[0]?.id||'';renderView();notice('已重新載入正式內容。');}catch(error){notice(error.message,true);}});
+$('mobile-projects').addEventListener('click',()=>{if(view!=='projects'){view='projects';renderView();}$('section-tabs').scrollIntoView({block:'start'});$('section-tabs').focus({preventScroll:true});});
+$('mobile-save').addEventListener('click',()=>{if(!ready||busy||stale)return;save();if(storageOK)mobileFeedback('已儲存喺呢部手機，未公開。');});
+$('mobile-publish').addEventListener('click',review);
 $('preview').addEventListener('click',preview);$('review-preview').addEventListener('click',preview);$('publish-open').addEventListener('click',review);$('publish-confirm').addEventListener('click',()=>void publish());
 addEventListener('storage',event=>{if(event.key!==DRAFT_KEY||!ready||busy)return;try{const incoming=JSON.parse(event.newValue||'null');if(incoming?.baseline===canonical(published)&&canonical(incoming.draft)===canonical(draft))return;}catch{}stale=true;notice('另一個後台分頁更新咗草稿。為免互相覆蓋，呢個分頁已停止儲存；請先下載需要保留嘅備份，再重新整理。',true);updateToolbar();$('editor').inert=true;});
 addEventListener('pagehide',()=>{publisher.disconnect();ownerUploads.release();});

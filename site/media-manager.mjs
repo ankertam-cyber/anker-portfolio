@@ -11,7 +11,7 @@ export function mountMediaManager(container,project,{state,site,getProject,onCha
  container.className='media-manager';
  const toolbar=make('div','media-bulk-bar'),summary=make('span','media-selection-count');summary.setAttribute('role','status');
  const top=make('div','media-bulk-top'),selectActions=make('div','media-bulk-actions');top.append(summary,selectActions);toolbar.append(top);
- const rows=new Map(),moves=[];
+ const rows=new Map(),moves=[],canDrag=matchMedia('(hover: hover) and (pointer: fine)').matches;
  const chosen=()=>items.filter(item=>state.selected.has(item.src));
  function refresh(){
   summary.textContent=state.selected.size?'已選 '+selectionDescription(chosen()):'未選取素材';container.classList.toggle('is-selecting',state.mode);
@@ -40,7 +40,7 @@ export function mountMediaManager(container,project,{state,site,getProject,onCha
   const members=items.filter(item=>mediaRank(item)===rank);if(!members.length)continue;
   const section=make('section','media-group'),heading=make('h4','media-group-title',`${['影片','相片','設計圖'][rank]} · ${members.length}`),grid=make('div','media-items '+(state.layout==='grid'?'media-grid':'media-detail'));section.append(heading,grid);container.append(section);
   for(const item of members){
-   const index=items.findIndex(value=>value.src===item.src),row=make('article','media-row');row.draggable=true;row.tabIndex=0;row.dataset.mediaSrc=item.src;
+   const index=items.findIndex(value=>value.src===item.src),row=make('article','media-row');row.draggable=canDrag;row.tabIndex=0;row.dataset.mediaSrc=item.src;
    const preview=make('div','media-preview'),check=make('input','media-select');check.type='checkbox';check.setAttribute('aria-label','選取素材 '+(index+1));check.addEventListener('click',event=>{event.stopPropagation();toggle(item.src,event,check.checked);});preview.append(check);
    const source=item.type==='image'?(item.thumbnail||item.src):item.poster;
    if(source&&safeMediaUrl(source)){const image=make('img','media-thumb');image.src=uploadedImageSource(new URL(source,site).href);image.alt=item.label||`素材 ${index+1}`;image.loading='lazy';image.draggable=false;image.addEventListener('contextmenu',event=>event.preventDefault());preview.append(image);}else preview.append(make('div','media-thumb media-placeholder',item.type==='image'?'IMAGE':'FILM'));
@@ -53,7 +53,7 @@ export function mountMediaManager(container,project,{state,site,getProject,onCha
    for(const [label,direction,delta]of [['上移','up',-1],['下移','down',1]]){const move=action(label,()=>onChange(moveMediaSelection(mediaForEditor(getProject()),[item.src],direction)));move.setAttribute('aria-label',label+'素材 '+(index+1));move.disabled=!items[index+delta]||mediaRank(items[index+delta])!==rank;controls.append(move);}
    controls.append(action('刪除',()=>onRemove([item]),'remove-media'));row.append(controls);
    const gesture=createLongPress({onSelect:()=>toggle(item.src,{},true)});
-   row.addEventListener('pointerdown',event=>{row.draggable=event.pointerType!=='touch'&&event.pointerType!=='pen';if(!event.target.closest('input,button,label'))gesture.start(event);});row.addEventListener('pointermove',gesture.move);row.addEventListener('pointerup',gesture.cancel);row.addEventListener('pointercancel',gesture.cancel);
+   row.addEventListener('pointerdown',event=>{row.draggable=canDrag&&event.pointerType==='mouse';if(!event.target.closest('input,button,label'))gesture.start(event);});row.addEventListener('pointermove',gesture.move);row.addEventListener('pointerup',gesture.cancel);row.addEventListener('pointercancel',gesture.cancel);
    row.addEventListener('click',event=>{if(event.target.closest('input,button,label')||gesture.suppressClick()||Date.now()<(state.dragUntil||0))return;if(state.mode||event.ctrlKey||event.metaKey||event.shiftKey)toggle(item.src,event);else toggle(item.src,{},true);});
    row.addEventListener('keydown',event=>{if(event.target===row&&(event.key===' '||event.key==='Enter')){event.preventDefault();toggle(item.src,event);}});
    row.addEventListener('dragstart',event=>{gesture.cancel();if(event.target.closest('input,button')){event.preventDefault();return;}state.dragSources=state.selected.has(item.src)?[...state.selected]:[item.src];state.dragUntil=Date.now()+1000;event.dataTransfer.setData('text/plain',item.src);event.dataTransfer.effectAllowed='move';});
