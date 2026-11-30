@@ -1336,15 +1336,6 @@
         },
         {
           "type": "image",
-          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1SRh3DS_2brWV7ndgDiR6HSu9jVvlDHAL-f1b0d840f6-srgb.jpg",
-          "mediaKind": "photo",
-          "thumbnail": "assets/imported/o3/repair/1SRh3DS_2brWV7ndgDiR6HSu9jVvlDHAL.jpg",
-          "width": 1440,
-          "height": 1919,
-          "animated": false
-        },
-        {
-          "type": "image",
           "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1ufaMQJ529WVf6Y0ewL6rO-ZpGOLa-xOh-bd5d85c7e2-srgb-v27.jpg",
           "mediaKind": "photo",
           "width": 2048,
@@ -1356,6 +1347,15 @@
           "mediaKind": "photo",
           "width": 2048,
           "height": 1366
+        },
+        {
+          "type": "image",
+          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1SRh3DS_2brWV7ndgDiR6HSu9jVvlDHAL-f1b0d840f6-srgb.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/imported/o3/repair/1SRh3DS_2brWV7ndgDiR6HSu9jVvlDHAL.jpg",
+          "width": 1440,
+          "height": 1919,
+          "animated": false
         },
         {
           "type": "image",
@@ -1375,20 +1375,6 @@
         },
         {
           "type": "image",
-          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1wOIKsxMsfuSkwa5aWyEJp8ZNDvwqc0Rk-23bf02e26b-srgb-v27.jpg",
-          "mediaKind": "photo",
-          "width": 2048,
-          "height": 1365
-        },
-        {
-          "type": "image",
-          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1GyZVmPmF5vQHK6OKkC1AkaHhcpsBQjfo-826cf4edd5-srgb-v27.jpg",
-          "mediaKind": "photo",
-          "width": 2048,
-          "height": 1366
-        },
-        {
-          "type": "image",
           "src": "assets/imported/o3/repair/1Ix5RleI1lk5KBX9he6IHGlcy29o7mX2d.jpg",
           "mediaKind": "photo",
           "thumbnail": "assets/imported/o3/repair/1Ix5RleI1lk5KBX9he6IHGlcy29o7mX2d.jpg",
@@ -1404,6 +1390,34 @@
           "width": 1440,
           "height": 1916,
           "animated": false
+        },
+        {
+          "type": "image",
+          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1NjjloSh8lS33Zyzm23JaH0PwAQ0PwNRs-9c964d8b8c-srgb-v27.jpg",
+          "mediaKind": "photo",
+          "width": 1365,
+          "height": 2048
+        },
+        {
+          "type": "image",
+          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1sPvZD6-t-oCfrmIq0qYPp58T4664o3jf-2209dc43dd-srgb-v27.jpg",
+          "mediaKind": "photo",
+          "width": 1366,
+          "height": 2048
+        },
+        {
+          "type": "image",
+          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1wOIKsxMsfuSkwa5aWyEJp8ZNDvwqc0Rk-23bf02e26b-srgb-v27.jpg",
+          "mediaKind": "photo",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1GyZVmPmF5vQHK6OKkC1AkaHhcpsBQjfo-826cf4edd5-srgb-v27.jpg",
+          "mediaKind": "photo",
+          "width": 2048,
+          "height": 1366
         },
         {
           "type": "image",
@@ -1439,20 +1453,6 @@
         },
         {
           "type": "image",
-          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1NjjloSh8lS33Zyzm23JaH0PwAQ0PwNRs-9c964d8b8c-srgb-v27.jpg",
-          "mediaKind": "photo",
-          "width": 1365,
-          "height": 2048
-        },
-        {
-          "type": "image",
-          "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1sPvZD6-t-oCfrmIq0qYPp58T4664o3jf-2209dc43dd-srgb-v27.jpg",
-          "mediaKind": "photo",
-          "width": 1366,
-          "height": 2048
-        },
-        {
-          "type": "image",
           "src": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1lQFOGt-f2BBx4AIdTzK4kXW5RmRvSTtq-ac0b408f38-srgb-v27.jpg",
           "mediaKind": "photo",
           "width": 1366,
@@ -1469,6 +1469,76 @@
     },
     "o4": {
       "media": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/03420aed-a18c-485f-82a4-5bf71b30b525.jpg",
+          "mediaKind": "photo",
+          "label": "903605724_1595947995897802_1454150370268569888_n.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/03420aed-a18c-485f-82a4-5bf71b30b525-preview.jpg",
+          "alt": "903605724_1595947995897802_1454150370268569888_n.jpg",
+          "width": 2460,
+          "height": 1080
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/3f9e457e-d67c-41e4-b615-bb9519222df7.png",
+          "mediaKind": "photo",
+          "label": "Screenshot 2026-11-30 181549.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/3f9e457e-d67c-41e4-b615-bb9519222df7-preview.jpg",
+          "alt": "Screenshot 2026-11-30 181549.png",
+          "width": 685,
+          "height": 1151
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/1e8031e9-c765-496a-9389-ded23978757d.png",
+          "mediaKind": "photo",
+          "label": "Screenshot 2026-11-30 181905.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/1e8031e9-c765-496a-9389-ded23978757d-preview.jpg",
+          "alt": "Screenshot 2026-11-30 181905.png",
+          "width": 801,
+          "height": 1394
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/4ed75cbe-af23-4cd2-b4a5-f239cbad5fd5.png",
+          "mediaKind": "photo",
+          "label": "Screenshot 2026-11-30 181556.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/4ed75cbe-af23-4cd2-b4a5-f239cbad5fd5-preview.jpg",
+          "alt": "Screenshot 2026-11-30 181556.png",
+          "width": 673,
+          "height": 1151
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/16cfa39a-423f-4873-b908-193d1f239093.png",
+          "mediaKind": "photo",
+          "label": "Screenshot 2026-11-30 181426.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/16cfa39a-423f-4873-b908-193d1f239093-preview.jpg",
+          "alt": "Screenshot 2026-11-30 181426.png",
+          "width": 672,
+          "height": 1142
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/18ca0a09-7646-4b59-ad77-92307ae74717.png",
+          "mediaKind": "photo",
+          "label": "Screenshot 2026-11-30 182032.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/18ca0a09-7646-4b59-ad77-92307ae74717-preview.jpg",
+          "alt": "Screenshot 2026-11-30 182032.png",
+          "width": 801,
+          "height": 1404
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/c38b3119-4b43-48ee-ae2d-3ec214a30952.webp",
+          "mediaKind": "photo",
+          "label": "261124_EnchantedAdventureCarousel_Desktop_V2.webp",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/c38b3119-4b43-48ee-ae2d-3ec214a30952-preview.jpg",
+          "alt": "261124_EnchantedAdventureCarousel_Desktop_V2.webp",
+          "width": 1140,
+          "height": 760
+        },
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/1YOQ2Dyh2ewM2z3rix_DLeAmYw-6PV5Yd.png",
@@ -1660,6 +1730,116 @@
           "height": 1536
         }
       ]
+    },
+    "19XhwSYzZ8gheZZVxhBB17S0_IruFdHeW": {
+      "media": [
+        {
+          "type": "video",
+          "src": "https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/1udjxeUOTTabvdqfMdMThdgJynF8aPtZ9-e85842de7145708d6b0a.mp4",
+          "mediaKind": "video",
+          "label": "MBHK - C-class Launch - Video.mp4"
+        },
+        {
+          "type": "vimeo",
+          "src": "https://player.vimeo.com/video/729077217?app_id=122963",
+          "mediaKind": "video",
+          "label": "Mercedes-Benz C-Class Launch",
+          "poster": "assets/at-events/52e2da_3535de32953144ba92616aa9c11d090d~mv2-2048.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "type": "video",
+          "src": "https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/6e422e_c5708023668443d19b192b7db9d3c7eb-21a1bdafcf94494b3164.mp4",
+          "mediaKind": "video",
+          "poster": "assets/portfolio/19XhwSYzZ8gheZZVxhBB17S0_IruFdHeW/6e422e_c5708023668443d19b192b7db9d3c7ebf000-1280.jpg",
+          "width": 720,
+          "height": 720
+        },
+        {
+          "type": "image",
+          "src": "assets/at-events/52e2da_aa28fe0d63cd4160ae0c9a7d57e84cce~mv2-2048.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/at-events/52e2da_aa28fe0d63cd4160ae0c9a7d57e84cce~mv2-480.jpg",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "type": "image",
+          "src": "assets/at-events/52e2da_3535de32953144ba92616aa9c11d090d~mv2-2048.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/at-events/52e2da_3535de32953144ba92616aa9c11d090d~mv2-480.jpg",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "assets/imported/o2/repair/1el_gjgoXnub1geWeNfPWfnVu3OgnWF50.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/imported/o2/repair/1el_gjgoXnub1geWeNfPWfnVu3OgnWF50.jpg",
+          "width": 2560,
+          "height": 1434,
+          "animated": false
+        },
+        {
+          "type": "image",
+          "src": "assets/at-events/52e2da_2ac88d79073a45ea9363331ebd1c885e~mv2-2048.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/at-events/52e2da_2ac88d79073a45ea9363331ebd1c885e~mv2-480.jpg",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "assets/at-events/52e2da_cfecdc0af8c44952ae74cdb26594e22c~mv2-2048.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/at-events/52e2da_cfecdc0af8c44952ae74cdb26594e22c~mv2-480.jpg",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "assets/at-events/52e2da_d7f30175621b4a7fa541f38e3f443388~mv2-2048.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/at-events/52e2da_d7f30175621b4a7fa541f38e3f443388~mv2-480.jpg",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "assets/at-events/52e2da_9088580214aa4d43bec4eb7197c4cb37~mv2-2048.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/at-events/52e2da_9088580214aa4d43bec4eb7197c4cb37~mv2-480.jpg",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "assets/at-events/52e2da_56d623a851d740fcb6b539196b2e71d3~mv2-2048.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/at-events/52e2da_56d623a851d740fcb6b539196b2e71d3~mv2-480.jpg",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "type": "image",
+          "src": "assets/at-events/52e2da_2d84eb8a898a4ccb82fd0d031efccd83~mv2-2048.jpg",
+          "mediaKind": "photo",
+          "thumbnail": "assets/at-events/52e2da_2d84eb8a898a4ccb82fd0d031efccd83~mv2-480.jpg",
+          "width": 2048,
+          "height": 1366
+        },
+        {
+          "type": "image",
+          "src": "assets/at-events/52e2da_cdc6f49e08c74bd1b7b050dab74a48cb~mv2-2048.jpg",
+          "mediaKind": "photo",
+          "label": "assets/at-events/76e122_9f05db2df9f840acab08efbbd34d4380~mv2-2048.jpg",
+          "thumbnail": "assets/at-events/52e2da_cdc6f49e08c74bd1b7b050dab74a48cb~mv2-480.jpg",
+          "alt": "assets/at-events/76e122_9f05db2df9f840acab08efbbd34d4380~mv2-2048.jpg",
+          "width": 2048,
+          "height": 1366
+        }
+      ]
     }
   },
   "additions": [],
@@ -1715,6 +1895,76 @@
         "width": 1080,
         "height": 1345,
         "animated": false
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/c38b3119-4b43-48ee-ae2d-3ec214a30952.webp",
+        "mediaKind": "photo",
+        "label": "261124_EnchantedAdventureCarousel_Desktop_V2.webp",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/c38b3119-4b43-48ee-ae2d-3ec214a30952-preview.jpg",
+        "alt": "261124_EnchantedAdventureCarousel_Desktop_V2.webp",
+        "width": 1140,
+        "height": 760
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/16cfa39a-423f-4873-b908-193d1f239093.png",
+        "mediaKind": "photo",
+        "label": "Screenshot 2026-11-30 181426.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/16cfa39a-423f-4873-b908-193d1f239093-preview.jpg",
+        "alt": "Screenshot 2026-11-30 181426.png",
+        "width": 672,
+        "height": 1142
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/4ed75cbe-af23-4cd2-b4a5-f239cbad5fd5.png",
+        "mediaKind": "photo",
+        "label": "Screenshot 2026-11-30 181556.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/4ed75cbe-af23-4cd2-b4a5-f239cbad5fd5-preview.jpg",
+        "alt": "Screenshot 2026-11-30 181556.png",
+        "width": 673,
+        "height": 1151
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/1e8031e9-c765-496a-9389-ded23978757d.png",
+        "mediaKind": "photo",
+        "label": "Screenshot 2026-11-30 181905.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/1e8031e9-c765-496a-9389-ded23978757d-preview.jpg",
+        "alt": "Screenshot 2026-11-30 181905.png",
+        "width": 801,
+        "height": 1394
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/18ca0a09-7646-4b59-ad77-92307ae74717.png",
+        "mediaKind": "photo",
+        "label": "Screenshot 2026-11-30 182032.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/18ca0a09-7646-4b59-ad77-92307ae74717-preview.jpg",
+        "alt": "Screenshot 2026-11-30 182032.png",
+        "width": 801,
+        "height": 1404
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/3f9e457e-d67c-41e4-b615-bb9519222df7.png",
+        "mediaKind": "photo",
+        "label": "Screenshot 2026-11-30 181549.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/3f9e457e-d67c-41e4-b615-bb9519222df7-preview.jpg",
+        "alt": "Screenshot 2026-11-30 181549.png",
+        "width": 685,
+        "height": 1151
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/03420aed-a18c-485f-82a4-5bf71b30b525.jpg",
+        "mediaKind": "photo",
+        "label": "903605724_1595947995897802_1454150370268569888_n.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/03420aed-a18c-485f-82a4-5bf71b30b525-preview.jpg",
+        "alt": "903605724_1595947995897802_1454150370268569888_n.jpg",
+        "width": 2460,
+        "height": 1080
       }
     ],
     "removed": [
@@ -1750,9 +2000,10 @@
       "assets/portfolio/1izI9spxl5fjwdvyw8g6iowBpPPAE5p0j/at-4db186_0f4863627d004dd49ab476767f96ae51.mp4",
       "https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/instagram-DVyFqafCIy3-ef7707e3fa616bf39a8c.mp4",
       "assets/imported/o3/instagram/instagram-DVyFqafCIy3.mp4",
-      "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1awi_wr7v33Y7iy6LgtJjWC6tx1q2mSMI-bcbfa964a9.jpg"
+      "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1awi_wr7v33Y7iy6LgtJjWC6tx1q2mSMI-bcbfa964a9.jpg",
+      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/445b2a2b-b378-4e95-930c-ce0e9e9e2c3c.webp"
     ]
   },
-  "revision": "b6a98f56-5222-479c-832a-7ee157d8799c",
-  "updatedAt": "2026-11-30T09:02:19.686Z"
+  "revision": "39356e16-e1d1-40fc-8afb-861bd99373e1",
+  "updatedAt": "2026-11-30T10:23:26.141Z"
 }
