@@ -1,3 +1,4 @@
+import {changedProjectIds,pendingDeletionSources,publicationIsLive} from './admin-workflow.mjs';
 import {restoreOwnerDraft,ownerDraftStatus} from './admin-draft-state.mjs';
 import {readPublishedContent,readSiteJson} from './admin-data.mjs';
 import {mountPhotoDuplicateManager} from './photo-duplicate-manager.mjs?v=duplicates2';
@@ -38,9 +39,16 @@ function save(){
  catch{storageOK=false;$('draft-status').textContent='瀏覽器無法儲存草稿，請下載備份';notice('草稿未能儲存。請先下載備份，並檢查瀏覽器儲存空間。',true);}
  updateToolbar();
 }
+function saveProject(){
+ if(!ready||busy||stale)return;save();
+ if(storageOK){const copy='已儲存「'+(projectById(selected)?.title||'目前內容')+'」草稿。可以繼續改其他作品，最後一次過發佈。';notice(copy);mobileFeedback(copy);}
+}
 function setConflict(reason,original){if(!stale){conflictSnapshot=original??JSON.stringify({draft,baseline:canonical(published)});}stale=reason;}
 function updateToolbar(){
  const changed=canonical(draft)!==canonical(published);
+ const pendingProjects=ready?changedProjectIds(entries,published,draft):[];
+ $('publish-open').textContent=changed?'一次過發佈'+(pendingProjects.length?'（'+pendingProjects.length+' 個作品）':''):'一次過發佈';
+ const projectStatus=document.querySelector('.project-save-status');if(projectStatus)projectStatus.textContent=pendingProjects.includes(selected)?'呢個 Project 嘅草稿已保留 · 尚未發佈':'呢個 Project 與已提交版本一致';
  for(const id of ['export-draft','import-draft','reload-published','preview','add-project'])$(id).disabled=!ready||busy;
  $('undo').disabled=!undo.length||busy||stale;$('redo').disabled=!redo.length||busy||stale;
  $('publish-open').disabled=!ready||busy||!changed||stale;
@@ -141,7 +149,7 @@ function renderEditor(){
  if(view==='library'){renderLibrary();return;}
  const p=projectById(selected);if(!p){titleBlock('新增你嘅下一個作品。','由左邊揀作品，或者撳「新增作品」。');return;}
  const head=titleBlock(p.title,p.hidden?'已隱藏 · 正式網站唔會顯示':'顯示中 · 改動會先存入草稿');
- const actions=node('div','editor-actions');actions.append(button('複製作品',()=>duplicate(p)),button(p.hidden?'重新顯示':'隱藏作品',()=>toggleProject(p.id)));head.append(actions);
+ const actions=node('div','editor-actions');actions.append(button('儲存 Project',saveProject,'primary project-save'),button('複製作品',()=>duplicate(p)),button(p.hidden?'重新顯示':'隱藏作品',()=>toggleProject(p.id)));head.append(actions);const saveStatus=node('p','small project-save-status','草稿會自動保留；儲存唔會更新公開網站。');saveStatus.setAttribute('role','status');editor.append(saveStatus);
  field(editor,'作品名稱',p.title,value=>{mutate(()=>patchProject(p.id,'title',value),{render:false});head.querySelector('h2').textContent=value;});
  const grid=node('div','field-grid');editor.append(grid);
  for(const [key,label]of [['year','年份'],['category','類別'],['location','地點']])field(grid,label,p[key]||'',value=>mutate(()=>patchProject(p.id,key,value),{render:false,list:key==='year'}));
@@ -157,18 +165,18 @@ function renderEditor(){
  const mediaHead=node('div','section-title');mediaHead.append(node('h3','','相片與影片'),button('上載相片',()=>pickPhotos(p.id),'primary'),button('貼上素材網址',()=>openMedia()),button('找重複相片',event=>photoDuplicates.open({projectId:p.id,trigger:event.currentTarget})));editor.append(mediaHead);
  const drop=node('div','photo-upload-dropzone');drop.tabIndex=0;drop.setAttribute('role','button');drop.setAttribute('aria-label','上載相片到 '+p.title);drop.append(node('strong','','揀選手機或電腦入面嘅相片'),node('span','small','可以一次揀多張，或將相片拖到呢度。原相解像度會保留；確認發佈時一併上載。'));drop.addEventListener('click',()=>pickPhotos(p.id));drop.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();pickPhotos(p.id);}});drop.addEventListener('dragover',event=>{if([...event.dataTransfer.types].includes('Files')){event.preventDefault();drop.classList.add('drag-over');}});drop.addEventListener('dragleave',()=>drop.classList.remove('drag-over'));drop.addEventListener('drop',event=>{event.preventDefault();event.stopPropagation();drop.classList.remove('drag-over');void stagePhotos(p.id,[...event.dataTransfer.files]);});editor.append(drop,node('p','small','長按縮圖或勾選多個素材，再一批移動或刪除。影片、相片、設計圖會保持分組。'));
  const mediaList=node('div','media-list');editor.append(mediaList);renderMedia(mediaList,p);
- const restore=node('div','section-title');restore.append(node('p','small','只移出作品可保留原檔；永久刪除會清理網站儲存檔。'),button('還原呢個作品',async()=>{if(await ask('還原呢個作品嘅所有草稿修改？其他作品唔受影響。'))mutate(()=>delete draft.overrides[p.id]);}));editor.append(restore);
+ const restore=node('div','section-title');restore.append(node('p','small','草稿自動保留喺呢個瀏覽器；儲存後可以繼續編輯其他作品。'),button('還原呢個作品',async()=>{if(await ask('還原呢個作品嘅所有草稿修改？其他作品唔受影響。'))mutate(()=>delete draft.overrides[p.id]);}));editor.append(restore,button('儲存 Project',saveProject,'primary project-save-bottom'));
  if(draft.additions.some(x=>x.id===p.id))editor.append(button('移除呢個新增作品',async()=>{if(await ask('從草稿移除呢個新增作品？可以用「復原」還原。'))mutate(()=>{draft.additions=draft.additions.filter(x=>x.id!==p.id);delete draft.overrides[p.id];draft.order=draft.order.filter(id=>id!==p.id);selected=currentEntries()[0]?.id||'';});},'text-action'));
 }
 function renderMedia(list,p){mountMediaManager(list,p,{state:mediaUI,site:SITE,getProject:()=>projectById(p.id),onChange:(items,options={})=>{if(options.uiOnly){renderEditor();return;}mutate(()=>patchProject(p.id,'media',items),{list:false,...options});},onRemove:items=>removeMedia(items,p.id),onNotice:notice,onPreview:(item,trigger)=>videoPreview.open(mediaForEditor(projectById(p.id)),{src:item.src,context:projectById(p.id).title,trigger})});}
 function askMediaRemoval(items,projectId,libraryOnly=false){
  const inventory=libraryInventory(entries,draft),sources=new Set(items.map(item=>item.src)),affected=new Set(inventory.filter(item=>sources.has(item.src)).flatMap(item=>item.projectIds));
- $('remove-media-summary').textContent='已選 '+selectionDescription(items)+'。永久刪除會直接提交並更新網站；其他未發佈草稿修改保留。';
+ $('remove-media-summary').textContent='已選 '+selectionDescription(items)+'。移除或刪除先記入草稿，最後一次過發佈先更新網站。';
  const thumbs=$('remove-media-thumbnails');thumbs.replaceChildren();for(const item of items.slice(0,8)){const src=item.type==='image'?(item.thumbnail||item.src):item.poster;if(src&&safeMediaUrl(src)){const image=node('img');image.src=uploadedImageSource(new URL(src,SITE).href);image.alt=item.label||'選取素材';thumbs.append(image);}}
  $('remove-media-file-details').open=items.length<=3;$('remove-media-files').replaceChildren(...items.map(item=>node('li','',(item.label?item.label+' — ':'')+item.src.split('/').at(-1))));
  $('remove-project-option').hidden=libraryOnly;
- const projectOption=document.querySelector('input[name="removal-policy"][value="project"]'),libraryOption=document.querySelector('input[name="removal-policy"][value="purge"]');projectOption.checked=false;libraryOption.checked=true;
- const describe=()=>{const global=libraryOption.checked,names=currentEntries().filter(p=>affected.has(p.id)).map(p=>p.title);$('remove-media-confirm').textContent=global?'確認永久刪除並更新網站':'確認從作品移除';$('remove-media-impact').textContent=global?'會從所有作品同素材庫刪除，唔會移到回收區。影響 '+affected.size+' 個作品'+(names.length?'：'+names.slice(0,8).join('、')+(names.length>8?'，以及其他 '+(names.length-8)+' 個作品':''):'。'):'只從「'+(projectById(projectId)?.title||'目前作品')+'」移除，其他作品同素材庫保留；呢個選項只改草稿。';};
+ const projectOption=document.querySelector('input[name="removal-policy"][value="project"]'),libraryOption=document.querySelector('input[name="removal-policy"][value="purge"]');projectOption.checked=!libraryOnly;libraryOption.checked=libraryOnly;
+ const describe=()=>{const global=libraryOption.checked,names=currentEntries().filter(p=>affected.has(p.id)).map(p=>p.title);$('remove-media-confirm').textContent=global?'加入待刪除草稿':'確認從作品移除';$('remove-media-impact').textContent=global?'發佈時會永久刪除原檔，並從所有作品同素材庫移除；發佈前可復原。影響 '+affected.size+' 個作品'+(names.length?'：'+names.slice(0,8).join('、')+(names.length>8?'，以及其他 '+(names.length-8)+' 個作品':''):'。'):'只從「'+(projectById(projectId)?.title||'目前作品')+'」移除，其他作品同素材庫保留；呢個選項只改草稿。';};
  projectOption.onchange=libraryOption.onchange=describe;describe();$('remove-media-dialog').showModal();return new Promise(resolve=>removalResolve=resolve);
 }
 $('remove-media-confirm').addEventListener('click',()=>{const resolve=removalResolve;removalResolve=null;const scope=document.querySelector('input[name="removal-policy"]:checked').value;$('remove-media-dialog').close();resolve?.(scope);});
@@ -180,21 +188,17 @@ async function removeMedia(items,projectId,libraryOnly=false){
  notice('已將 '+selectionDescription(snapshot)+(scope==='library'?'移到素材庫回收區，原檔保留。':'從目前作品移除，素材庫及原檔保留。')+' 改動尚未發佈，可撳「復原」。');return true;
 }
 async function permanentlyDelete(items){
- if(busy||stale)return false;busy=true;updateToolbar();
+ if(busy||stale)return false;
  try{
-  const localOnly=items.every(item=>ownerUploads.has(item.src)&&!libraryInventory(entries,published).some(existing=>existing.src===item.src));
-  if(localOnly){const sources=items.map(item=>item.src);draft=permanentlyRemoveMedia(draft,sources);undo=undo.map(doc=>permanentlyRemoveMedia(doc,sources));redo=redo.map(doc=>permanentlyRemoveMedia(doc,sources));await ownerUploads.forget(sources,{revoke:true});mediaUI.selected.clear();libraryUI.selected.clear();save();renderView();notice('已永久刪除未發佈相片，瀏覽器暫存檔已清理。');return true;}
-  if(!await requireGitHub())return false;if(stale)return false;
-  const sources=items.map(item=>item.src),known=new Set(libraryInventory(entries,draft).map(item=>item.src));if(sources.some(src=>!known.has(src)))throw Error('素材清單已改變，請重新選取要刪除嘅檔案');
-  const next=permanentlyRemoveMedia(published,sources);next.revision=crypto.randomUUID();next.updatedAt=new Date().toISOString();validateContent(next,entries);
-  const pending={...await publisher.publish(next,published,{entries}),kind:'purge',sources};
-  await ownerUploads.forget(sources,{revoke:true});draft=permanentlyRemoveMedia(draft,sources);draft.revision=next.revision;draft.updatedAt=next.updatedAt;published=clone(next);undo=undo.map(doc=>permanentlyRemoveMedia(doc,sources));redo=redo.map(doc=>permanentlyRemoveMedia(doc,sources));mediaUI.selected.clear();libraryUI.selected.clear();save();renderView();
-  try{localStorage.setItem(PENDING_KEY,JSON.stringify(pending));}catch{}
-  notice('已提交永久刪除，正在清理網站及影片儲存檔。完成後會顯示「永久刪除完成」。其他未發佈草稿已保留。');void monitorDeployment(pending);return true;
- }catch(error){notice(error.message,true);return false;}finally{busy=false;updateToolbar();}
+  const sources=items.map(item=>item.src),known=new Set(libraryInventory(entries,draft).map(item=>item.src));
+  if(sources.some(src=>!known.has(src)))throw Error('素材清單已改變，請重新選取要刪除嘅檔案');
+  mutate(()=>{draft=permanentlyRemoveMedia(draft,sources);mediaUI.selected.clear();libraryUI.selected.clear();});
+  notice('已加入待刪除草稿。原檔暫時保留，可撳「復原」；最後確認「一次過發佈」先永久刪除。');return true;
+ }catch(error){notice(error.message,true);return false;}
 }
+
 function renderLibrary(){
- const heading=titleBlock('素材庫','選取唔再需要嘅素材，確認後永久刪除網站儲存檔。舊回收區素材亦可一併清走。');heading.append(button('找重複相片',event=>photoDuplicates.open({projectId:selected,scope:'library',trigger:event.currentTarget})));
+ const heading=titleBlock('素材庫','選取唔再需要嘅素材，先加入待刪除草稿，最後一次過發佈。');heading.append(button('找重複相片',event=>photoDuplicates.open({projectId:selected,scope:'library',trigger:event.currentTarget})));
  const editor=$('editor'),inventory=libraryInventory(entries,draft),known=new Set(inventory.map(item=>item.src));libraryUI.selected=new Set([...libraryUI.selected].filter(src=>known.has(src)));
  const filters=node('div','library-filters'),search=node('input'),filter=node('select');search.type='search';search.placeholder='搜尋素材名稱、網址或作品…';search.value=libraryUI.query;search.setAttribute('aria-label','搜尋素材庫');
  for(const [value,label]of [['active','素材庫'],['unused','暫時冇作品使用'],['removed','回收區']]){const option=node('option','',label);option.value=value;filter.append(option);}filter.value=libraryUI.filter;filter.setAttribute('aria-label','素材庫範圍');filters.append(search,filter);editor.append(filters);
@@ -206,7 +210,7 @@ function renderLibrary(){
  const clear=button('取消選取',()=>{libraryUI.selected.clear();refresh();});
  const add=button('加入目標作品',()=>{const target=projectById(projectSelect.value),items=choose().filter(item=>!item.removed);if(!target||!items.length)return;mutate(()=>{const merged=new Map(mediaForEditor(target).map(item=>[item.src,item]));for(const item of items)merged.set(item.src,normalizeMedia(item));patchProject(target.id,'media',orderedMedia([...merged.values()]));rememberLibrary(draft,items);libraryUI.selected.clear();});notice('已加入「'+target.title+'」嘅草稿，尚未發佈。');});
  const restore=button('還原已選素材',async()=>{const items=choose().filter(item=>item.removed);if(!items.length||!await ask('將 '+selectionDescription(items)+' 從回收區還原？原有作品引用亦會恢復。'))return;mutate(()=>{restoreLibraryMedia(draft,items.map(item=>item.src));libraryUI.selected.clear();});});
- const remove=button('永久刪除已選素材',()=>removeMedia(choose(),selected,true),'danger-action');bar.append(selectAll,clear,projectSelect,add,restore,remove);editor.append(bar);
+ const remove=button('將已選素材加入待刪除',()=>removeMedia(choose(),selected,true),'danger-action');bar.append(selectAll,clear,projectSelect,add,restore,remove);editor.append(bar);
  const results=node('p','small'),grid=node('div','library-grid'),pages=node('div','library-pages');editor.append(results,grid,pages);
  function refresh(){const items=choose();count.textContent=items.length?'已選 '+selectionDescription(items):'未選取素材';clear.disabled=!items.length;add.disabled=!items.some(item=>!item.removed);remove.disabled=!items.length;restore.disabled=!items.some(item=>item.removed);for(const card of grid.children){const check=card.querySelector('input');if(!check)continue;check.checked=libraryUI.selected.has(card.dataset.src);card.classList.toggle('is-selected',check.checked);}}
  function renderCards(){
@@ -283,10 +287,13 @@ async function startFromPublished(){
  }catch(error){notice('未能轉用正式版本，舊草稿仍保留。'+error.message,true);mobileFeedback('未能繼續，舊草稿仍保留。',true);}
  finally{busy=false;updateToolbar();}
 }
-async function readPublished(){return readPublishedContent(SITE,{onStatus:copy=>{if(!ready)$('draft-status').textContent=copy;}});}
+async function readPublished(){
+ const [data,latest]=await Promise.all([readPublishedContent(SITE,{onStatus:copy=>{if(!ready)$('draft-status').textContent=copy;}}),publisher.latest().catch(()=>null)]);
+ if(latest){validateContent(latest, data.entries);data.content=latest;}return data;
+}
 async function initialize(){
  try{const data=await readPublished();try{await ownerUploads.restore();}catch{notice('待上載相片未能讀取，原有資料保留。請用一般瀏覽模式重新載入。',true);}entries=data.entries;published=data.content;draft=clone(published);let saved=null,raw=null;try{raw=localStorage.getItem(DRAFT_KEY);saved=JSON.parse(raw||'null');}catch{setConflict('invalid',raw);}
-  if(saved?.draft)try{const restored=restoreOwnerDraft(saved,published,entries);draft=restored.draft;if(restored.state==='purged'){save();notice('已同步確認嘅永久刪除；其他未發佈草稿修改保留。');}else if(restored.state==='merged'){save();notice('已合併正式網站確認嘅重複相片清理；你未發佈嘅文字、排序同其他草稿修改保留。');}else if(restored.state==='refreshed'){save();notice('已讀取最新正式內容；原有草稿冇未發佈改動。');}else if(restored.state==='conflict'){setConflict('published',raw);}else if(restored.state==='restored')notice('已還原你上次喺呢個瀏覽器未發佈嘅草稿。');}catch{setConflict('invalid',raw);}
+  if(saved?.draft)try{const restored=restoreOwnerDraft(saved,published,entries);draft=restored.draft;if(restored.state==='purged'){save();notice('已同步確認嘅永久刪除；其他未發佈草稿修改保留。');}else if(restored.state==='merged'){save();notice('已同步最新提交，並保留你未發佈嘅草稿修改。');}else if(restored.state==='refreshed'){save();notice('已讀取最新正式內容；原有草稿冇未發佈改動。');}else if(restored.state==='conflict'){setConflict('published',raw);}else if(restored.state==='restored')notice('已還原你上次喺呢個瀏覽器未發佈嘅草稿。');}catch{setConflict('invalid',raw);}
   showSavedRecovery();ready=true;selected=currentEntries()[0]?.id||'';renderView();$('office').dataset.loadState='ready';dispatchEvent(new Event('anker-admin-ready'));let pending=null;try{pending=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch{}if(pending?.sha)void monitorDeployment(pending);
  }catch(error){loadError=true;updateToolbar();notice(error.message,true);$('draft-status').textContent='網站內容未能載入';$('office').dataset.loadState='error';$('office').setAttribute('aria-busy','false');dispatchEvent(new CustomEvent('anker-admin-error',{detail:error.message+'。原有草稿仍保留。'}));}
 }
@@ -305,22 +312,34 @@ async function review(){
 }
 async function publish(){
  if(busy)return;try{assertDraft();const snapshot=clone(draft);snapshot.revision=crypto.randomUUID();snapshot.updatedAt=new Date().toISOString();busy=true;updateToolbar();$('publish-confirm').disabled=true;$('publish-error').hidden=true;
-  const pending=await publisher.publish(snapshot,published,{entries,uploads:ownerUploads.referenced(snapshot),onProgress:progress=>{uploadProgress('正在上載 '+progress.completed+' / '+progress.total+' 個相片檔案 · '+progress.name);$('draft-status').textContent='正在上載相片 '+progress.completed+' / '+progress.total+'…';}});published=clone(snapshot);draft=clone(snapshot);undo=[];redo=[];save();try{localStorage.setItem(PENDING_KEY,JSON.stringify(pending));}catch{}$('review-dialog').close();notice('已提交 GitHub，正式網站正等待部署。你可以繼續編輯下一份草稿。');void monitorDeployment(pending);
+  const sources=pendingDeletionSources(published,snapshot);const pending={...await publisher.publish(snapshot,published,{entries,uploads:ownerUploads.referenced(snapshot),onProgress:progress=>{uploadProgress('正在上載 '+progress.completed+' / '+progress.total+' 個相片檔案 · '+progress.name);$('draft-status').textContent='正在上載相片 '+progress.completed+' / '+progress.total+'…';}}),sources,kind:sources.length?'purge':'publish'};published=clone(snapshot);draft=clone(snapshot);undo=[];redo=[];save();try{localStorage.setItem(PENDING_KEY,JSON.stringify(pending));}catch{}$('review-dialog').close();notice('已提交 GitHub，正式網站正等待部署。你可以繼續編輯下一份草稿。');void monitorDeployment(pending);
  }catch(error){$('publish-error').textContent=error.message;$('publish-error').hidden=false;notice(error.message,true);}finally{busy=false;$('publish-confirm').disabled=false;updateToolbar();}
 }
 async function monitorDeployment(pending){
  const run=++monitorId,start=Date.now(),status=$('deployment');status.hidden=false;let lastUrl=pending.url;
- const show=(copy,url)=>{status.replaceChildren(document.createTextNode(copy+' '));mobileFeedback(copy);if(url){const link=node('a','','查看 GitHub 發佈記錄');link.href=url;link.target='_blank';link.rel='noopener noreferrer';status.append(link);}};
+ const show=(copy,url,retry=false)=>{status.replaceChildren(document.createTextNode(copy+' '));if(url){const link=node('a','','查看發佈記錄');link.href=url;link.target='_blank';link.rel='noopener noreferrer';status.append(link);}if(retry)status.append(button('重新檢查狀態',()=>void monitorDeployment(pending)));};
  while(run===monitorId&&Date.now()-start<15*60*1000){
-  try{const state=await publisher.deployment(pending.sha);if(run!==monitorId)return;if(state?.url)lastUrl=state.url;
-   if(state?.status==='completed'&&state.conclusion!=='success'){show('部署未完成（'+state.conclusion+'）。GitHub 已保留提交，請查看記錄。',lastUrl);return;}
-   if(state?.conclusion==='success'){const live=await readSiteJson(new URL('content.json?revision='+encodeURIComponent(pending.revision),SITE),{attempts:1});if(run!==monitorId)return;if(live.revision===pending.revision){if(pending.kind==='purge'){const receipt=await readSiteJson(new URL('storage-cleanup.json?revision='+encodeURIComponent(pending.revision),SITE),{attempts:1});if(run!==monitorId)return;if(!receipt.completed||receipt.revision!==pending.revision||pending.sources.some(src=>!receipt.purged?.includes(src)))throw Error('網站已提交，但尚未核實儲存檔清理完成');}await ownerUploads.forget(pending.uploadedSources||[]);show(pending.kind==='purge'?'永久刪除完成；網站及素材庫已更新。':'正式網站已更新。',lastUrl);const link=node('a','','開啟正式網站');link.href=new URL('?v='+encodeURIComponent(pending.revision),SITE).href;link.target='_blank';link.rel='noopener';status.append(document.createTextNode(' · '),link);try{localStorage.removeItem(PENDING_KEY);}catch{}if(!stale)notice((pending.kind==='purge'?'永久刪除完成，網站託管檔及對應影片儲存檔已清理。':'發佈完成，正式網站已更新。')+(canonical(draft)!==canonical(published)?' 你其他草稿修改尚未發佈。':''));return;}}
-   show(state?.conclusion==='success'?'部署完成，正在等候網站快取更新…':state?(pending.kind==='purge'?'正在永久刪除儲存檔並更新網站…':'GitHub 正在建置及部署網站…'):'已提交 GitHub，正在等候部署開始…',lastUrl);
-  }catch(error){show(error.message+' 可直接查看發佈記錄；唔需要重複提交。',lastUrl);return;}
+  try{
+   const live=await readSiteJson(new URL('content.json?revision='+encodeURIComponent(pending.revision),SITE),{attempts:1});
+   const receipt=live.revision===pending.revision&&pending.sources?.length?await readSiteJson(new URL('storage-cleanup.json?revision='+encodeURIComponent(pending.revision),SITE),{attempts:1}):null;
+   if(run!==monitorId)return;
+   if(publicationIsLive(pending,live,receipt)){
+    await ownerUploads.forget(pending.uploadedSources||[]);show('正式網站已更新。你可以繼續編輯下一批草稿。',lastUrl);
+    const link=node('a','','開啟正式網站');link.href=new URL('?v='+encodeURIComponent(pending.revision),SITE).href;link.target='_blank';link.rel='noopener';status.append(document.createTextNode(' · '),link);
+    try{const stored=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');if(stored?.sha===pending.sha)localStorage.removeItem(PENDING_KEY);}catch{}return;
+   }
+   const state=await publisher.deployment(pending.sha);if(run!==monitorId)return;if(state?.url)lastUrl=state.url;
+   if(state?.status==='completed'&&state.conclusion!=='success'){
+    show('內容已儲存，但網站發佈失敗。公開網站仍是上一版；唔需要重新輸入或下載備份，可以繼續編輯草稿。',lastUrl,true);return;
+   }
+   const minutes=Math.floor((Date.now()-start)/60000);
+   show((state?.conclusion==='success'?'網站已建置，等候上線確認。':state?'已提交，網站正排隊或更新中。':'已提交，等候網站開始更新。')+(minutes?' 已等候 '+minutes+' 分鐘。':'')+' 唔使停喺呢度，可以繼續編輯其他 Project。',lastUrl);
+  }catch(error){show('暫時未能查詢發佈進度；已提交嘅內容仍保留。可以繼續編輯，稍後再查。',lastUrl,true);return;}
   await new Promise(resolve=>setTimeout(resolve,12000));
  }
- if(run===monitorId)show('GitHub 已收到提交，部署仍處理中。稍後可重新開啟後台追蹤。',lastUrl);
+ if(run===monitorId)show('內容已提交，暫時未確認網站更新。可以繼續編輯草稿，唔需要重複提交。',lastUrl,true);
 }
+
 $('connect-open').addEventListener('click',()=>{$('connect-error').hidden=true;$('connect-dialog').showModal();});
 $('connect-submit').addEventListener('click',async()=>{$('connect-submit').disabled=true;$('connect-error').hidden=true;try{await publisher.connect($('github-token').value,published);const resume=connectResolve;connectResolve=null;$('connect-dialog').close();if(resume)resume(true);else notice('GitHub 已連接。完成預覽後，撳「檢查並發佈」。');updateToolbar();}catch(error){$('connect-error').textContent=error.message;$('connect-error').hidden=false;}finally{$('github-token').value='';$('connect-submit').disabled=false;updateToolbar();}});
 $('disconnect').addEventListener('click',()=>{publisher.disconnect();$('github-token').value='';$('connect-dialog').close();updateToolbar();notice('已斷開 GitHub；草稿仍保留。');});
@@ -336,7 +355,7 @@ $('reload-published').addEventListener('click',startFromPublished);
 $('resume-published').addEventListener('click',startFromPublished);
 $('download-stale').addEventListener('click',download);
 $('mobile-projects').addEventListener('click',()=>{if(view!=='projects'){view='projects';renderView();}$('section-tabs').scrollIntoView({block:'start'});$('section-tabs').focus({preventScroll:true});});
-$('mobile-save').addEventListener('click',()=>{if(!ready||busy||stale)return;save();if(storageOK)mobileFeedback('已儲存喺呢部手機，未公開。');});
+$('mobile-save').addEventListener('click',saveProject);
 $('mobile-publish').addEventListener('click',review);
 $('preview').addEventListener('click',preview);$('review-preview').addEventListener('click',preview);$('publish-open').addEventListener('click',review);$('publish-confirm').addEventListener('click',()=>void publish());
 addEventListener('storage',event=>{if(event.key!==DRAFT_KEY||!ready||busy)return;try{const incoming=JSON.parse(event.newValue||'null');if(incoming?.baseline===canonical(published)&&canonical(incoming.draft)===canonical(draft))return;}catch{}setConflict('other-tab');updateToolbar();});

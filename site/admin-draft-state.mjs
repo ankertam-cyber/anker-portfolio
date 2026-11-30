@@ -1,3 +1,4 @@
+import {mergeIndependentDraft} from './admin-workflow.mjs';
 import {clone,canonical,validateContent} from './content-model.mjs';
 import {rebaseLibraryCleanup} from './draft-rebase.mjs';
 import {rebasePermanentDeletion} from './media-purge.mjs';
@@ -13,6 +14,7 @@ export function restoreOwnerDraft(saved,published,entries){
  const deletion=rebasePermanentDeletion(saved.baseline,published,saved.draft);if(deletion)return {draft:deletion,state:'purged'};
  const merged=rebaseLibraryCleanup(saved.baseline,published,saved.draft,entries);
  if(merged)return {draft:merged,state:'merged'};
+ const independent=mergeIndependentDraft(saved.baseline,published,saved.draft,entries);if(independent)return {draft:independent,state:'merged'};
  return {draft:clone(saved.draft),state:'conflict'};
 }
 

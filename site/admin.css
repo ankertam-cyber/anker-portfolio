@@ -63,3 +63,8 @@
 #mobile-recovery{display:inline-flex;align-items:center;padding-inline:5px;min-height:44px;font-size:14px}
 .saved-recovery{margin:0 0 14px}
 .saved-recovery .draft-recovery-actions{margin-top:8px}
+
+.project-save,.project-save-bottom{min-height:44px;touch-action:manipulation}
+.project-save-status{padding:10px 12px;border-left:2px solid #90bdd4;background:#102331}
+.deployment button{margin:6px 0 0 12px;min-height:44px}
+@media(max-width:760px){.project-save-bottom{width:100%;margin-top:12px}.editor-actions .project-save{flex-basis:100%}}

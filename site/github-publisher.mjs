@@ -25,6 +25,7 @@ export function createGitHubPublisher({request=globalThis.fetch}={}){
   await api('/git/refs/heads/main',{method:'PATCH',body:JSON.stringify({sha:created.sha,force:false})});sha=content.sha;baseline=canonical(doc);return {sha:created.sha,url:'https://github.com/'+REPOSITORY+'/commit/'+created.sha,revision:doc.revision,uploadedSources:uploads.filter(u=>used.has(u.src)).map(u=>u.src)};
  }
  return {
+  async latest(){return (await remoteContent()).doc;},
   async connect(token,published){credential=token.trim();sha=null;if(!credential)throw Error('請先輸入 GitHub token');try{const repo=await api('');if(repo.full_name!==REPOSITORY||!repo.permissions?.push)throw Error('呢個 token 未有本網站嘅寫入權限');const remote=await remoteContent();if(canonical(remote.doc)!==canonical(published))throw Error('GitHub 有較新內容，請下載草稿備份後重新載入正式內容');sha=remote.sha;baseline=canonical(published);return true;}catch(error){credential='';throw error;}},
   disconnect(){credential='';sha=null;baseline='';},
   connected(){return Boolean(credential&&sha);},
