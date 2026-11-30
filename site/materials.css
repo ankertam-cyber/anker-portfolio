@@ -153,8 +153,8 @@ body.viewer-is-open{overflow:hidden}
 
 /* Desktop composition is independent of the compact phone layout. */
 @media(min-width:761px){
-  /* The source is portrait: cover magnifies it several times on a wide monitor. */
-  .curtain-fabric{object-fit:fill}
+  /* Desktop uses its own landscape artwork with fine, naturally proportioned pleats. */
+  .curtain-fabric{object-fit:cover}
   .cinema-map{max-width:1080px}
   .seat-row{gap:clamp(10px,1.4vw,22px);padding-left:40px;min-height:clamp(105px,11vw,160px)}
   .seat{width:clamp(76px,9vw,140px);height:clamp(96px,10.5vw,160px)}
