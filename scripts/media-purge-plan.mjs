@@ -1,4 +1,5 @@
 import {projectMedia} from '../site/project-media.mjs';
+import {uploadedVideoPlaybackPath} from '../site/upload-paths.mjs';
 const archive='https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/';
 const localAsset=src=>typeof src==='string'&&src.startsWith('assets/')&&!src.includes('..')&&!/[\\?#%]/.test(src);
 export function planMediaPurge({content,catalogue,manifest,checksums}){
@@ -18,6 +19,7 @@ export function planMediaPurge({content,catalogue,manifest,checksums}){
  const packaged=new Map(checksums.files.map(f=>[f.path,f]));
  for(const src of deleted){const film=sources.get(src);if(film&&!films.includes(film)){films.push(film);files.add('assets/web-video-v1/'+film.archiveName);seeds.add('site/'+film.path);for(const part of film.localParts||[])seeds.add(part.path);if(film.localSource)seeds.add(film.localSource);for(const name of [film.archiveName,film.archiveName+'.partial','web-v1/'+film.archiveName,'web-v1/'+film.archiveName+'.json','web-v1/'+film.archiveName+'.partial.mp4'])cacheFiles.add(name);}}
  for(const src of candidates)if(!references.has(src)){files.add(src);seeds.add('site/'+src);}
+ for(const src of deleted){const playback=uploadedVideoPlaybackPath(src);if(playback){files.add(playback);const relative=playback.slice('assets/uploaded-video-v1/'.length);for(const suffix of ['', '.json','.partial.mp4'])cacheFiles.add('web-v1/owner-uploads/'+relative+suffix);}}
  const activeManifest={...manifest,videos:manifest.videos.filter(film=>!films.includes(film))};
  return {sources:[...deleted],files:[...files],cacheFiles:[...cacheFiles],seeds:[...seeds],films,activeManifest,catalogue:{...catalogue,entries:projects},sourceBytes:[...seeds].reduce((n,file)=>n+(packaged.get(file)?.size||0),0)};
 }

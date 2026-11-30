@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {prepareVideoUpload} from '../site/video-upload.mjs';
 import {photoFileKind,preparePhotoUpload,previewUploadedEntries,MAX_PHOTO_BYTES} from '../site/photo-upload.mjs';
 import {uploadedMediaUrl,uploadedRepoPath,uploadedDeletionPaths} from '../site/upload-paths.mjs';
 import {emptyContent,clone,validateContent,canonical} from '../site/content-model.mjs';
@@ -43,6 +44,16 @@ function github({failBlob=false,conflict=false,missing=false}={}){
   throw Error('Unexpected request '+route);
  };return {request,calls,blobs,get doc(){return doc;}};
 }
+
+test('a video and its poster publish atomically with the reviewed project draft',async()=>{
+ const file=new Blob([new Uint8Array([0,0,0,24]),'ftypisom0000000000000000']);
+ const video=await prepareVideoUpload(file,'project',{id:()=> 'video-fixture',decode:async()=>({width:640,height:360,thumbnail:new Blob(['poster'])})});
+ const base=emptyContent(),after=clone(base);after.additions.push({id:'project',title:'Video project',media:[video.media]});
+ const fake=github(),publisher=createGitHubPublisher({request:fake.request});await publisher.connect('fixture-token',base);
+ const result=await publisher.publish(after,base,{uploads:[video]});assert.deepEqual(fake.doc,after);assert.deepEqual(result.uploadedSources,[video.src]);
+ const tree=JSON.parse(fake.calls.find(call=>call.route==='/git/trees').options.body);assert.deepEqual(tree.tree.map(item=>item.path),[video.path,video.thumbnailPath,'site/content.json']);
+ assert.equal(fake.calls.filter(call=>call.route==='/git/refs/heads/main').length,1);
+});
 test('projects and all selected photo files publish together in one commit based on the latest code tree',async()=>{
  const fake=github(),publisher=createGitHubPublisher({request:fake.request}),before=emptyContent(),after=content(),progress=[];await publisher.connect('fixture-token',before);const result=await publisher.publish(after,before,{uploads:[upload()],onProgress:event=>progress.push(event)});
  assert.deepEqual(fake.doc,after);assert.deepEqual(result.uploadedSources,[source]);assert.equal(fake.calls.filter(call=>call.route==='/git/refs/heads/main').length,1);assert.equal(fake.calls.filter(call=>call.options.method==='PUT').length,0);

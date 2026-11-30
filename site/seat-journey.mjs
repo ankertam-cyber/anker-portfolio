@@ -1,3 +1,4 @@
+import {isDriveVideo} from './drive-video.mjs';
 import {videoPlaybackSource} from './video-delivery.mjs';
 import {ROW_SIZES} from './catalogue.mjs';
 import {projectMedia} from './project-media.mjs';
@@ -132,7 +133,7 @@ export function mountSeatJourney(dialog,getMotion,{onGallery,onProject,onSelect,
     previous.hidden=next.hidden=images.length<2;counter.textContent=images.length?`${String(imageIndex+1).padStart(2,'0')} / ${String(images.length).padStart(2,'0')}`:'From the archive';
     if(mediaKind)mediaKind.textContent=isFilm?'FILM':['graphic','graphics','rendering','render','design'].includes(item?.mediaKind)?'DESIGN':'PHOTO';
     if(!item){placeholder.textContent='Project material is being prepared.';return;}
-    if(item.type==='video'){
+    if(item.type==='video'&&!isDriveVideo(item.src)){
       previewVideo.hidden=false;previewVideo.src=videoPlaybackSource(item.src);previewVideo.poster=item.poster||'';previewVideo.onloadeddata=()=>{if(token!==loadToken||!dialog.open)return;placeholder.hidden=true;previewVideo.play().catch(()=>{});};previewVideo.onerror=()=>{if(token===loadToken){placeholder.textContent='Open film in full screen';placeholder.hidden=false;}};placeholder.textContent='Loading film…';return;
     }
     const src=isFilm?item.poster:item.src;

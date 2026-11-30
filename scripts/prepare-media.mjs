@@ -1,3 +1,4 @@
+import {uploadedRepoPath,referencedMediaSources} from '../site/upload-paths.mjs';
 import fs from 'node:fs/promises';
 import {createReadStream,createWriteStream} from 'node:fs';
 import {pipeline} from 'node:stream/promises';
@@ -5,6 +6,7 @@ import {Readable} from 'node:stream';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {prepareWebVideos} from './web-video.mjs';
+import {prepareUploadedVideo} from './uploaded-video.mjs';
 import {loadMediaPurge,removeContainedFile} from './load-media-purge.mjs';
 const root=process.cwd(),output=path.join(root,'_site'),cache=path.join(root,'.media-cache');
 const purge=await loadMediaPurge(),manifest=purge.activeManifest,repository=process.env.GITHUB_REPOSITORY||manifest.repository;
@@ -70,6 +72,8 @@ async function worker(){while(cursor<manifest.videos.length){const item=manifest
  console.log(`Verified film ${++completed}/${manifest.videos.length}`);
 }}
 await Promise.all([worker(),worker(),worker()]);
+const ownerContent=JSON.parse(await fs.readFile('site/content.json','utf8')),deletedUploads=new Set(ownerContent.library?.purged||[]);
+for(const src of referencedMediaSources(ownerContent)){const upload=uploadedRepoPath(src);if(upload?.endsWith('.mp4')&&!deletedUploads.has(src))await prepareUploadedVideo(path.resolve(upload),{output,cache,relative:upload.slice('media-uploads/'.length)});}
 const playback=await prepareWebVideos(manifest,{output,cache,repository});
 const published=purge.catalogue,byPath=new Map(manifest.videos.map(v=>[v.path,v]));
 // Keep original archive filenames in the source audit, without emoji in public metadata.

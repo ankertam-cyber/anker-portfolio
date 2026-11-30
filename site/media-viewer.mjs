@@ -1,3 +1,4 @@
+import {isDriveVideo,mountDriveVideo} from './drive-video.mjs';
 import {videoPlaybackSource} from './video-delivery.mjs';
 import {loadPortfolioImage} from './image-loader.mjs';
 import {mountVimeoPlayer} from './vimeo-player.mjs';
@@ -14,6 +15,7 @@ export function mountMediaViewer(dialog,{createVimeoPlayer}={}){
   const projectButton=dialog.querySelector('#lightbox-project');
   const status=dialog.querySelector('#lightbox-status'),retry=dialog.querySelector('#lightbox-retry');
   const vimeoSlot=dialog.querySelector('#lightbox-vimeo'),vimeoLink=dialog.querySelector('#lightbox-vimeo-link');
+  const drive=mountDriveVideo(vimeoSlot);
   const request=surface.requestFullscreen||surface.webkitRequestFullscreen;
   const nativeElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
   let items=[],index=0,returnFocus=null,openProject=null,closing=false,cancelImage=null;
@@ -23,10 +25,11 @@ export function mountMediaViewer(dialog,{createVimeoPlayer}={}){
   function paint(){
     const item=items[index];if(!item)return;
     cancelImage?.();cancelImage=null;showStatus('ready');
-    void vimeo?.close();if(vimeoSlot)vimeoSlot.hidden=true;if(vimeoLink)vimeoLink.hidden=true;
+    drive.close();void vimeo?.close();if(vimeoSlot)vimeoSlot.hidden=true;if(vimeoLink)vimeoLink.hidden=true;
     if(video){video.pause();video.removeAttribute('src');video.load();video.hidden=true;}
     image.hidden=item.type!=='image';
-    if(item.type==='vimeo'){image.removeAttribute('src');if(!vimeo){showStatus('error');}else{vimeoSlot.hidden=false;if(vimeoLink){const page=new URL(item.sourcePage||'https://vimeo.com/'+item.providerId);vimeoLink.href=page.origin==='https://vimeo.com'?page.href:'https://vimeo.com/'+item.providerId;}void vimeo.open({src:item.src,title:item.alt,sourcePage:item.sourcePage}).catch(()=>showStatus('error'));}}
+    if(isDriveVideo(item.src)){image.removeAttribute('src');drive.open(item.src,item.alt);if(vimeoLink){vimeoLink.href=item.src;vimeoLink.textContent='OPEN IN GOOGLE DRIVE';vimeoLink.hidden=false;}}
+    else if(item.type==='vimeo'){image.removeAttribute('src');if(!vimeo){showStatus('error');}else{vimeoSlot.hidden=false;if(vimeoLink){vimeoLink.textContent='OPEN IN VIMEO';const page=new URL(item.sourcePage||'https://vimeo.com/'+item.providerId);vimeoLink.href=page.origin==='https://vimeo.com'?page.href:'https://vimeo.com/'+item.providerId;}void vimeo.open({src:item.src,title:item.alt,sourcePage:item.sourcePage}).catch(()=>showStatus('error'));}}
     else if(item.type==='video'&&video){image.removeAttribute('src');video.poster=item.poster||'';video.src=videoPlaybackSource(item.src);video.hidden=false;video.setAttribute('aria-label',item.alt);}
     else{cancelImage=loadPortfolioImage(image,{src:item.src,fallback:item.thumbnail||item.fallback,alt:item.alt},showStatus);}
     counter.textContent=`${String(index+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;

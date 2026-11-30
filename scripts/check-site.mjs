@@ -7,7 +7,7 @@ import {inspectWebVideo} from './web-video.mjs';
 import {NATIVE_VIDEO_FILES} from '../site/native-video-files.mjs';
 import {checkImageFingerprints} from './check-image-fingerprints.mjs';
 import {loadMediaPurge} from './load-media-purge.mjs';
-import {uploadedRepoPath} from '../site/upload-paths.mjs';
+import {uploadedRepoPath,uploadedVideoPlaybackPath,referencedMediaSources} from '../site/upload-paths.mjs';
 const root=path.resolve('_site'),data=JSON.parse(await fs.readFile(path.join(root,'projects.v28.json'),'utf8'));
 const imageFile=src=>{const upload=uploadedRepoPath(src);if(upload)return path.resolve(upload);if(!src.startsWith('assets/')||src.includes('..'))throw Error('Unexpected project image source');return path.join(root,src);};
 const rules=JSON.parse(await fs.readFile(path.join(root,'portfolio-curation.json'),'utf8'));
@@ -17,6 +17,8 @@ const purge=await loadMediaPurge();for(const film of purge.activeManifest.videos
 for(const file of purge.files){try{await fs.access(path.join(root,file));}catch(error){if(error.code==='ENOENT')continue;throw error;}throw Error('Permanently deleted media was republished: '+file);}
 const ownerContent=JSON.parse(await fs.readFile(path.join(root,'content.json'),'utf8'));
 for(const src of ownerContent.library?.purged||[]){const file=uploadedRepoPath(src);if(!file)continue;try{await fs.access(path.resolve(file));}catch(error){if(error.code==='ENOENT')continue;throw error;}throw Error('Permanently deleted uploaded photo still exists: '+file);}
+for(const src of referencedMediaSources(ownerContent)){const playback=uploadedVideoPlaybackPath(src);if(playback&&!ownerContent.library?.purged?.includes(src))inspectWebVideo(await fs.readFile(path.join(root,playback)));}
+for(const src of ownerContent.library?.purged||[]){const playback=uploadedVideoPlaybackPath(src);if(playback){try{await fs.access(path.join(root,playback));}catch(error){if(error.code==='ENOENT')continue;throw error;}throw Error('Deleted uploaded video was republished');}}
 await checkImageFingerprints(root,data);
 applyContent(data.entries,ownerContent);
 if(data.previewOnly||!data.entries.length||data.entries.some(p=>p.publicationStatus!=='published'))throw Error('Invalid public catalogue');

@@ -2,7 +2,7 @@ const PREFIX='https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/m
 export function uploadedRepoPath(source){
  if(typeof source!=='string'||!source.startsWith(PREFIX))return null;
  const path=source.slice(PREFIX.length);
- return /^media-uploads\/[A-Za-z0-9_-]{1,90}\/[A-Za-z0-9_-]{5,120}(?:-preview)?\.(?:jpe?g|png|webp|gif|avif)$/.test(path)?path:null;
+ return /^media-uploads\/[A-Za-z0-9_-]{1,90}\/[A-Za-z0-9_-]{5,120}(?:-preview)?\.(?:jpe?g|png|webp|gif|avif|mp4)$/.test(path)?path:null;
 }
 export function uploadedMediaUrl(path){const source=PREFIX+path;if(uploadedRepoPath(source)!==path)throw Error('上載檔案路徑不正確');return source;}
 export function referencedMediaSources(content){
@@ -19,3 +19,5 @@ export function uploadedDeletionPaths(before,after,entries=[]){
  for(const item of libraryInventory(entries,before))if(deleted.has(item.src))for(const src of [item.thumbnail,item.poster]){const path=uploadedRepoPath(src);if(path&&!surviving.has(src))result.add(path);}
  return [...result];
 }
+
+export function uploadedVideoPlaybackPath(src){const path=uploadedRepoPath(src);return path?.endsWith('.mp4')?'assets/uploaded-video-v1/'+path.slice('media-uploads/'.length):null;}
