@@ -16,8 +16,8 @@ html[data-stage-transition=on][data-motion=off] .cinema-section{margin-top:0}
 .curtain-fabric{position:absolute;top:-1.5%;width:200%;max-width:none;height:103%;object-fit:cover;object-position:50% 100%;transform-origin:50% 100%;animation:fabric-settle 11s ease-in-out infinite alternate;will-change:transform}
 .hero-curtain-left .curtain-fabric{left:0}
 .hero-curtain-right .curtain-fabric{right:0;animation-delay:-5.5s}
-.hero-scene{width:45.6%;max-width:696px;right:13.2%;bottom:6%;mask-image:linear-gradient(180deg,transparent,black 26%,black 92%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 26%,black 92%,transparent)}
-.tagline-wrap{width:35%;max-width:390px;aspect-ratio:3/4;top:9%;transform:none}
+.hero-scene{width:51%;max-width:800px;right:9%;bottom:6%;mask-image:linear-gradient(180deg,transparent,black 26%,black 92%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 26%,black 92%,transparent)}
+.tagline-wrap{width:39%;max-width:560px;aspect-ratio:3/4;top:9%;transform:none}
 .tagline-art{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;filter:url(#tagline-ink);pointer-events:none;z-index:0}
 .tagline-lights{position:absolute;inset:0;z-index:2;pointer-events:none}
 .fairy-light{position:absolute;width:24px;height:24px;border-radius:50%;transform:translate(-50%,-50%);opacity:0;background:radial-gradient(circle,#fff 0px,#effbff 1.3px,#b9eaffc9 2.3px,#6bbdff66 4px,#489dff24 7px,transparent 11px);will-change:opacity}
@@ -66,7 +66,7 @@ html[data-motion=off] .begin-show{bottom:11%}
 .bell-message{margin-top:23px}
 @keyframes fabric-settle{0%{transform:scaleX(1.002)}100%{transform:scaleX(1.006)}}
 @keyframes bell-tap{0%,100%{transform:translateY(0)}18%{transform:translateY(1px)}40%{transform:translateY(-.3px)}62%{transform:translateY(.2px)}}
-@media(min-width:1400px){.hero-scene{width:42%;max-width:690px;right:16%}}
+@media(min-width:1400px){.hero-scene{width:47%;max-width:800px;right:12%}}
 @media(max-width:760px){
   .curtain-fabric{object-position:50% 100%}
   .hero-scene{width:76.2%;right:11.9%;bottom:8%;mask-image:linear-gradient(180deg,transparent,black 28%,black 95%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 28%,black 95%,transparent)}
@@ -95,7 +95,7 @@ body{width:100%;min-width:0}
 @supports(overflow:clip){html{overflow-x:clip}}
 .opening{width:100%;min-height:0;overflow-anchor:none}
 .opening-stage{width:100%;height:100svh;min-height:0}
-.tagline-wrap{width:min(35%,45svh)}
+.tagline-wrap{width:min(39%,57svh)}
 @media(max-width:760px){.tagline-wrap{width:min(74%,40svh);left:50%;transform:translateX(-50%)}.site-header{padding-top:max(24px,env(safe-area-inset-top,0px))}}
 /* Let the cinema screen extend beyond the narrower project and seat column. */
 .screen-shell{--screen-width:min(1320px,calc(100vw - 64px));width:var(--screen-width);max-width:none;margin-inline:calc((100% - var(--screen-width))/2);padding:0 0 26px}
@@ -150,3 +150,23 @@ body.viewer-is-open{overflow:hidden}
 .opening-playback-state[data-state=playing]{color:#b8e8ff}
 .opening-playback-state:before{content:'';display:inline-block;width:4px;height:4px;margin-right:6px;border-radius:50%;background:#697b8e;vertical-align:middle}
 .opening-playback-state[data-state=playing]:before{background:#a6e3ff;box-shadow:0 0 4px #5ebfff88}
+
+/* Desktop composition is independent of the compact phone layout. */
+@media(min-width:761px){
+  /* The source is portrait: cover magnifies it several times on a wide monitor. */
+  .curtain-fabric{object-fit:fill}
+  .cinema-map{max-width:1080px}
+  .seat-row{gap:clamp(10px,1.4vw,22px);padding-left:40px;min-height:clamp(105px,11vw,160px)}
+  .seat{width:clamp(76px,9vw,140px);height:clamp(96px,10.5vw,160px)}
+  html[data-typography] .cinema-map .seat-number{font-size:clamp(14px,1.2vw,18px)}
+  .row-letter{top:30%;font-size:18px}
+  .cinema-controls{min-height:62px;gap:24px;margin-bottom:38px}
+  .cinema-controls>div{min-width:280px;gap:32px}
+  html[data-typography] .cinema-controls .cinema-number{font-size:22px}
+  .cinema-controls .cinema-page{font-size:14px}
+  .cinema-controls .icon-button{width:58px;height:58px}
+  .cinema-controls .icon-button svg{width:22px;height:22px}
+  .cinema-label{max-width:760px;margin-block:26px}
+  .cinema-label p{font-size:14px}
+  html[data-typography] .cinema-section .cinema-help{font-size:18px}
+}
