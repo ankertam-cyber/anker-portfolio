@@ -9,19 +9,19 @@
     "o4",
     "o5",
     "1HzrCC4WXfdJPcGMIH98CTaufv4oauGLG",
+    "1itLYRKm8UqlmboE7fSKzy1EnTCwlu4-U",
     "o6",
     "o7",
     "o9",
+    "1z-_GTfPZIsJ__c6S0pa45FJ-DuvvXU5E",
     "o10",
     "1G95A_GW19nnaetyvU3rOlU8DJwTtr58D",
     "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW",
-    "1itLYRKm8UqlmboE7fSKzy1EnTCwlu4-U",
-    "1z-_GTfPZIsJ__c6S0pa45FJ-DuvvXU5E",
-    "1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td",
-    "1GfyV3sNkUN5jf38IkIePWYTmgj-64lX0",
     "1oukMYbyoBZf8fLnITN0qcWfUn10KhPGQ",
+    "1GfyV3sNkUN5jf38IkIePWYTmgj-64lX0",
     "1TbCipQqe25zIREgvrAMoD9TyQuNkDiUp",
     "1AFiS56tpQYV45aNLxA2MNqM7ojQqaROV",
+    "1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td",
     "1q-nQt189zNzrOogdo3fbYMZU4LwHZ97P",
     "1wko49Yx2Tdk96dN_Tfj0HwOk9g5tKikO",
     "1UZuJY4WeCJAFJBMasuGlvDFKDh_s5v-C",
@@ -1305,7 +1305,9 @@
           "mediaKind": "photo",
           "thumbnail": "assets/at-events/76e122_9f05db2df9f840acab08efbbd34d4380~mv2-480.jpg",
           "width": 1080,
-          "height": 1350
+          "height": 1350,
+          "label": "assets/at-events/76e122_9f05db2df9f840acab08efbbd34d4380~mv2-2048.jpg",
+          "alt": "assets/at-events/76e122_9f05db2df9f840acab08efbbd34d4380~mv2-2048.jpg"
         }
       ]
     },
@@ -1538,6 +1540,16 @@
           "alt": "261124_EnchantedAdventureCarousel_Desktop_V2.webp",
           "width": 1140,
           "height": 760
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/b8c416eb-d8cd-4746-8a56-7a3121937230.png",
+          "mediaKind": "photo",
+          "label": "Shangri La Group 2026 Christmas - Merry Go Around Xmas Tree_1.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/b8c416eb-d8cd-4746-8a56-7a3121937230-preview.jpg",
+          "alt": "Shangri La Group 2026 Christmas - Merry Go Around Xmas Tree_1.png",
+          "width": 2752,
+          "height": 1536
         },
         {
           "type": "image",
@@ -1840,6 +1852,344 @@
           "height": 1366
         }
       ]
+    },
+    "o5": {
+      "media": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1U9skcENm-6y8-Vr1HrrJRvKitImdDeal.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4464.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1U9skcENm-6y8-Vr1HrrJRvKitImdDeal-preview.jpg",
+          "alt": "MIC_4464.JPG",
+          "width": 2048,
+          "height": 1121
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1vxeJf-LyvnUlFgjj-7njRcYcTpwiNphW.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4813.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1vxeJf-LyvnUlFgjj-7njRcYcTpwiNphW-preview.jpg",
+          "alt": "MIC_4813.JPG",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1WzNWfgf28C1WNwiG16Y55-Wh1xRvKuBd.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_7269.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1WzNWfgf28C1WNwiG16Y55-Wh1xRvKuBd-preview.jpg",
+          "alt": "MIC_7269.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1xR5EfW3PMy48kMVfmU4kecew_hE1PYBk.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4453.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1xR5EfW3PMy48kMVfmU4kecew_hE1PYBk-preview.jpg",
+          "alt": "MIC_4453.JPG",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1aYdoRkmN1Uzao59ak_djyMMJSn5HxZ6Z.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_7460.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1aYdoRkmN1Uzao59ak_djyMMJSn5HxZ6Z-preview.jpg",
+          "alt": "MIC_7460.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1hdu-mO3KDtdWqWu7YiQ6Vl5BMx-_cilg.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_6069.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1hdu-mO3KDtdWqWu7YiQ6Vl5BMx-_cilg-preview.jpg",
+          "alt": "MIC_6069.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1zOUEAEGFFjqD-ra6JM7i_wSbhwthL6_3.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_5558.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1zOUEAEGFFjqD-ra6JM7i_wSbhwthL6_3-preview.jpg",
+          "alt": "MIC_5558.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1Ha08sD7gWJ-_AJJEbByViu8BuxZ7bmad.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4403.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1Ha08sD7gWJ-_AJJEbByViu8BuxZ7bmad-preview.jpg",
+          "alt": "MIC_4403.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1303JkJoI55uERlm6b2XvwvFnE_BgnHsz.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4444.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1303JkJoI55uERlm6b2XvwvFnE_BgnHsz-preview.jpg",
+          "alt": "MIC_4444.JPG",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1lIlE09QG1cDJ-2zXeymlvO7x0SwyubLK.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4529.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1lIlE09QG1cDJ-2zXeymlvO7x0SwyubLK-preview.jpg",
+          "alt": "MIC_4529.JPG",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1TW46koqguJIXd3hwToG_c8zmPQvXaNmO.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_5399.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1TW46koqguJIXd3hwToG_c8zmPQvXaNmO-preview.jpg",
+          "alt": "MIC_5399.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1dRLuK1gyjluW1Fcx7c9ymakkvOMgurf7.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4821.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1dRLuK1gyjluW1Fcx7c9ymakkvOMgurf7-preview.jpg",
+          "alt": "MIC_4821.JPG",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1Gq-JU8NjIpCy_0ctjnwgYQhUxyssck1E.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_5484.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1Gq-JU8NjIpCy_0ctjnwgYQhUxyssck1E-preview.jpg",
+          "alt": "MIC_5484.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1ppvv--bIZrJETcQ_8zGRJ06DH7GBwmgh.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_5428.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1ppvv--bIZrJETcQ_8zGRJ06DH7GBwmgh-preview.jpg",
+          "alt": "MIC_5428.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/11hPFMe8ksaCCHfFqiY7OMxu8eIRBPJgu.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4824.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/11hPFMe8ksaCCHfFqiY7OMxu8eIRBPJgu-preview.jpg",
+          "alt": "MIC_4824.JPG",
+          "width": 2048,
+          "height": 1365
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/12kNYht4lcuYcAdyYrZAGcFa7tjGrlxe6.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_5357.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/12kNYht4lcuYcAdyYrZAGcFa7tjGrlxe6-preview.jpg",
+          "alt": "MIC_5357.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/16UVuVpr6PYXkzeSArknQP4QOs4xFFmof.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4857.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/16UVuVpr6PYXkzeSArknQP4QOs4xFFmof-preview.jpg",
+          "alt": "MIC_4857.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1dMF00NIvJod_kwhy2kXgzP-vrkHKCq1j.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_5318.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1dMF00NIvJod_kwhy2kXgzP-vrkHKCq1j-preview.jpg",
+          "alt": "MIC_5318.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1TMq1Ao-aChhW6eYlXcixcFQfBOr4swzn.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_4504.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1TMq1Ao-aChhW6eYlXcixcFQfBOr4swzn-preview.jpg",
+          "alt": "MIC_4504.JPG",
+          "width": 2048,
+          "height": 3072
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1p2SQFtnx5CflgtCIZePDkk-yBm-R1WuG.jpg",
+          "mediaKind": "photo",
+          "label": "MIC_6941.JPG",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1p2SQFtnx5CflgtCIZePDkk-yBm-R1WuG-preview.jpg",
+          "alt": "MIC_6941.JPG",
+          "width": 2048,
+          "height": 3072
+        }
+      ]
+    },
+    "o6": {
+      "media": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/11V0wFTh_M_Fup9Hej5Rz7j0o5v5FYu_Q.jpg",
+          "mediaKind": "photo",
+          "label": "KE_02671.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/11V0wFTh_M_Fup9Hej5Rz7j0o5v5FYu_Q-preview.jpg",
+          "alt": "KE_02671.jpg",
+          "width": 6123,
+          "height": 4082
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1Goz-VV5BxA1U24JqdZHl3dCzBSfoI2AW.jpg",
+          "mediaKind": "photo",
+          "label": "KE_02559.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1Goz-VV5BxA1U24JqdZHl3dCzBSfoI2AW-preview.jpg",
+          "alt": "KE_02559.jpg",
+          "width": 6001,
+          "height": 4001
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1TvK-ggJYTUzOMh1Oxy6waS4lz1Is8Fhl.jpg",
+          "mediaKind": "photo",
+          "label": "KE_02538.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1TvK-ggJYTUzOMh1Oxy6waS4lz1Is8Fhl-preview.jpg",
+          "alt": "KE_02538.jpg",
+          "width": 6184,
+          "height": 4123
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1R6gHWJPq82WGr0u4OXod0owXAT7pKr9y.jpg",
+          "mediaKind": "photo",
+          "label": "KE_02858.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1R6gHWJPq82WGr0u4OXod0owXAT7pKr9y-preview.jpg",
+          "alt": "KE_02858.jpg",
+          "width": 5888,
+          "height": 3925
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1BdruBXarpWwsKxrM8Jq7BxAOsgJHRJHX.jpg",
+          "mediaKind": "photo",
+          "label": "SO5_6617.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1BdruBXarpWwsKxrM8Jq7BxAOsgJHRJHX-preview.jpg",
+          "alt": "SO5_6617.jpg",
+          "width": 7722,
+          "height": 5151
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1JZhbmFbW3K6xARzhuRFfC8_L9A0lXehP.jpg",
+          "mediaKind": "photo",
+          "label": "KE_02521.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1JZhbmFbW3K6xARzhuRFfC8_L9A0lXehP-preview.jpg",
+          "alt": "KE_02521.jpg",
+          "width": 4065,
+          "height": 6098
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1fVvqCgILD00h-2Y96TdhxoEikRBTMFU2.jpg",
+          "mediaKind": "photo",
+          "label": "KE_02590.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1fVvqCgILD00h-2Y96TdhxoEikRBTMFU2-preview.jpg",
+          "alt": "KE_02590.jpg",
+          "width": 6240,
+          "height": 4160
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1tTRS65T9kW9Loz24D8rvfKEuID7PD_FY.jpg",
+          "mediaKind": "photo",
+          "label": "KE_02640.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1tTRS65T9kW9Loz24D8rvfKEuID7PD_FY-preview.jpg",
+          "alt": "KE_02640.jpg",
+          "width": 6240,
+          "height": 4160
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1PwDwJ6DdQgyXXT6xGMeKsHZ2dNvYtp51.jpg",
+          "mediaKind": "photo",
+          "label": "KE_02752.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1PwDwJ6DdQgyXXT6xGMeKsHZ2dNvYtp51-preview.jpg",
+          "alt": "KE_02752.jpg",
+          "width": 6240,
+          "height": 4160
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/193PGZNWr6TJtd39wWNlcPDtRFKoeL0A9.jpg",
+          "mediaKind": "photo",
+          "label": "KE_03236.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/193PGZNWr6TJtd39wWNlcPDtRFKoeL0A9-preview.jpg",
+          "alt": "KE_03236.jpg",
+          "width": 6194,
+          "height": 4129
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1kRl2zMsXEI66BncHZOhWp2AC5q6Mmz6V.jpg",
+          "mediaKind": "photo",
+          "label": "SO5_6620.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1kRl2zMsXEI66BncHZOhWp2AC5q6Mmz6V-preview.jpg",
+          "alt": "SO5_6620.jpg",
+          "width": 7722,
+          "height": 5151
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/19fwxZWrnXjNFqHK8rdnKt7wyNWCuRFyH.jpg",
+          "mediaKind": "photo",
+          "label": "SO5_6623.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/19fwxZWrnXjNFqHK8rdnKt7wyNWCuRFyH-preview.jpg",
+          "alt": "SO5_6623.jpg",
+          "width": 7437,
+          "height": 4960
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1pUuLbtwQQSjYnQUFIzhR7ZAiUOjolKmm.jpg",
+          "mediaKind": "photo",
+          "label": "SO5_6680.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o6/1pUuLbtwQQSjYnQUFIzhR7ZAiUOjolKmm-preview.jpg",
+          "alt": "SO5_6680.jpg",
+          "width": 7958,
+          "height": 5308
+        }
+      ]
     }
   },
   "additions": [],
@@ -1965,6 +2315,16 @@
         "alt": "903605724_1595947995897802_1454150370268569888_n.jpg",
         "width": 2460,
         "height": 1080
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/b8c416eb-d8cd-4746-8a56-7a3121937230.png",
+        "mediaKind": "photo",
+        "label": "Shangri La Group 2026 Christmas - Merry Go Around Xmas Tree_1.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/b8c416eb-d8cd-4746-8a56-7a3121937230-preview.jpg",
+        "alt": "Shangri La Group 2026 Christmas - Merry Go Around Xmas Tree_1.png",
+        "width": 2752,
+        "height": 1536
       }
     ],
     "removed": [
@@ -2002,9 +2362,10 @@
       "assets/imported/o3/instagram/instagram-DVyFqafCIy3.mp4",
       "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1awi_wr7v33Y7iy6LgtJjWC6tx1q2mSMI-bcbfa964a9.jpg",
       "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/445b2a2b-b378-4e95-930c-ce0e9e9e2c3c.webp",
-      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1gyYc5cAhAeZfB6ABxhP_dEgkBtOM0KPV.jpg"
+      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1gyYc5cAhAeZfB6ABxhP_dEgkBtOM0KPV.jpg",
+      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/c3e3c69d-98a9-4f4b-be7e-84d0fdf87bf1.jpg"
     ]
   },
-  "revision": "eeba6abb-275d-4b7d-ba14-dc8fe0577e73",
-  "updatedAt": "2026-11-30T10:25:21.277Z"
+  "revision": "6aa26f0a-49e4-4960-a348-862629c779ae",
+  "updatedAt": "2026-11-30T12:40:34.704Z"
 }
