@@ -12,10 +12,11 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bodoni-moda.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/media/curtain-photographic-v2.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/media/curtain-photographic-v2.jpg" as="image" media="(max-width:760px)" fetchpriority="high">
+  <link rel="preload" href="artwork/curtain-desktop-v3.jpg" as="image" media="(min-width:761px)" fetchpriority="high">
   <link rel="preload" href="assets/media/tagline-blue-glitter-v5.png" as="image" fetchpriority="high">
   <link rel="stylesheet" href="styles.css?v=29.1-office1">
-  <link rel="stylesheet" href="materials.css?v=29.2-desktop">
+  <link rel="stylesheet" href="materials.css?v=29.3-curtain">
   <link rel="stylesheet" href="type-candidates.css?v=29.1">
   <link rel="stylesheet" href="seat-journey.css?v=29.1">
   <link rel="stylesheet" href="cinema-refinement.css?v=1">
@@ -45,7 +46,7 @@
     <section class="opening" id="top" aria-label="Ideas take the stage">
       <div class="opening-stage">
         <div class="opening-reveal" aria-hidden="true"><span class="eyebrow">The show is about to begin</span><p>Take your seat.</p><svg><use href="#star-art"/></svg></div>
-        <div class="hero-curtain hero-curtain-left" aria-hidden="true"><img class="curtain-fabric" src="assets/media/curtain-photographic-v2.jpg" alt="" fetchpriority="high"></div><div class="hero-curtain hero-curtain-right" aria-hidden="true"><img class="curtain-fabric" src="assets/media/curtain-photographic-v2.jpg" alt="" fetchpriority="high"></div>
+        <div class="hero-curtain hero-curtain-left" aria-hidden="true"><picture><source media="(min-width:761px)" srcset="artwork/curtain-desktop-v3.jpg"><img class="curtain-fabric" src="assets/media/curtain-photographic-v2.jpg" alt="" fetchpriority="high"></picture></div><div class="hero-curtain hero-curtain-right" aria-hidden="true"><picture><source media="(min-width:761px)" srcset="artwork/curtain-desktop-v3.jpg"><img class="curtain-fabric" src="assets/media/curtain-photographic-v2.jpg" alt="" fetchpriority="high"></picture></div>
         <div class="hero-content">
           <div class="tagline-wrap">
             <h1 class="visually-hidden">Ideas take the stage.</h1>
