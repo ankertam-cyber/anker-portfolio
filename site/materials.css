@@ -170,3 +170,24 @@ body.viewer-is-open{overflow:hidden}
   .cinema-label p{font-size:14px}
   html[data-typography] .cinema-section .cinema-help{font-size:18px}
 }
+
+/* Moderate desktop fold spacing and more visible animated lettering glints. */
+@media(min-width:761px){
+  .curtain-fabric{width:320%}
+  .hero-curtain-left .curtain-fabric{left:-60%}
+  .hero-curtain-right .curtain-fabric{right:-60%}
+  .tagline-lights{filter:brightness(1.6) drop-shadow(0 0 3px #7bd5ff99)}
+  .fairy-light{width:30px;height:30px}
+  .fairy-light:before{height:26px}
+  .fairy-light:after{width:22px}
+}
+
+/* Feather the desktop backlight into the curtain without blurring the silhouettes. */
+@media(min-width:761px){
+  .hero-scene{
+    -webkit-mask-image:linear-gradient(180deg,transparent,black 26%,black 92%,transparent),linear-gradient(90deg,transparent,rgba(0,0,0,.18) 3%,rgba(0,0,0,.65) 8%,black 15%,black 91%,transparent);
+    mask-image:linear-gradient(180deg,transparent,black 26%,black 92%,transparent),linear-gradient(90deg,transparent,rgba(0,0,0,.18) 3%,rgba(0,0,0,.65) 8%,black 15%,black 91%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-composite:intersect;
+  }
+}
