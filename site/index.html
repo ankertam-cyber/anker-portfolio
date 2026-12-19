@@ -23,8 +23,8 @@
   <script defer src="assets/vendor/vimeo-player-v27.js"></script>
   <script id="portfolio-entry" defer src="browser-app.4f9c3247a1fc.js"></script>
   <link rel="canonical" href="https://ankertam-cyber.github.io/anker-portfolio/">
-<link rel="stylesheet" href="premiere.css">
-  <script defer src="premiere.js"></script>
+<link rel="stylesheet" href="premiere.css?v=2">
+  <script defer src="premiere.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>
@@ -45,12 +45,12 @@
   </nav>
 
   <button id="soundtrack" hidden>Sound on</button>
-  <audio id="announcement" preload="none" src="welcome-yue.mp3"></audio>
+  <audio id="announcement" preload="none" src="welcome-en.mp3"></audio>
   <main>
     <section class="opening" id="top" aria-label="Ideas take the stage">
       <div class="opening-stage">
           <div class="house-lights" aria-hidden="true"></div>
-          <div id="arrival" hidden><p>Take your seat.</p><button id="listen">Enter with sound</button><button id="quiet">Enter silently</button></div>
+          <div class="beam" aria-hidden="true"></div><div id="arrival" hidden><p>Take your seat.</p><button id="listen">Enter with sound</button><button id="quiet">Enter silently</button></div>
           <button id="skip-intro" hidden>Skip intro</button>
         <div class="opening-reveal" aria-hidden="true"><span class="eyebrow">The show is about to begin</span><p>Take your seat.</p><svg><use href="#star-art"/></svg></div>
         <div class="hero-curtain hero-curtain-left" aria-hidden="true"><picture><source media="(min-width:761px)" srcset="artwork/curtain-desktop-v3.jpg"><img class="curtain-fabric" src="assets/media/curtain-photographic-v2.jpg" alt="" fetchpriority="high"></picture></div><div class="hero-curtain hero-curtain-right" aria-hidden="true"><picture><source media="(min-width:761px)" srcset="artwork/curtain-desktop-v3.jpg"><img class="curtain-fabric" src="assets/media/curtain-photographic-v2.jpg" alt="" fetchpriority="high"></picture></div>
@@ -65,7 +65,7 @@
             <canvas id="scene-canvas" aria-hidden="true"></canvas>
           </div>
           <div class="opening-controls">
-            <button id="begin-show" class="begin-show"><span>SCROLL TO BEGIN</span><span class="begin-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <button id="begin-show" class="begin-show"><span>OPEN CURTAINS</span><span class="begin-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
           </div>
         </div>
         <span class="opening-footnote">From a first thought to a shared experience.</span>
@@ -115,7 +115,7 @@
         <label for="project-search" class="eyebrow">Find a project</label><input id="project-search" type="search" placeholder="Search by project, brand or year…" autocomplete="off">
         <p id="search-count" class="search-count" aria-live="polite"></p><div id="archive-list" class="archive-list"></div>
       </div>
-      <div id="ticket-machine" class="ticket-machine" aria-live="polite"><div class="ticket-slot" aria-hidden="true"></div><div id="ticket-output"></div><p class="ticket-invitation">The next show could be yours.</p></div>
+
       <noscript><p>Enable JavaScript to explore the projects, or <a href="#contact">contact Anker at the box office</a>.</p></noscript>
       <p id="catalogue-error" class="load-error" hidden>The project index could not load. Please refresh, or <a href="#contact">contact Anker at the box office</a>.</p>
     </section>
@@ -133,6 +133,7 @@
         <div class="box-office-window"><div class="office-panel office-panel-left" aria-hidden="true"></div><div class="office-panel office-panel-right" aria-hidden="true"></div><div class="contact-content"><p class="eyebrow">An invitation to collaborate</p><h2>Let’s make<br>the next show.</h2><a class="contact-email" href="mailto:ankertam@gmail.com">ankertam@gmail.com <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><div class="contact-links"><a href="https://www.linkedin.com/in/anker-tam-a733a4266/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#about">About Anker</a></div></div><button class="desk-bell" id="desk-bell" aria-label="Ring the box office bell"><img class="bell-art" src="assets/media/box-office-bell-256-v3.png" alt="" width="256" height="192" loading="lazy" decoding="async" aria-hidden="true"></button></div>
         <div class="box-office-counter" aria-hidden="true"></div>
       </div>
+      <div id="ticket-machine" class="ticket-machine" aria-live="polite"><div class="ticket-slot" aria-hidden="true"></div><div id="ticket-output"></div><p class="ticket-invitation"><button id="reprint" type="button">Print again</button></p></div>
       <p id="bell-message" class="bell-message" role="status">Your next idea is welcome here.</p>
     </section>
   </main>

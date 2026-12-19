@@ -53,3 +53,17 @@ body:has(dialog[open]) #soundtrack,body:has(.site-menu:not([hidden])) #soundtrac
 #work .cinema-category-switch button:hover,#arrival button:hover,.pet-copy button:hover{border-color:#efcc8a}
 #ticket-output{position:relative;isolation:isolate}
 #ticket-output .invitation-ticket{background-color:#e6ecf0!important;background-image:linear-gradient(115deg,#ffffff50,transparent 55%,#9bacc32b)!important}
+.beam{position:absolute;inset:0;pointer-events:none;z-index:17;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 34% 54% at 63% 62%,#b3dbff66,#5cafff20 48%,transparent 80%);transform-origin:65% 80%}
+.rising .beam{animation:sweep 6s both}
+@keyframes sweep{0%,9%{opacity:0;transform:translateX(28%) scale(.35)}35%{opacity:.92;transform:translateX(7%) scale(.78)}65%{opacity:.68;transform:translateX(-5%) scale(1.21)}100%{opacity:0;transform:scale(1.42)}}
+.rising .hero-scene{animation:shadow-in 6s both!important;transform-origin:60% 90%}
+@keyframes shadow-in{0%,16%{opacity:0;filter:brightness(.12) blur(18px);scale:1.23}40%{opacity:.7;filter:brightness(.65) blur(6px);scale:1.1}78%,100%{opacity:1;filter:none;scale:1}}
+.rising .house-lights{animation-duration:6s}
+.rising .tagline-wrap{animation:write-on 6s both!important}
+@keyframes write-on{0%,55%{opacity:0;clip-path:inset(0 0 100% 0)}65%{opacity:1}100%{opacity:1;clip-path:inset(0)}}
+#contact #ticket-machine{width:min(95%,570px);margin:38px auto 12px;position:relative;z-index:4}
+#contact .ticket-slot{height:14px;border:2px solid #bda377;border-radius:10px;background:#040507;box-shadow:0 -4px 18px #d8ae6430,inset 0 3px 4px #000}
+#reprint{background:none;border:1px solid #aa966b;color:#f2dbb9;border-radius:22px;padding:11px 24px;cursor:pointer;font:14px Arial}
+#contact .ticket-invitation{opacity:1;visibility:visible;margin:0 auto;text-align:center}
+#contact .invitation-link{pointer-events:auto}
+@media(max-width:760px){.beam{background-position:50% 75%}#contact #ticket-machine{width:100%}}

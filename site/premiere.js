@@ -51,18 +51,40 @@ function enter(audible){
   }
   skip.hidden=false
   if(!reduced())stage.classList.add('rising')
-  timer=setTimeout(()=>{if(audible&&!voice.paused&&!voice.ended){voice.addEventListener("ended",finish,{once:true});timer=setTimeout(finish,5000)}else finish()},reduced()&&!audible?0:8100)
+  timer=setTimeout(()=>{if(audible&&!voice.paused&&!voice.ended){voice.addEventListener("ended",finish,{once:true});timer=setTimeout(finish,5000)}else finish()},reduced()&&!audible?0:6200)
 }
 function lobby(){
   finish();music(false);sound.hidden=true
   arrival.hidden=false;stage.classList.add('waiting')
 }
-if(!location.hash&&scrollY<5)lobby()
+if((!location.hash||location.hash==='#top')&&scrollY<5)lobby()
+let travelling=0
+function travel(to,ms,done){
+  cancelAnimationFrame(travelling)
+  const from=scrollY,start=performance.now()
+  function step(t){
+    const u=Math.max(0,Math.min(1,(t-start)/ms))
+    window.scrollTo({top:from+(to-from)*(1-Math.cos(Math.PI*u))/2,behavior:'instant'})
+    if(u<1)travelling=requestAnimationFrame(step)
+    else done?.()
+  }
+  travelling=requestAnimationFrame(step)
+}
+for(const type of ['wheel','touchstart','keydown'])addEventListener(type,()=>cancelAnimationFrame(travelling),{passive:true})
+$('begin-show').addEventListener('click',e=>{
+  if(reduced())return
+  e.stopImmediatePropagation();finish()
+  travel($('work').getBoundingClientRect().top+scrollY,2450)
+},true)
+$('replay-opening').addEventListener('click',e=>{
+  e.stopImmediatePropagation()
+  window.scrollTo({top:0,behavior:'instant'});lobby()
+},true)
 $('listen').onclick=()=>enter(true)
 $('quiet').onclick=()=>enter(false)
 skip.onclick=finish
 sound.onclick=()=>music(!enabled)
-$('replay-opening').addEventListener('click',()=>setTimeout(lobby,950))
+
 window.addEventListener('scroll',()=>{if(scrollY>innerHeight*.32&&(!arrival.hidden||!skip.hidden))finish()},{passive:true})
 function watchFilm(){
   mutedByFilm=document.hidden||!!document.querySelector('dialog[open]')||[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted)
@@ -109,17 +131,22 @@ function light(){
 image.addEventListener('load',light);light()
 
 const output=$('ticket-output')
-let current,seen=false,requested=false
+let current,seen=false,requested=false,observer
+$('reprint').onclick=()=>$('issue-ticket').click()
 $("issue-ticket").addEventListener("click",()=>{requested=true},true)
 function attach(){
   const card=output.querySelector('article:not([inert])')
   if(!card||current===card)return
+  observer?.disconnect()
   current=card;card.classList.remove('issuing')
+  const link=card.querySelector('a')
+  link.href='mailto:ankertam@gmail.com?subject=Project%20enquiry'
+  link.textContent='EMAIL ANKER'
   // Subdivide the printed face so the free edge can curl independently.
   let strips=[]
   function surface(){
     if(strips.length)return
-    
+
     for(let i=0;i<12;i++){
       const strip=card.cloneNode(true)
       strip.inert=true;strip.setAttribute('aria-hidden','true')
@@ -132,12 +159,12 @@ function attach(){
   function run(t){
     if(!card.isConnected)return
     const dt=Math.min(.025,(t-last)/1000);last=t
-    const u=Math.min(1,(t-start)/1650)
+    const u=Math.min(1,(t-start)/2500)
     const feed=u*u*(3-2*u)
     const length=card.offsetHeight
     const rest=drag===null?0:target
     v+=((rest-y)*145-v*15)*dt;y+=v*dt
-    const bend=Math.sin(feed*Math.PI)*10+y*.22
+    const bend=Math.sin(feed*Math.PI)*14+y*.22+Math.sin(17*u)*Math.pow(u,3)*(1-u)*30
     card.style.transform='translateY('+(-(1-feed)*(length+20)+Math.min(0,y*.25))+'px) rotateX('+bend+'deg) skewX('+(y*.012)+'deg)'
     surface()
     let top=-(1-feed)*(length+20)
@@ -156,7 +183,7 @@ function attach(){
   }
   function wake(){if(!frame){last=performance.now();frame=requestAnimationFrame(run)}}
   function print(){
-    if(reduced())return
+    if(reduced()){card.style.opacity=String(1);return}
     start=performance.now();wake()
     for(let i=0;i<27;i++)tone(87+14*Math.sin(i/9),.075,.028,i*.054)
   }
@@ -169,13 +196,17 @@ function attach(){
     target=Math.max(-90,Math.min(120,e.clientY-drag));wake()
   }
   card.onlostpointercapture=()=>{drag=null;wake()}
-  if(seen){if(requested)print();requested=false}
-  else{
-    const io=new IntersectionObserver(([entry])=>{
-      if(entry.isIntersecting){io.disconnect();if(current!==card)return;seen=true;requested=false;print()}
-    },{threshold:.25})
-    io.observe(output)
-  }
+  if(reduced()||seen&&!requested){requested=false;return}
+  requested=false
+  card.style.opacity='0'
+  observer=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting&&current===card){
+      observer.disconnect();seen=true
+      if(reduced())card.style.opacity=''
+      else print()
+    }
+  },{threshold:.7})
+  observer.observe(output)
 }
 new MutationObserver(attach).observe(output,{childList:true});attach()
 })()
