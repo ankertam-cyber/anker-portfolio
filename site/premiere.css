@@ -1,10 +1,8 @@
 .house-lights{position:absolute;inset:0;pointer-events:none;z-index:18;background:radial-gradient(ellipse at 60% 68%,transparent 0%,#02040977 45%,#020409 85%),#020409c9;opacity:0}
 .waiting .house-lights{opacity:1}
-.rising .house-lights{animation:house-up 8s both}
-@keyframes house-up{0%,26%{opacity:1}68%{opacity:.44}100%{opacity:0}}
+.rising .house-lights{animation:house-up 2s both}
+@keyframes house-up{0%,5%{opacity:1}45%{opacity:.32}100%{opacity:0}}
 .waiting .hero-content,.rising .opening-controls,.waiting .opening-footnote,.rising .opening-footnote{visibility:hidden}
-.rising .tagline-wrap{animation:signature 8s both}
-@keyframes signature{0%,66%{opacity:0;filter:blur(5px)}100%{opacity:1;filter:none}}
 #soundtrack{color:#f2e6cf;z-index:32;position:absolute;pointer-events:auto}
 #soundtrack,.pet-copy button{font:500 13px/1.2 Arial,sans-serif;letter-spacing:.025em;background:#090f18ab;color:inherit;border:1px solid #d6bc9066;padding:14px 18px;border-radius:30px;cursor:pointer}
 .pet-copy button[aria-pressed=true]{background:#e7d8bc;color:#16140f}
@@ -18,8 +16,6 @@ body:has(dialog[open]) #soundtrack,body:has(.site-menu:not([hidden])) #soundtrac
 #work .screen-glow,#work .screen-floor,#work.show-originals .auditorium-light{display:none}
 #work .cinema-map{background:transparent;position:relative}
 #work .auditorium-light{position:absolute;pointer-events:none;z-index:-1;left:50%;transform:translateX(-50%);width:min(155%,1900px);background:radial-gradient(ellipse 50% 65% at 50% 35%,currentColor 0%,transparent 100%);color:var(--spill,#6ba6fa28);opacity:.78;transition:color .85s ease}
-#work .cinema-map:before,#work .cinema-map:after{content:"";position:absolute;inset:3% auto 3% 0;width:3px;background:repeating-linear-gradient(transparent 0 47px,#efcd94 47px 51px);filter:drop-shadow(0 0 5px #ffb453);pointer-events:none}
-#work .cinema-map:after{right:0;left:auto}
 #work.show-originals :is(.screen-shell,.cinema-label,.cinema-controls,.cinema-map,.cinema-help,.selection-bar){display:none!important}
 #originals:not([hidden]){display:grid;grid-template-columns:1fr 1fr;text-align:left;background:#1c1713;color:#f6e9cf;max-width:1150px;margin:36px auto;border:1px solid #b89b694f}
 .pet-art{background:linear-gradient(#050300a6,transparent 45%),url(artwork/curtain-desktop-v3.jpg) 80% 70% / auto 120%;filter:sepia(.94);padding:28px}
@@ -44,22 +40,18 @@ body:has(dialog[open]) #soundtrack,body:has(.site-menu:not([hidden])) #soundtrac
 }
 .waiting :is(.hero-scene,.tagline-wrap,.opening-controls,.opening-footnote),.rising :is(.opening-controls,.opening-footnote){opacity:0!important;pointer-events:none!important}
 .waiting .hero-content{display:none!important}
-.rising .hero-scene{animation:projector 8s both!important}
-.rising .tagline-wrap{animation:signature 8s both!important}
-@keyframes projector{0%,24%{opacity:0;filter:brightness(.2) blur(8px)}65%{opacity:.95;filter:brightness(.93) blur(.3px)}100%{opacity:1;filter:none}}
 .pet-art{background-image:linear-gradient(#05030070,transparent 45%),url(assets/media/character-master.png),url(artwork/curtain-desktop-v3.jpg);background-size:cover,auto 100%,cover;background-position:center,55% bottom,center;background-repeat:no-repeat}
 #originals .pet-copy p{min-height:5em}
 #work .cinema-category-switch button:hover,.pet-copy button:hover{border-color:#efcc8a}
 #ticket-output{position:relative;isolation:isolate}
 #ticket-output .invitation-ticket{background-color:#e6ecf0!important;background-image:linear-gradient(115deg,#ffffff50,transparent 55%,#9bacc32b)!important}
 .beam{position:absolute;inset:0;pointer-events:none;z-index:17;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 34% 54% at 63% 62%,#b3dbff66,#5cafff20 48%,transparent 80%);transform-origin:65% 80%}
-.rising .beam{animation:sweep 6s both}
+.rising .beam{animation:sweep 2s both}
 @keyframes sweep{0%,9%{opacity:0;transform:translateX(28%) scale(.35)}35%{opacity:.92;transform:translateX(7%) scale(.78)}65%{opacity:.68;transform:translateX(-5%) scale(1.21)}100%{opacity:0;transform:scale(1.42)}}
-.rising .hero-scene{animation:shadow-in 6s both!important;transform-origin:60% 90%}
-@keyframes shadow-in{0%,16%{opacity:0;filter:brightness(.12) blur(18px);scale:1.23}40%{opacity:.7;filter:brightness(.65) blur(6px);scale:1.1}78%,100%{opacity:1;filter:none;scale:1}}
-.rising .house-lights{animation-duration:6s}
-.rising .tagline-wrap{animation:write-on 6s both!important}
-@keyframes write-on{0%,55%{opacity:0;clip-path:inset(0 0 100% 0)}65%{opacity:1}100%{opacity:1;clip-path:inset(0)}}
+.rising .hero-scene{animation:shadow-in 1.85s both!important}
+@keyframes shadow-in{0%{opacity:0;filter:brightness(.3) blur(8px)}55%{opacity:.92;filter:brightness(.95) blur(1px)}80%{opacity:1;filter:brightness(1.07)}100%{opacity:1;filter:none}}
+.rising .tagline-wrap{animation:write-on 1.45s both!important}
+@keyframes write-on{0%,12%{opacity:0;clip-path:inset(0 0 100% 0)}65%{opacity:1}100%{opacity:1;clip-path:inset(0)}}
 #contact #ticket-machine{width:min(95%,570px);margin:38px auto 12px;position:relative;z-index:4}
 #contact .ticket-slot{height:14px;border:2px solid #bda377;border-radius:10px;background:#040507;box-shadow:0 -4px 18px #d8ae6430,inset 0 3px 4px #000}
 #reprint{background:none;border:1px solid #aa966b;color:#f2dbb9;border-radius:22px;padding:11px 24px;cursor:pointer;font:14px Arial}
@@ -67,3 +59,14 @@ body:has(dialog[open]) #soundtrack,body:has(.site-menu:not([hidden])) #soundtrac
 #contact .invitation-link{pointer-events:auto}
 @media(max-width:760px){.beam{background-position:50% 75%}#contact #ticket-machine{width:100%}}
 #soundtrack{bottom:max(18px,env(safe-area-inset-bottom));min-width:76px;min-height:42px;backdrop-filter:blur(8px)}
+
+/* Attach each pair of lights to the gap between two rows. */
+#work .seat-row:not(:last-child)::after{
+  content:"";position:absolute;pointer-events:none;left:0;right:0;top:var(--aisle-y,100%);height:4px;
+  transform:translateY(-50%);filter:drop-shadow(0 0 4px #ffb453);
+  background:radial-gradient(circle,#ffe2af 1.35px,transparent 2px) left center/4px 4px no-repeat,
+    radial-gradient(circle,#ffe2af 1.35px,transparent 2px) right center/4px 4px no-repeat
+}
+#work .row-letter{left:2px;transform:translateX(-50%)}
+button.pov-close{display:inline-flex;position:relative;align-items:center;justify-content:center;text-align:center;padding:0 21px;line-height:1.2;min-height:44px}
+button.pov-close .ui-icon{position:absolute;left:1px;top:50%;transform:translateY(-50%);margin:0;width:15px;height:15px}

@@ -1,7 +1,7 @@
 (()=>{
 const $=id=>document.getElementById(id), stage=$('top'), voice=$('announcement'), sound=$('soundtrack')
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off'
-const score=new Audio("score.mp3")
+const score=new Audio("velvet-bounce.mp3")
 score.loop=true;score.preload="none"
 let ctx,master,timer,enabled=false,mutedByFilm=false
 function tone(freq,duration,level,delay=0){
@@ -15,7 +15,7 @@ function tone(freq,duration,level,delay=0){
 }
 function level(){
   if(!ctx)return
-  const volume=enabled&&!mutedByFilm?(voice.paused ? .32 : .075):0
+  const volume=enabled&&!mutedByFilm?(voice.paused ? .21 : .055):0
   master.gain.setTargetAtTime(volume,ctx.currentTime,volume > .1 ? .75 : .06)
 }
 voice.addEventListener('pause',level)
@@ -56,7 +56,7 @@ function begin(){
   finish();intro=true
   voice.currentTime=0
   if(!reduced())stage.classList.add('rising')
-  timer=setTimeout(finish,6200)
+  timer=setTimeout(finish,2050)
   if(!muted)startAudio()
 }
 sound.hidden=false
@@ -89,7 +89,7 @@ for(const type of ['wheel','touchstart','keydown'])addEventListener(type,()=>can
 $('begin-show').addEventListener('click',e=>{
   if(reduced())return
   e.stopImmediatePropagation();finish()
-  travel($('work').getBoundingClientRect().top+scrollY,2450)
+  travel($('work').getBoundingClientRect().top+scrollY,1350)
 },true)
 $('replay-opening').addEventListener('click',e=>{
   e.stopImmediatePropagation()
@@ -132,7 +132,21 @@ const wash=document.createElement('div')
 wash.className='auditorium-light'
 wash.setAttribute('aria-hidden','true')
 $('work').prepend(wash)
+function alignRows(){
+  const rows=[...map.querySelectorAll('.seat-row')]
+  const centres=rows.map(row=>{
+    const label=row.querySelector('.row-letter')
+    return row.offsetTop+label.offsetTop+label.offsetHeight/2
+  })
+  rows.slice(0,-1).forEach((row,i)=>{
+    const gap=(centres[i]+centres[i+1])/2-row.offsetTop
+    row.style.setProperty('--aisle-y',gap+'px')
+  })
+}
+new MutationObserver(alignRows).observe(map,{childList:true})
+document.fonts.ready.then(alignRows)
 function alignLight(){
+  alignRows()
   if(!shell.offsetHeight)return
   const edge=shell.offsetTop+shell.offsetHeight-20
   const reach=map.offsetTop-edge+map.offsetHeight*.76
