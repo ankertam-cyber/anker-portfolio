@@ -126,6 +126,22 @@ function thirdRoom(on){
 }
 third.onclick=()=>thirdRoom(true)
 tabs.forEach(el=>el.addEventListener('click',()=>{thirdRoom(false);tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===el))) }))
+// One continuous pool of reflected light, centred at the bottom of the screen.
+const shell=document.querySelector('.screen-shell'),map=$('cinema-map')
+const wash=document.createElement('div')
+wash.className='auditorium-light'
+wash.setAttribute('aria-hidden','true')
+$('work').prepend(wash)
+function alignLight(){
+  if(!shell.offsetHeight)return
+  const edge=shell.offsetTop+shell.offsetHeight-20
+  const reach=map.offsetTop-edge+map.offsetHeight*.76
+  wash.style.top=(edge-reach*.35/.65)+'px'
+  wash.style.height=reach/.65+'px'
+}
+const sizes=new ResizeObserver(alignLight)
+for(const el of [shell,map,$('work')])sizes.observe(el)
+alignLight()
 const image=$('screen-image'),sample=document.createElement('canvas')
 sample.width=sample.height=5
 function light(){
