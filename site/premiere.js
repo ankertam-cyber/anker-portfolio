@@ -1,0 +1,181 @@
+(()=>{
+const $=id=>document.getElementById(id), stage=$('top'), arrival=$('arrival'), voice=$('announcement'), sound=$('soundtrack'), skip=$('skip-intro')
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off'
+const score=new Audio("score.mp3")
+score.loop=true;score.preload="none"
+let ctx,master,timer,enabled=false,mutedByFilm=false
+function tone(freq,duration,level,delay=0){
+  if(!enabled||!ctx)return
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay
+  o.frequency.value=freq
+  g.gain.setValueAtTime(0,t)
+  g.gain.linearRampToValueAtTime(level,t+Math.min(.09,duration*.2))
+  g.gain.exponentialRampToValueAtTime(.0001,t+duration)
+  o.connect(g).connect(master);o.start(t);o.stop(t+duration+.02)
+}
+function level(){
+  if(!ctx)return
+  const volume=enabled&&!mutedByFilm?(voice.paused ? .32 : .075):0
+  master.gain.setTargetAtTime(volume,ctx.currentTime,volume > .1 ? .75 : .06)
+}
+voice.addEventListener('pause',level)
+voice.addEventListener('playing',level)
+function music(on){
+  enabled=on
+  sound.textContent=on?'Sound on Ⅱ':'Sound off ♪'
+  sound.setAttribute('aria-pressed',String(on))
+  if(on){
+    if(!ctx){
+      ctx=new AudioContext()
+      master=ctx.createGain()
+      master.gain.value=0
+      ctx.createMediaElementSource(score).connect(master).connect(ctx.destination)
+    }
+    ctx.resume();score.play().catch(()=>music(false))
+  }else{
+    voice.pause();score.pause()
+  }
+  level()
+}
+function finish(){
+  clearTimeout(timer);stage.classList.remove('waiting','rising')
+  arrival.hidden=skip.hidden=true;voice.pause()
+}
+function enter(audible){
+  arrival.hidden=true;stage.classList.remove('waiting')
+  sound.hidden=false
+  if(audible){
+    voice.currentTime=0
+    voice.play().catch(()=>{skip.textContent='Skip intro ↗'})
+    music(true)
+  }
+  skip.hidden=false
+  if(!reduced())stage.classList.add('rising')
+  timer=setTimeout(()=>{if(audible&&!voice.paused&&!voice.ended){voice.addEventListener("ended",finish,{once:true});timer=setTimeout(finish,5000)}else finish()},reduced()&&!audible?0:8100)
+}
+function lobby(){
+  finish();music(false);sound.hidden=true
+  arrival.hidden=false;stage.classList.add('waiting')
+}
+if(!location.hash&&scrollY<5)lobby()
+$('listen').onclick=()=>enter(true)
+$('quiet').onclick=()=>enter(false)
+skip.onclick=finish
+sound.onclick=()=>music(!enabled)
+$('replay-opening').addEventListener('click',()=>setTimeout(lobby,950))
+window.addEventListener('scroll',()=>{if(scrollY>innerHeight*.32&&(!arrival.hidden||!skip.hidden))finish()},{passive:true})
+function watchFilm(){
+  mutedByFilm=document.hidden||!!document.querySelector('dialog[open]')||[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted)
+  if(mutedByFilm)voice.pause()
+  level()
+}
+new MutationObserver(watchFilm).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
+for(const ev of ['visibilitychange','play','pause','volumechange'])document.addEventListener(ev,watchFilm,true)
+
+const stories=[
+ ['Life with<br>my dog.','I wanted one place to look back on my dog’s walks and health. So I built a daily log that keeps those little details together.'],
+ ['A familiar<br>rhythm.','I made a collection of music for my dog, with the gentle pulse of a heartbeat. The app plays it in the background to keep a dog company.']
+]
+const originals=$('originals'),third=$('third'),tabs=[...document.querySelectorAll('[data-cinema-category]')]
+const choices=[...originals.querySelectorAll('button')]
+function showStory(i){
+  originals.querySelector('small').textContent='THE ORIGINALS   /   0'+(i+1)
+  originals.querySelector('h3').innerHTML=stories[i][0]
+  originals.querySelector('p').textContent=stories[i][1]
+  choices.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
+  originals.querySelector('.pet-art').style.filter=i?'sepia(.32)':'sepia(.94)'
+}
+choices.forEach((el,i)=>el.onclick=()=>showStory(i));showStory(0)
+function thirdRoom(on){
+  originals.hidden=!on
+  $('work').classList.toggle('show-originals',on)
+  third.setAttribute('aria-pressed',String(on))
+  if(on)tabs.forEach(el=>el.setAttribute('aria-pressed','false'))
+}
+third.onclick=()=>thirdRoom(true)
+tabs.forEach(el=>el.addEventListener('click',()=>{thirdRoom(false);tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===el))) }))
+const image=$('screen-image'),sample=document.createElement('canvas')
+sample.width=sample.height=5
+function light(){
+  if(!image.naturalWidth)return
+  try{
+    const c=sample.getContext('2d',{willReadFrequently:true})
+    c.drawImage(image,0,0,5,5)
+    const data=c.getImageData(0,0,5,5).data,rgb=[0,0,0]
+    for(let i=0;i<data.length;i+=4)rgb.forEach((_,k)=>rgb[k]+=data[i+k]/25)
+    $('work').style.setProperty('--spill','rgba('+rgb.map(v=>Math.min(255,Math.round(v*1.55+12))).join(',')+',.31)')
+  }catch{}
+}
+image.addEventListener('load',light);light()
+
+const output=$('ticket-output')
+let current,seen=false,requested=false
+$("issue-ticket").addEventListener("click",()=>{requested=true},true)
+function attach(){
+  const card=output.querySelector('article:not([inert])')
+  if(!card||current===card)return
+  current=card;card.classList.remove('issuing')
+  // Subdivide the printed face so the free edge can curl independently.
+  let strips=[]
+  function surface(){
+    if(strips.length)return
+    
+    for(let i=0;i<12;i++){
+      const strip=card.cloneNode(true)
+      strip.inert=true;strip.setAttribute('aria-hidden','true')
+      strip.style.cssText='position:absolute;margin:0;pointer-events:none;left:'+card.offsetLeft+'px;top:'+card.offsetTop+'px;width:'+card.offsetWidth+'px;height:'+card.offsetHeight+'px;clip-path:inset('+(100*i/12)+'% 0 '+Math.max(0,100-(i+1)*100/12-.38)+'% 0);transform-origin:center '+(i/12*100)+'%'
+      output.append(strip);strips.push(strip)
+    }
+    card.style.opacity='0'
+  }
+  let y=0,v=0,drag=null,target=0,frame=0,last=0,start=0
+  function run(t){
+    if(!card.isConnected)return
+    const dt=Math.min(.025,(t-last)/1000);last=t
+    const u=Math.min(1,(t-start)/1650)
+    const feed=u*u*(3-2*u)
+    const length=card.offsetHeight
+    const rest=drag===null?0:target
+    v+=((rest-y)*145-v*15)*dt;y+=v*dt
+    const bend=Math.sin(feed*Math.PI)*10+y*.22
+    card.style.transform='translateY('+(-(1-feed)*(length+20)+Math.min(0,y*.25))+'px) rotateX('+bend+'deg) skewX('+(y*.012)+'deg)'
+    surface()
+    let top=-(1-feed)*(length+20)
+    strips.forEach((strip,i)=>{
+      const f=i/11,angle=(bend*2.1+v*.018)*f*f
+      const scale=Math.cos(angle*Math.PI/180)
+      strip.style.transform='translateY('+(top-i*length/12)+'px) scaleY('+scale+')'
+      strip.style.filter='brightness('+(1-angle*.004)+')'
+      top+=length/12*scale
+    })
+    if(u<1||Math.abs(y-rest)>.04||Math.abs(v)>.05)frame=requestAnimationFrame(run)
+    else {
+      frame=0;strips.forEach(el=>el.remove());strips=[]
+      card.style.opacity='';card.style.transform=''
+    }
+  }
+  function wake(){if(!frame){last=performance.now();frame=requestAnimationFrame(run)}}
+  function print(){
+    if(reduced())return
+    start=performance.now();wake()
+    for(let i=0;i<27;i++)tone(87+14*Math.sin(i/9),.075,.028,i*.054)
+  }
+  card.onpointerdown=e=>{
+    if(reduced()||e.target.closest('a')||e.button!==0)return
+    drag=e.clientY;card.setPointerCapture(e.pointerId)
+  }
+  card.onpointermove=e=>{
+    if(drag===null)return
+    target=Math.max(-90,Math.min(120,e.clientY-drag));wake()
+  }
+  card.onlostpointercapture=()=>{drag=null;wake()}
+  if(seen){if(requested)print();requested=false}
+  else{
+    const io=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting){io.disconnect();if(current!==card)return;seen=true;requested=false;print()}
+    },{threshold:.25})
+    io.observe(output)
+  }
+}
+new MutationObserver(attach).observe(output,{childList:true});attach()
+})()

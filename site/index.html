@@ -23,6 +23,8 @@
   <script defer src="assets/vendor/vimeo-player-v27.js"></script>
   <script id="portfolio-entry" defer src="browser-app.4f9c3247a1fc.js"></script>
   <link rel="canonical" href="https://ankertam-cyber.github.io/anker-portfolio/">
+<link rel="stylesheet" href="premiere.css">
+  <script defer src="premiere.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>
@@ -42,9 +44,14 @@
     <a class="menu-email" href="mailto:ankertam@gmail.com">ankertam@gmail.com <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </nav>
 
+  <button id="soundtrack" hidden>Sound on</button>
+  <audio id="announcement" preload="none" src="welcome-yue.mp3"></audio>
   <main>
     <section class="opening" id="top" aria-label="Ideas take the stage">
       <div class="opening-stage">
+          <div class="house-lights" aria-hidden="true"></div>
+          <div id="arrival" hidden><p>Take your seat.</p><button id="listen">Enter with sound</button><button id="quiet">Enter silently</button></div>
+          <button id="skip-intro" hidden>Skip intro ↗</button>
         <div class="opening-reveal" aria-hidden="true"><span class="eyebrow">The show is about to begin</span><p>Take your seat.</p><svg><use href="#star-art"/></svg></div>
         <div class="hero-curtain hero-curtain-left" aria-hidden="true"><picture><source media="(min-width:761px)" srcset="artwork/curtain-desktop-v3.jpg"><img class="curtain-fabric" src="assets/media/curtain-photographic-v2.jpg" alt="" fetchpriority="high"></picture></div><div class="hero-curtain hero-curtain-right" aria-hidden="true"><picture><source media="(min-width:761px)" srcset="artwork/curtain-desktop-v3.jpg"><img class="curtain-fabric" src="assets/media/curtain-photographic-v2.jpg" alt="" fetchpriority="high"></picture></div>
         <div class="hero-content">
@@ -71,7 +78,17 @@
       <div class="cinema-category-switch" role="group" aria-label="Portfolio cinema">
         <button type="button" data-cinema-category="c1" aria-pressed="true"><span class="cinema-btn-label">CINEMA 01</span><span class="cinema-btn-detail">Executed projects</span></button>
         <button type="button" data-cinema-category="c2" aria-pressed="false" aria-label="Cinema 02 — Concepts, graphics and website design"><span class="cinema-btn-label">CINEMA 02</span><span class="cinema-btn-detail">Concepts &amp; design</span></button>
+        <button id="third" aria-controls="originals" aria-pressed="false"><span class="cinema-btn-label">CINEMA 03</span><span class="cinema-btn-detail">The Originals</span></button>
       </div>
+      <section id="originals" hidden aria-label="Cinema 03, The Originals">
+        <div class="pet-art"><span>ANKER TAM &nbsp; / &nbsp; PERSONAL PROJECTS</span></div>
+        <div class="pet-copy">
+          <small>THE ORIGINALS &nbsp; / &nbsp; 01</small>
+          <h3>Life with<br>my dog.</h3>
+          <p></p>
+          <div><button aria-pressed="true">01 &nbsp; Daily log</button><button aria-pressed="false">02 &nbsp; Music</button></div>
+        </div>
+      </section>
       <div class="screen-shell">
         <div class="screen-glow" aria-hidden="true"></div>
         <button class="cinema-screen" id="screen-open" aria-label="View BAM Festival full screen">
@@ -92,7 +109,7 @@
       <div id="cinema-map" class="cinema-map" role="group" aria-label="Cinema 01 project seats"></div>
       <p class="cinema-help">Swipe for more seats in this cinema <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M8 8l-4 4 4 4m8-8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
       <div class="selection-bar" aria-live="polite"><span class="eyebrow" id="selected-seat">SEAT A01</span><span id="selected-title">BAM Festival</span></div>
-      <button id="issue-ticket" class="outline-button">AN INVITATION TO WHAT’S NEXT <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button id="issue-ticket" class="outline-button">PRINT YOUR TICKET <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button id="archive-toggle" class="text-button" aria-expanded="false" aria-controls="archive-panel">Browse the project index <span aria-hidden="true">+</span></button>
       <div id="archive-panel" class="archive-panel" hidden>
         <label for="project-search" class="eyebrow">Find a project</label><input id="project-search" type="search" placeholder="Search by project, brand or year…" autocomplete="off">
@@ -105,7 +122,7 @@
 
     <section class="about-section section-wrap" id="about" aria-labelledby="about-title">
       <div class="section-kicker"><span>02 / Behind the ideas</span><span>Hong Kong</span></div>
-      <div class="about-grid"><div><p class="eyebrow">Meet the mind behind the curtain.</p><h2 id="about-title">Hello,<br>I’m Anker.</h2></div><div class="about-copy"><p>I’m Anker Tam, a Hong Kong-based Creative Director and Head of Design with 15 years of experience in visual communication, brand storytelling and experiential design.</p><p>My work brings together concept development, spatial design, graphics and motion. I lead creative teams from the first pitch through design development and execution — shaping how an idea becomes an experience people can step into.</p><a class="inline-link" href="https://www.linkedin.com/in/anker-tam-a733a4266/" target="_blank" rel="noopener noreferrer">Meet me on LinkedIn <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
+      <div class="about-grid"><div><p class="eyebrow">Meet the mind behind the curtain.</p><h2 id="about-title">Hello,<br>I’m Anker.</h2></div><div class="about-copy"><p>I’m Anker Tam, a Hong Kong-based Creative Director and Head of Design with 15 years of experience in visual communication, brand storytelling and experiential design.</p><p>I like to take an idea from the first sketch all the way to opening night. I lead teams on brand experiences and work independently across spatial design, graphics and motion.</p><p>I’ve also designed for the web, including work for agnès b. These days I design and code my own apps. Two of them started with my dog.</p><a class="inline-link" href="https://www.linkedin.com/in/anker-tam-a733a4266/" target="_blank" rel="noopener noreferrer">Meet me on LinkedIn <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
     </section>
 
     <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
