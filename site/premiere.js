@@ -46,7 +46,7 @@ function enter(audible){
   sound.hidden=false
   if(audible){
     voice.currentTime=0
-    voice.play().catch(()=>{skip.textContent='Skip intro ↗'})
+    voice.play().catch(()=>{skip.textContent='Skip intro'})
     music(true)
   }
   skip.hidden=false
