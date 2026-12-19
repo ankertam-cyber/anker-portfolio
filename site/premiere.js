@@ -1,5 +1,5 @@
 (()=>{
-const $=id=>document.getElementById(id), stage=$('top'), arrival=$('arrival'), voice=$('announcement'), sound=$('soundtrack'), skip=$('skip-intro')
+const $=id=>document.getElementById(id), stage=$('top'), voice=$('announcement'), sound=$('soundtrack')
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off'
 const score=new Audio("score.mp3")
 score.loop=true;score.preload="none"
@@ -22,7 +22,7 @@ voice.addEventListener('pause',level)
 voice.addEventListener('playing',level)
 function music(on){
   enabled=on
-  sound.textContent=on?'Sound on Ⅱ':'Sound off ♪'
+  sound.textContent=on?'Mute':'Sound on'
   sound.setAttribute('aria-pressed',String(on))
   if(on){
     if(!ctx){
@@ -31,33 +31,48 @@ function music(on){
       master.gain.value=0
       ctx.createMediaElementSource(score).connect(master).connect(ctx.destination)
     }
-    ctx.resume();score.play().catch(()=>music(false))
+    ctx.resume()
+    score.play().catch(err=>{
+      if(err.name==='NotAllowedError'&&enabled){
+        pending=true;music(false)
+      }
+    })
   }else{
     voice.pause();score.pause()
   }
   level()
 }
+let pending=false,muted=false,intro=false
 function finish(){
-  clearTimeout(timer);stage.classList.remove('waiting','rising')
-  arrival.hidden=skip.hidden=true;voice.pause()
+  clearTimeout(timer);intro=false
+  stage.classList.remove('rising')
 }
-function enter(audible){
-  arrival.hidden=true;stage.classList.remove('waiting')
-  sound.hidden=false
-  if(audible){
-    voice.currentTime=0
-    voice.play().catch(()=>{skip.textContent='Skip intro'})
-    music(true)
-  }
-  skip.hidden=false
+function startAudio(){
+  pending=false
+  if(intro&&voice.paused&&!voice.ended)voice.play().catch(()=>{})
+  music(true)
+}
+function begin(){
+  finish();intro=true
+  voice.currentTime=0
   if(!reduced())stage.classList.add('rising')
-  timer=setTimeout(()=>{if(audible&&!voice.paused&&!voice.ended){voice.addEventListener("ended",finish,{once:true});timer=setTimeout(finish,5000)}else finish()},reduced()&&!audible?0:6200)
+  timer=setTimeout(finish,6200)
+  if(!muted)startAudio()
 }
-function lobby(){
-  finish();music(false);sound.hidden=true
-  arrival.hidden=false;stage.classList.add('waiting')
+sound.hidden=false
+sound.onclick=()=>{
+  pending=false;muted=enabled
+  if(muted)music(false)
+  else startAudio()
 }
-if((!location.hash||location.hash==='#top')&&scrollY<5)lobby()
+function unlock(event){
+  if(!pending||muted||event.target.closest('#soundtrack')||mutedByFilm)return
+  startAudio()
+}
+document.addEventListener('click',unlock,true)
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')unlock(e)},true)
+if((!location.hash||location.hash==='#top')&&scrollY<5)begin()
+else music(false)
 let travelling=0
 function travel(to,ms,done){
   cancelAnimationFrame(travelling)
@@ -78,14 +93,9 @@ $('begin-show').addEventListener('click',e=>{
 },true)
 $('replay-opening').addEventListener('click',e=>{
   e.stopImmediatePropagation()
-  window.scrollTo({top:0,behavior:'instant'});lobby()
+  window.scrollTo({top:0,behavior:'instant'});begin()
 },true)
-$('listen').onclick=()=>enter(true)
-$('quiet').onclick=()=>enter(false)
-skip.onclick=finish
-sound.onclick=()=>music(!enabled)
-
-window.addEventListener('scroll',()=>{if(scrollY>innerHeight*.32&&(!arrival.hidden||!skip.hidden))finish()},{passive:true})
+window.addEventListener('scroll',()=>{if(scrollY>innerHeight*.32&&intro)finish()},{passive:true})
 function watchFilm(){
   mutedByFilm=document.hidden||!!document.querySelector('dialog[open]')||[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted)
   if(mutedByFilm)voice.pause()

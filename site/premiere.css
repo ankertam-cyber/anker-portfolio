@@ -5,12 +5,9 @@
 .waiting .hero-content,.rising .opening-controls,.waiting .opening-footnote,.rising .opening-footnote{visibility:hidden}
 .rising .tagline-wrap{animation:signature 8s both}
 @keyframes signature{0%,66%{opacity:0;filter:blur(5px)}100%{opacity:1;filter:none}}
-#arrival,#skip-intro,#soundtrack{color:#f2e6cf;z-index:32;position:absolute;pointer-events:auto}
-#arrival{top:50%;left:50%;width:96%;text-align:center;transform:translate(-50%,-50%)}
-#arrival p{font:italic clamp(42px,6vw,92px)/1.1 Georgia,serif;margin:0 0 34px}
-#arrival button,#skip-intro,#soundtrack,.pet-copy button{font:500 13px/1.2 Arial,sans-serif;letter-spacing:.025em;background:#090f18ab;color:inherit;border:1px solid #d6bc9066;padding:14px 18px;border-radius:30px;cursor:pointer}
-#arrival #listen,.pet-copy button[aria-pressed=true]{background:#e7d8bc;color:#16140f}
-#skip-intro{bottom:8%;left:50%;transform:translateX(-50%)}
+#soundtrack{color:#f2e6cf;z-index:32;position:absolute;pointer-events:auto}
+#soundtrack,.pet-copy button{font:500 13px/1.2 Arial,sans-serif;letter-spacing:.025em;background:#090f18ab;color:inherit;border:1px solid #d6bc9066;padding:14px 18px;border-radius:30px;cursor:pointer}
+.pet-copy button[aria-pressed=true]{background:#e7d8bc;color:#16140f}
 #soundtrack{position:fixed;bottom:18px;right:18px;z-index:42;padding:10px 14px}
 body:has(dialog[open]) #soundtrack,body:has(.site-menu:not([hidden])) #soundtrack{display:none}
 #work .cinema-category-switch{display:grid;grid-template-columns:repeat(3,1fr);width:min(540px,100%);gap:8px;margin-inline:auto}
@@ -40,7 +37,7 @@ body:has(dialog[open]) #soundtrack,body:has(.site-menu:not([hidden])) #soundtrac
 #originals:not([hidden]){grid-template-columns:1fr}
 .pet-art{min-height:235px;background-position:77% 82%;background-size:auto 148%;padding:18px}
 .pet-copy p{font-size:16px}
-#arrival button{padding:14px}
+
 #soundtrack{bottom:9px;right:9px;font-size:11px}
 }
 .waiting :is(.hero-scene,.tagline-wrap,.opening-controls,.opening-footnote),.rising :is(.opening-controls,.opening-footnote){opacity:0!important;pointer-events:none!important}
@@ -50,7 +47,7 @@ body:has(dialog[open]) #soundtrack,body:has(.site-menu:not([hidden])) #soundtrac
 @keyframes projector{0%,24%{opacity:0;filter:brightness(.2) blur(8px)}65%{opacity:.95;filter:brightness(.93) blur(.3px)}100%{opacity:1;filter:none}}
 .pet-art{background-image:linear-gradient(#05030070,transparent 45%),url(assets/media/character-master.png),url(artwork/curtain-desktop-v3.jpg);background-size:cover,auto 100%,cover;background-position:center,55% bottom,center;background-repeat:no-repeat}
 #originals .pet-copy p{min-height:5em}
-#work .cinema-category-switch button:hover,#arrival button:hover,.pet-copy button:hover{border-color:#efcc8a}
+#work .cinema-category-switch button:hover,.pet-copy button:hover{border-color:#efcc8a}
 #ticket-output{position:relative;isolation:isolate}
 #ticket-output .invitation-ticket{background-color:#e6ecf0!important;background-image:linear-gradient(115deg,#ffffff50,transparent 55%,#9bacc32b)!important}
 .beam{position:absolute;inset:0;pointer-events:none;z-index:17;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 34% 54% at 63% 62%,#b3dbff66,#5cafff20 48%,transparent 80%);transform-origin:65% 80%}
@@ -67,3 +64,4 @@ body:has(dialog[open]) #soundtrack,body:has(.site-menu:not([hidden])) #soundtrac
 #contact .ticket-invitation{opacity:1;visibility:visible;margin:0 auto;text-align:center}
 #contact .invitation-link{pointer-events:auto}
 @media(max-width:760px){.beam{background-position:50% 75%}#contact #ticket-machine{width:100%}}
+#soundtrack{bottom:max(18px,env(safe-area-inset-bottom));min-width:76px;min-height:42px;backdrop-filter:blur(8px)}
