@@ -57,7 +57,7 @@ function playOpening(){
   film.hidden=true
   film.pause()
   if(reduced())return
-  if(!film.src)film.src='anker-v14.webm'
+  if(!film.src)film.src='anker-v15.webm'
   film.currentTime=0
   film.play().catch(()=>{})
 }
@@ -68,10 +68,10 @@ film.addEventListener('playing',()=>{
   if(probe.getImageData(0,0,1,1).data[3]>10){film.pause();return}
   film.hidden=false
 })
-// The catch and swivel play once. Frame 84 starts the seated cycle.
+// The catch and swivel play once. Frame 80 starts the seated cycle.
 film.addEventListener('ended',()=>{
   if(reduced()||film.hidden)return
-  film.currentTime=3.5
+  film.currentTime=80/24
   film.play().catch(()=>{})
 })
 film.addEventListener('error',()=>{film.hidden=true})
