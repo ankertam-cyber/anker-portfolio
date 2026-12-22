@@ -57,7 +57,7 @@ function playOpening(){
   film.hidden=true
   film.pause()
   if(reduced())return
-  if(!film.src)film.src='anker-v11.webm'
+  if(!film.src)film.src='anker-v12.webm'
   film.currentTime=0
   film.play().catch(()=>{})
 }
@@ -67,6 +67,12 @@ film.addEventListener('playing',()=>{
   probe.drawImage(film,0,0,1,1,0,0,1,1)
   if(probe.getImageData(0,0,1,1).data[3]>10){film.pause();return}
   film.hidden=false
+})
+// The catch and swivel play once. Frame 84 starts the seated cycle.
+film.addEventListener('ended',()=>{
+  if(reduced()||film.hidden)return
+  film.currentTime=3.5
+  film.play().catch(()=>{})
 })
 film.addEventListener('error',()=>{film.hidden=true})
 new MutationObserver(playOpening).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']})
