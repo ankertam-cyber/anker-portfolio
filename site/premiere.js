@@ -52,7 +52,27 @@ function startAudio(){
   if(intro&&voice.paused&&!voice.ended)voice.play().catch(()=>{})
   music(true)
 }
+const film=$('opening-film')
+function playOpening(){
+  film.hidden=true
+  film.pause()
+  if(reduced())return
+  if(!film.src)film.src='anker-v11.webm'
+  film.currentTime=0
+  film.play().catch(()=>{})
+}
+// Some browsers decode VP9 but render its transparent pixels black.
+film.addEventListener('playing',()=>{
+  const probe=document.createElement('canvas').getContext('2d')
+  probe.drawImage(film,0,0,1,1,0,0,1,1)
+  if(probe.getImageData(0,0,1,1).data[3]>10){film.pause();return}
+  film.hidden=false
+})
+film.addEventListener('error',()=>{film.hidden=true})
+new MutationObserver(playOpening).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']})
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',playOpening)
 function begin(){
+  playOpening()
   finish();intro=true
   voice.currentTime=0
   if(!reduced())stage.classList.add('rising')
@@ -87,8 +107,8 @@ function travel(to,ms,done){
 }
 for(const type of ['wheel','touchstart','keydown'])addEventListener(type,()=>cancelAnimationFrame(travelling),{passive:true})
 $('begin-show').addEventListener('click',e=>{
-  if(reduced())return
   e.stopImmediatePropagation();finish()
+  if(reduced())return $('work').scrollIntoView({behavior:'instant'})
   travel($('work').getBoundingClientRect().top+scrollY,1350)
 },true)
 $('replay-opening').addEventListener('click',e=>{

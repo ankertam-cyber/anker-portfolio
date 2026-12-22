@@ -3,7 +3,6 @@ import {videoPlaybackSource} from './video-delivery.mjs';
 import {loadOwnerContent} from './owner-content.mjs';
 import {ROW_SIZES,CAPACITY,pageCount,pageEntries,seatCoordinates,filterEntries,CINEMAS,cinemaEntries,cinemaPageCount,cinemaPageEntries,projectLocation} from './catalogue.mjs';
 import {projectStoryFor} from './project-stories.mjs';
-import {mountScene} from './scene.mjs?v=stage-12';
 import {mountTagline} from './tagline-motion.mjs?v=live-16';
 import {mountOpeningTransition} from './opening-motion.mjs?v=stage-12';
 import {mountMediaViewer} from './media-viewer.mjs?v=screen-11';
@@ -22,10 +21,9 @@ let openingTransition=null;
 let seatJourney=null;
 let seatPrompt=null;
 const getMotion=()=>motion;
-const scene=mountScene($('scene-canvas'),'assets/media/character-master.png',getMotion,{still:true});
 // The tagline starts by itself, independently of saved camera-motion preferences.
 mountTagline($('tagline-lights'),taglineArtwork);
-function setMotion(value){motion=value;document.documentElement.dataset.motion=motion?'on':'off';$('motion-toggle').setAttribute('aria-pressed',String(!motion));$('motion-toggle').textContent=motion?'Reduce movement':'Restore movement';scene.setMotion();openingTransition?.refresh();seatJourney?.setMotion();document.querySelectorAll('img[data-animation-source]').forEach(img=>{img.src=motion?img.dataset.animationSource:img.dataset.animationPoster;});}
+function setMotion(value){motion=value;document.documentElement.dataset.motion=motion?'on':'off';$('motion-toggle').setAttribute('aria-pressed',String(!motion));$('motion-toggle').textContent=motion?'Reduce movement':'Restore movement';openingTransition?.refresh();seatJourney?.setMotion();document.querySelectorAll('img[data-animation-source]').forEach(img=>{img.src=motion?img.dataset.animationSource:img.dataset.animationPoster;});}
 setMotion(motion);
 function rememberMotion(){savedMotion=motion?'on':'off';try{localStorage.setItem('anker-motion',savedMotion);}catch{}}
 $('motion-toggle').addEventListener('click',()=>{setMotion(!motion);rememberMotion();});
