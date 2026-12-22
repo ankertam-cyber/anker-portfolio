@@ -153,6 +153,111 @@ $('archive-toggle').addEventListener('click',()=>{const open=$('archive-panel').
 $('project-search').addEventListener('input',event=>renderIndex(event.target.value));
 
 const dialog=$('project-dialog');let focusReturn=null;let projectImageRequests=[];
+
+const features=[
+  {
+    "id": "1izI9spxl5fjwdvyw8g6iowBpPPAE5p0j",
+    "name": "BAM Festival",
+    "brand": "Mercedes-Benz",
+    "edition": "01   /   LIVE EXPERIENCE",
+    "labels": [
+      "Key visual",
+      "Live stage"
+    ],
+    "title": "From the poster to the stage.",
+    "copy": "At Central Harbourfront, the three letters of BAM went from a graphic signature to a full-scale stage element. I edited the opening film for the festival.",
+    "photos": [
+      "4db186_f8c03503bfee49f48a4905fcd6f48186~mv2-2048.jpg",
+      "1_RJM0bfekgoUEuCgRB86IbWOW_z-PF2e.jpg",
+      "4db186_fdf88a1b14d14aa18e5560a4b507a3c9~mv2-2048.jpg"
+    ]
+  },
+  {
+    "id": "1suawVT8NiDvCSslbqgJEKl84YRrUIBXc",
+    "name": "Double Wear",
+    "brand": "Estée Lauder",
+    "edition": "02   /   BEAUTY",
+    "labels": [
+      "The playground",
+      "Product detail"
+    ],
+    "title": "A playground at two scales.",
+    "copy": "A giant foundation bottle marks the entrance. Inside the playground, the same silhouette returns at hand level. Slide between the wide view and the product display.",
+    "photos": [
+      "1Ix5RleI1lk5KBX9he6IHGlcy29o7mX2d.jpg",
+      "178ugsz-H53BAGteo0JCJ4XcxdT-McZuW-4a236dfa09-srgb-v27.jpg",
+      "1lQFOGt-f2BBx4AIdTzK4kXW5RmRvSTtq-ac0b408f38-srgb-v27.jpg"
+    ]
+  }
+];
+features.push({"id":"o4","compareOnly":true,"name":"Shangri-La Christmas","title":"From drawing to installation.","copy":"The carousel had to work at two distances. From across the lobby, the striped canopy draws the eye. Up close, the suspended ornaments and the circular seat give guests a place to stop for a photograph.","labels":["Design drawing","Installation"],"photos":["1-zMKuqyhXUWIw6iXXw9otHrYwdT5GLDW.jpg","1iwh5vGzNA-eypB3E9lZInk7v_rVeWhdL.jpg","1YOQ2Dyh2ewM2z3rix_DLeAmYw-6PV5Yd.png"]});
+function featurePhotos(p,f){
+  const images=projectMedia(p).filter(m=>m.type==='image');
+  return f.photos.map(name=>images.find(m=>m.src.endsWith('/'+name))?.src);
+}
+function showSelection(){
+  for(const f of features){
+    const p=state.entries.find(e=>e.id===f.id);
+    if(!p)continue;
+    const [lead]=featurePhotos(p,f);
+    if(f.compareOnly){
+      const [,drawing,built]=featurePhotos(p,f);
+      if(!drawing||!built)continue;
+      const link=make('button','study-link');
+      const pair=make('span','study-pair');
+      for(const src of [drawing,built]){
+        const img=make('img');img.src=src;img.alt='';img.loading='lazy';pair.append(img);
+      }
+      const legend=make('span','study-legend');
+      legend.append(make('small','','Concept / Reality'),make('strong','',f.name));
+      link.append(pair,legend,make('span','study-open','Compare ↗'));
+      link.onclick=()=>{openProject(p.id);dialog.scrollTop=0};
+      $('selection').after(link);
+      continue;
+    }
+    const card=make('button','feature-poster'),img=make('img','feature-photo'),bill=make('span','bill');
+    img.alt='';img.loading='lazy';img.src=lead||projectMedia(p).find(m=>m.type==='image')?.src||p.videos[0].poster;
+    bill.append(make('small','',f.brand),make('strong','',f.name),make('span','','View case study ↗'));
+    card.append(img,make('span','edition',f.edition),bill);
+    const film=p.videos?.find(m=>m.type==='video'&&!isDriveVideo(m.src));
+    if(film){
+      const clip=make('video','poster-clip');clip.playsInline=true;clip.loop=true;clip.muted=true;clip.preload='none';
+      clip.setAttribute('aria-hidden','true');card.append(clip);
+      const stop=()=>{clip.pause();clip.classList.remove('running')};
+      clip.onplaying=()=>clip.classList.add('running');clip.onpause=()=>clip.classList.remove('running');
+      card.onpointerenter=e=>{
+        if(!motion||e.pointerType==='touch'||navigator.connection?.saveData)return;
+        if(!clip.src)clip.src=videoPlaybackSource(film.src);
+        clip.play().catch(stop);
+      };
+      card.onpointerleave=stop;card.onblur=stop;
+      new IntersectionObserver(([e])=>{if(!e.isIntersecting)stop()}).observe(card);
+    }
+    card.onclick=()=>{card.querySelector('video')?.pause();openProject(p.id);dialog.scrollTop=0};
+    $('selection').insertBefore(card,$('routinu-poster'));
+  }
+  $('selection').classList.add('curated');
+  $('selection').scrollLeft=0;
+}
+function featureStudy(p,container){
+  const f=features.find(item=>item.id===p.id);
+  if(!f)return;
+  const [,before,after]=featurePhotos(p,f);
+  if(!before||!after)return;
+  const section=make('section','study'),compare=make('div','compare'),range=make('input','split');
+  if(f.compareOnly)compare.classList.add('installation');
+  section.append(make('h3','',f.title),make('p','',f.copy));
+  for(const [i,src] of [before,after].entries()){
+    const image=make('img');image.src=src;image.alt=f.labels[i];compare.append(image,make('span','compare-label',f.labels[i]));
+  }
+  range.type='range';range.min=0;range.max=100;range.value=50;
+  range.setAttribute('aria-label','Compare '+f.labels.join(' and '));
+  range.oninput=()=>compare.style.setProperty('--split',range.value+'%');
+  compare.append(make('span','divider','‹  ›'),range);
+  section.append(compare,make('small','','Drag to compare   /   '+f.labels.join('   +   ')));
+  container.hidden=false;container.prepend(section);
+}
+
 function fillProject(id){
   projectImageRequests.forEach(cancel=>cancel());projectImageRequests=[];
   dialog.querySelectorAll('video').forEach(video=>video.pause());
@@ -180,6 +285,7 @@ function fillProject(id){
       storyContainer.append(ribbon);
     }
   }
+  featureStudy(p,storyContainer);
   const frag=document.createDocumentFragment();
   const media=projectMedia(p);
   media.forEach((item,index)=>{
@@ -265,5 +371,5 @@ setInterval(()=>{if(!motion||document.hidden||!screenVisible||state.manual||dial
 
 try{
   const response=await fetch('projects.v28.json',{cache:'no-store'});if(!response.ok)throw new Error('Catalogue unavailable');const data=await response.json();
-  state.redirects=data.projectRedirects||{};state.entries=await loadOwnerContent(data.previewOnly?data.entries:data.entries.filter(project=>project.publicationStatus==='published')); if(!state.entries.length)throw new Error('No entries');state.selected=state.entries[0].id;buildSeats();selectProject(state.selected,{manual:false});issueTicket(false,false);renderIndex();syncRoute();
+  state.redirects=data.projectRedirects||{};state.entries=await loadOwnerContent(data.previewOnly?data.entries:data.entries.filter(project=>project.publicationStatus==='published')); if(!state.entries.length)throw new Error('No entries');state.selected=state.entries[0].id;buildSeats();selectProject(state.selected,{manual:false});issueTicket(false,false);renderIndex();showSelection();syncRoute();
 }catch(error){$('catalogue-error').hidden=false;$('issue-ticket').disabled=true;$('cinema-next').disabled=true;$('cinema-prev').disabled=true;}

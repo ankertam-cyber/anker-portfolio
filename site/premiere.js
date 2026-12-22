@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id), stage=$('top'), voice=$('announcement')
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off'
 const score=new Audio("velvet-bounce.mp3")
 score.loop=true;score.preload="none"
-let ctx,master,timer,enabled=false,mutedByFilm=false
+let heartbeat,ctx,master,timer,enabled=false,mutedByFilm=false
 function tone(freq,duration,level,delay=0){
   if(!enabled||!ctx)return
   const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay
@@ -15,7 +15,7 @@ function tone(freq,duration,level,delay=0){
 }
 function level(){
   if(!ctx)return
-  const volume=enabled&&!mutedByFilm?(voice.paused ? .21 : .055):0
+  const volume=enabled&&!mutedByFilm&&!heartbeat?(voice.paused ? .21 : .055):0
   master.gain.setTargetAtTime(volume,ctx.currentTime,volume > .1 ? .75 : .06)
 }
 voice.addEventListener('pause',level)
@@ -87,6 +87,7 @@ function begin(){
 }
 sound.hidden=false
 sound.onclick=()=>{
+  if(heartbeat)stopPulse()
   pending=false;muted=enabled
   if(muted)music(false)
   else startAudio()
@@ -123,6 +124,7 @@ $('replay-opening').addEventListener('click',e=>{
 },true)
 window.addEventListener('scroll',()=>{if(scrollY>innerHeight*.32&&intro)finish()},{passive:true})
 function watchFilm(){
+  if(heartbeat&&document.querySelector('dialog[open]'))stopPulse()
   mutedByFilm=document.hidden||!!document.querySelector('dialog[open]')||[...document.querySelectorAll('video')].some(v=>!v.paused&&!v.muted)
   if(mutedByFilm)voice.pause()
   level()
@@ -130,21 +132,64 @@ function watchFilm(){
 new MutationObserver(watchFilm).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
 for(const ev of ['visibilitychange','play','pause','volumechange'])document.addEventListener(ev,watchFilm,true)
 
-const stories=[
- ['Life with<br>my dog.','I wanted one place to look back on my dog’s walks and health. So I built a daily log that keeps those little details together.'],
- ['A familiar<br>rhythm.','I made a collection of music for my dog, with the gentle pulse of a heartbeat. The app plays it in the background to keep a dog company.']
-]
 const originals=$('originals'),third=$('third'),tabs=[...document.querySelectorAll('[data-cinema-category]')]
-const choices=[...originals.querySelectorAll('button')]
-function showStory(i){
-  originals.querySelector('small').textContent='THE ORIGINALS   /   0'+(i+1)
-  originals.querySelector('h3').innerHTML=stories[i][0]
-  originals.querySelector('p').textContent=stories[i][1]
-  choices.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
-  originals.querySelector('.pet-art').style.filter=i?'sepia(.32)':'sepia(.94)'
+const appTabs=originals.querySelectorAll('.app-tabs button')
+const pulse=$('pulse-play')
+function stopPulse(){
+  clearInterval(heartbeat);heartbeat=null
+  originals.classList.remove('listening')
+  pulse.textContent='▷  Hear the heartbeat demo'
+  level()
 }
-choices.forEach((el,i)=>el.onclick=()=>showStory(i));showStory(0)
+pulse.onclick=()=>{
+  if(heartbeat)return stopPulse()
+  const demoCtx=pulse.audioContext ||= new AudioContext()
+  demoCtx.resume()
+  function beat(){
+    for(const delay of [0,.21]){
+      const t=demoCtx.currentTime+delay,o=demoCtx.createOscillator(),g=demoCtx.createGain()
+      o.frequency.setValueAtTime(108,t);o.frequency.exponentialRampToValueAtTime(54,t+.15)
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(delay ? .1 : .16,t+.024);g.gain.exponentialRampToValueAtTime(.0001,t+.22)
+      o.connect(g).connect(demoCtx.destination);o.start(t);o.stop(t+.24)
+    }
+  }
+  beat();heartbeat=setInterval(beat,960);level()
+  originals.classList.add('listening');pulse.textContent='Ⅱ  Stop heartbeat demo'
+}
+appTabs.forEach((el,i)=>el.onclick=()=>{
+  stopPulse()
+  appTabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)))
+  $('log-demo').hidden=!!i;$('sound-demo').hidden=!i
+  originals.classList.toggle('music-view',!!i)
+})
+const zoom=$('screen-zoom')
+originals.querySelector('.log-phone').onclick=()=>{
+  const copy=zoom.querySelector('img')
+  copy.src=$('log-screen').src;copy.alt=$('log-screen').alt
+  zoom.showModal()
+}
+zoom.onclick=()=>zoom.close()
+const captions={
+  4:$('screen-context').textContent,
+  32:'On a walk, I can mark a meeting with a friend or a stop to sniff, without recording a GPS route.',
+  11:'After a walk, one small entry keeps the photo, duration and a note together.',
+  13:'The health passport keeps identity details, vaccinations, vet contacts and records in one place.'
+}
+const shots=originals.querySelectorAll('[data-shot]')
+shots.forEach(el=>el.onclick=()=>{
+  shots.forEach(t=>t.setAttribute('aria-pressed',String(t===el)))
+  $('screen-context').textContent=captions[el.dataset.shot]
+  $('log-screen').src='routinu/'+el.dataset.shot+'.png'
+  $('log-screen').alt='Routinu — '+el.textContent
+})
+new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&heartbeat)stopPulse()}).observe(originals)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&heartbeat)stopPulse()})
+$('routinu-poster').onclick=()=>{
+  third.click();appTabs[0].click()
+  document.querySelector('.cinema-category-switch').scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'})
+}
 function thirdRoom(on){
+  if(!on&&heartbeat)stopPulse()
   originals.hidden=!on
   $('work').classList.toggle('show-originals',on)
   third.setAttribute('aria-pressed',String(on))

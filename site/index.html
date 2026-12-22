@@ -21,10 +21,11 @@
   <link rel="stylesheet" href="seat-journey.css?v=29.1">
   <link rel="stylesheet" href="cinema-refinement.css?v=1">
   <script defer src="assets/vendor/vimeo-player-v27.js"></script>
-  <script id="portfolio-entry" defer src="browser-app.24ee319074a1.js"></script>
+  <script id="portfolio-entry" defer src="browser-app.99b3bf608467.js"></script>
   <link rel="canonical" href="https://ankertam-cyber.github.io/anker-portfolio/">
-<link rel="stylesheet" href="premiere.css?v=12">
-  <script defer src="premiere.js?v=15"></script>
+<link rel="stylesheet" href="premiere.css?v=16">
+  <script defer src="premiere.js?v=16"></script>
+  <link rel="stylesheet" href="selection.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>
@@ -72,22 +73,39 @@
     </section>
 
     <section class="cinema-section section-wrap" id="work" aria-labelledby="work-title">
-      <div class="section-kicker"><span>01 / The work</span><span>Choose a seat. Discover a project.</span></div>
+      <div class="section-kicker"><span>01 / The work</span><span>Director’s selection</span></div>
       <h2 class="cinema-title" id="work-title">NOW<br><span>SHOWING</span><svg aria-hidden="true"><use href="#star-art"/></svg></h2>
+      <div id="selection" aria-label="Director’s selection">
+        <button id="routinu-poster" class="feature-poster routinu-cover" aria-label="Explore Routinu and music for dogs">
+          <span class="cover-phones" aria-hidden="true"><img loading="lazy" src="routinu/4.png" alt=""><img loading="lazy" src="routinu/1.png" alt=""></span>
+          <span class="edition">03 &nbsp; / &nbsp; ORIGINALS</span>
+          <span class="bill"><small>Design &amp; development</small><strong>Routinu</strong><span>Explore the apps ↗</span></span>
+        </button>
+      </div>
+      <div class="archive-heading"><span>Explore the archive</span><span>Choose a cinema ↓</span></div>
       <div class="cinema-category-switch" role="group" aria-label="Portfolio cinema">
         <button type="button" data-cinema-category="c1" aria-pressed="true"><span class="cinema-btn-label">CINEMA 01</span><span class="cinema-btn-detail">Executed projects</span></button>
         <button type="button" data-cinema-category="c2" aria-pressed="false" aria-label="Cinema 02 — Concepts, graphics and website design"><span class="cinema-btn-label">CINEMA 02</span><span class="cinema-btn-detail">Concepts &amp; design</span></button>
         <button id="third" aria-controls="originals" aria-pressed="false"><span class="cinema-btn-label">CINEMA 03</span><span class="cinema-btn-detail">The Originals</span></button>
       </div>
       <section id="originals" hidden aria-label="Cinema 03, The Originals">
-        <div class="pet-art"><span>ANKER TAM &nbsp; / &nbsp; PERSONAL PROJECTS</span></div>
-        <div class="pet-copy">
-          <small>THE ORIGINALS &nbsp; / &nbsp; 01</small>
-          <h3>Life with<br>my dog.</h3>
-          <p></p>
-          <div><button aria-pressed="true">01 &nbsp; Daily log</button><button aria-pressed="false">02 &nbsp; Music</button></div>
+        <div class="phone-stage">
+          <button class="handset log-phone" aria-label="Enlarge Routinu screenshot" type="button"><img id="log-screen" src="routinu/4.png" alt="Routinu daily care screen" loading="lazy"></button>
+          <div class="handset sound-phone" aria-hidden="true"><span>COMPANION MUSIC</span><div class="pulse-orbit">♡</div><strong>A familiar<br>rhythm.</strong><div class="sound-bars"></div><span>HEARTBEAT STUDY</span></div>
+        </div>
+        <div class="original-copy">
+          <small>THE ORIGINALS &nbsp; / &nbsp; DESIGN + CODE</small>
+          <h3>It started<br>with Meme.</h3>
+          <p>I designed and coded two apps for my dog. One helps me remember the details of her day. The other keeps her company.</p>
+          <div class="app-tabs"><button aria-pressed="true">01 &nbsp; Routinu</button><button aria-pressed="false">02 &nbsp; Music</button></div>
+          <div id="log-demo"><p id="screen-context" aria-live="polite">Did I brush her teeth today? A simple checklist lets me see what’s done and what still needs attention.</p>
+          <div class="screens"><button data-shot="4" aria-pressed="true">Daily care</button><button data-shot="32" aria-pressed="false">Walk</button><button data-shot="11" aria-pressed="false">Log</button><button data-shot="13" aria-pressed="false">Health</button></div></div>
+          <div id="sound-demo" hidden><p>I composed music that plays in the background, with a gentle pulse inspired by a heartbeat.</p>
+          <button id="pulse-play">▷ &nbsp; Hear the heartbeat demo</button>
+          <small>Sound study · Player concept</small></div>
         </div>
       </section>
+      <dialog id="screen-zoom" aria-label="Routinu screen"><button aria-label="Close screenshot">×</button><img alt=""></dialog>
       <div class="screen-shell">
         <div class="screen-glow" aria-hidden="true"></div>
         <button class="cinema-screen" id="screen-open" aria-label="View BAM Festival full screen">
