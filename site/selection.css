@@ -122,8 +122,26 @@ html[data-motion=off] :is(.feature-poster,.handset,.poster-clip){transition:none
 .tool-grid h4{font:500 21px/1.3 Arial,sans-serif;margin:14px 0 4px}.tool-grid p{margin:0}
 @media(max-width:650px){.tool-grid{grid-template-columns:1fr}}
 
-.desktop-tools{background:radial-gradient(ellipse at top,#1e3249,#09121c 75%)}.tool-grid{gap:30px 24px}
-.tool-preview{position:relative;overflow:hidden;aspect-ratio:2.4;border:1px solid #8f9fac;border-radius:3px;background:radial-gradient(ellipse at 50% 0,#384c61,#142232 56%,#080f19);box-shadow:inset 0 0 0 5px #080d14,0 8px 16px #0006;text-align:center;padding:16px 10%}
-.tool-preview:before,.tool-preview:after{content:'';position:absolute;inset:0 auto 0 0;width:6%;background:repeating-linear-gradient(90deg,#07121f,#263a4c 40%,#0c1825 90%);clip-path:polygon(0 0,100% 0,35% 65%,75% 100%,0 100%)}
-.tool-preview:after{left:auto;right:0;transform:scaleX(-1)}
-.tool-preview h4{color:#edf2f5;font:400 clamp(24px,3vw,41px)/1.08 Georgia,serif;margin:0}.tool-grid article>p{padding:12px 2px;color:#c4d4e6}
+.desktop-tools{background:radial-gradient(ellipse at 50% 0,#243447,#0a111c 75%)}
+.tool-grid{gap:36px 28px}
+.tool-preview{
+  position:relative;isolation:isolate;aspect-ratio:2.06;padding:12% 10% 14%;
+  border:1px solid #677583;border-radius:20px 20px 22px 22px;
+  background:linear-gradient(152deg,#606c76 0%,#33404b 4%,#1a2530 21%,#111a23 78%,#323c44 99%);
+  box-shadow:inset 0 2px 1px #acbac670,inset 0 -3px 3px #020508,0 9px 16px -5px #000c;
+  text-align:center
+}
+.tool-preview::before{
+  content:"";position:absolute;z-index:-1;inset:6% 3.5% 10%;
+  border-radius:50% / 8%;corner-shape:superellipse(2);
+  background:radial-gradient(ellipse at 28% 4%,#c6e8ff59,transparent 37%),radial-gradient(ellipse at 52% 57%,#326182,#1b3c56 54%,#091725 85%);
+  box-shadow:inset 0 0 12px 5px #02070bbb,0 -2px 3px 2px #04090d,0 2px 1px 2px #71818d
+}
+.tool-preview::after{
+  content:"";position:absolute;inset:8% 6% 13%;pointer-events:none;
+  border-radius:12% / 17%;
+  background:radial-gradient(ellipse 63% 44% at 25% -9%,#f1faff66,transparent 94%),repeating-linear-gradient(0deg,transparent 0 3px,#020b1514 3px 4px);
+  box-shadow:inset 0 1px 0 #bfe2f54d
+}
+.tool-preview h4{position:relative;margin:0;color:#def0ff;font:650 clamp(24px,3vw,40px)/1.03 system-ui,sans-serif;letter-spacing:-.045em;text-shadow:0 1px 7px #88c9ff66;text-wrap:balance}
+.tool-grid article>p{padding:13px 2px;color:#bfccda}
