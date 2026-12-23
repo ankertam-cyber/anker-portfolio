@@ -3,9 +3,14 @@ const $=id=>document.getElementById(id), stage=$('top'), voice=$('announcement')
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off'
 const score=new Audio("velvet-bounce.mp3")
 score.loop=true;score.preload="none"
-let heartbeat,ctx,master,timer,enabled=false,mutedByFilm=false
+let heartbeat,timer,enabled=false,mutedByFilm=false
+let ctx,master
 function tone(freq,duration,level,delay=0){
-  if(!enabled||!ctx)return
+  if(!enabled||mutedByFilm||heartbeat)return
+  if(!ctx){
+    ctx=new AudioContext();master=ctx.createGain();master.gain.value=.21
+    master.connect(ctx.destination)
+  }
   const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay
   o.frequency.value=freq
   g.gain.setValueAtTime(0,t)
@@ -14,9 +19,8 @@ function tone(freq,duration,level,delay=0){
   o.connect(g).connect(master);o.start(t);o.stop(t+duration+.02)
 }
 function level(){
-  if(!ctx)return
-  const volume=enabled&&!mutedByFilm&&!heartbeat?(voice.paused ? .21 : .055):0
-  master.gain.setTargetAtTime(volume,ctx.currentTime,volume > .1 ? .75 : .06)
+  score.volume=voice.paused ? .32 : .09
+  score.muted=mutedByFilm || Boolean(heartbeat)
 }
 voice.addEventListener('pause',level)
 voice.addEventListener('playing',level)
@@ -25,17 +29,8 @@ function music(on){
   sound.textContent=on?'Mute':'Sound on'
   sound.setAttribute('aria-pressed',String(on))
   if(on){
-    if(!ctx){
-      ctx=new AudioContext()
-      master=ctx.createGain()
-      master.gain.value=0
-      ctx.createMediaElementSource(score).connect(master).connect(ctx.destination)
-    }
-    ctx.resume()
-    score.play().catch(err=>{
-      if(err.name==='NotAllowedError'&&enabled){
-        pending=true;music(false)
-      }
+    score.play().then(()=>{pending=false}).catch(()=>{
+      if(enabled){pending=true;music(false)}
     })
   }else{
     voice.pause();score.pause()
@@ -49,17 +44,36 @@ function finish(){
 }
 function startAudio(){
   pending=false
-  if(intro&&voice.paused&&!voice.ended)voice.play().catch(()=>{})
+  if(!navigator.maxTouchPoints && intro&&voice.paused&&!voice.ended)voice.play().catch(()=>{})
   music(true)
 }
 const film=$('opening-film')
+const mobileScene=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)')
+const frames=new Image(), canvas=$('opening-canvas'), brush=canvas.getContext('2d')
+let frameTimer,frameNumber=0,direction=1
+function drawFrame(){
+  if(!frames.naturalWidth || document.hidden || !mobileScene.matches || reduced())return
+  brush.clearRect(0,0,464,288)
+  brush.drawImage(frames,(frameNumber%8)*464,Math.floor(frameNumber/8)*288,464,288,0,0,464,288)
+  canvas.hidden=false
+  $('opening-still').style.visibility='hidden'
+  if(frameNumber===127)direction=-1
+  if(direction<0 && frameNumber===40)direction=1
+  frameNumber+=direction
+}
+frames.onload=drawFrame
 function playOpening(){
+  clearInterval(frameTimer)
+  canvas.hidden=true
+  $('opening-still').style.visibility=''
   film.hidden=true
   film.pause()
   if(reduced()){ $('opening-still').src='anker-v12.png';return }
   const mobile=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)').matches
   if(mobile){
-    $('opening-still').src='opening-seated.webp'
+    if(!frames.src)frames.src='opening-frames.webp'
+    drawFrame()
+    frameTimer=setInterval(drawFrame,1000/12)
     return
   }
   if(!film.src)film.src='anker-v15.webm'
@@ -102,9 +116,10 @@ function unlock(event){
   startAudio()
 }
 document.addEventListener('click',unlock,true)
+document.addEventListener('touchend',unlock,{capture:true,passive:true})
 document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')unlock(e)},true)
 if((!location.hash||location.hash==='#top')&&scrollY<5)begin()
-else music(false)
+else {playOpening();pending=true;music(false)}
 let travelling=0
 function travel(to,ms,done){
   cancelAnimationFrame(travelling)
