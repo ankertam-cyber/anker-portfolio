@@ -222,14 +222,14 @@ function showSelection(){
       }
       const legend=make('span','study-legend');
       legend.append(make('small','','Concept / Reality'),make('strong','',f.name));
-      link.append(pair,legend,make('span','study-open','Compare ↗'));
+      link.append(pair,legend,make('span','study-open','Compare'));
       link.onclick=()=>{openProject(p.id);dialog.scrollTop=0};
       $('selection').after(link);
       continue;
     }
     const card=make('button','feature-poster'),img=make('img','feature-photo'),bill=make('span','bill');
     img.alt='';img.loading='lazy';img.src=lead||projectMedia(p).find(m=>m.type==='image')?.src||p.videos[0].poster;
-    bill.append(make('small','',f.brand),make('strong','',f.name),make('span','','View case study ↗'));
+    bill.append(make('small','',f.brand),make('strong','',f.name),make('span','','View case study'));
     card.append(img,make('span','edition',f.edition),bill);
     const film=p.videos?.find(m=>m.type==='video'&&!isDriveVideo(m.src));
     if(film){

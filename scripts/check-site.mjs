@@ -48,3 +48,8 @@ await fs.access(path.join(root,adminEntry));await fs.access(path.join(root,'admi
 if(/[\p{Extended_Pictographic}]/u.test(html.replaceAll('©','')))throw Error('Emoji-capable glyph in the website UI');
 const report={projects:data.entries.length,images:data.entries.reduce((n,p)=>n+p.images.length,0),graphics:data.entries.reduce((n,p)=>n+p.graphics.length,0),videos:movies+vimeo,githubFilms:movies,vimeoEmbeds:vimeo,checkedImageFiles:files.size,bytes,verifiedAt:new Date().toISOString()};
 await fs.writeFile('deployment-checks.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+
+for(const name of ['index.html','app.mjs','premiere.js','cinema-lobby.html']){
+  const source=await fs.readFile('site/'+name,'utf8');
+  if(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u20E3]/u.test(source.replaceAll('©','')))throw Error('Emoji in public UI: '+name);
+}
