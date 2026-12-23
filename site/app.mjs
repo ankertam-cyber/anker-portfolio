@@ -196,6 +196,18 @@ function featurePhotos(p,f){
   return f.photos.map(name=>images.find(m=>m.src.endsWith('/'+name))?.src);
 }
 function showSelection(){
+  const bam=state.entries.find(project=>project.id===features[0].id);
+  const opening=bam && projectMedia(bam).find(item=>item.type==='video' && item.label==='Opening film');
+  if(opening){
+    const screening=make('button','film-screening');
+    const still=make('img');still.src=opening.poster||bam.images[0];still.alt='';still.loading='lazy';
+    screening.append(still,make('span','','Play opening film'));
+    screening.onclick=()=>viewer.open({media:[opening],index:0,title:'BAM Festival — Opening film',onProject:()=>openProject(bam.id)},{fullscreen:true});
+    const details=make('div','film-details'),design=make('button','text-button','View the event design');
+    design.onclick=()=>openProject(bam.id);
+    details.append(make('h3','','BAM Festival'),make('p','','Opening film edited by Anker Tam'),design);
+    $('films-programme').replaceChildren(screening,details);
+  }
   for(const f of features){
     const p=state.entries.find(e=>e.id===f.id);
     if(!p)continue;

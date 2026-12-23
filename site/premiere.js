@@ -211,12 +211,21 @@ $('routinu-poster').onclick=()=>{
 }
 function thirdRoom(on){
   if(!on&&heartbeat)stopPulse()
+  $('films-room').hidden=true
+  $('fourth').setAttribute('aria-pressed','false')
   originals.hidden=!on
   $('work').classList.toggle('show-originals',on)
   third.setAttribute('aria-pressed',String(on))
   if(on)tabs.forEach(el=>el.setAttribute('aria-pressed','false'))
 }
 third.onclick=()=>thirdRoom(true)
+$('fourth').onclick=()=>{
+  thirdRoom(false)
+  $('work').classList.add('show-originals')
+  tabs.forEach(tab=>tab.setAttribute('aria-pressed','false'))
+  $('fourth').setAttribute('aria-pressed','true')
+  $('films-room').hidden=false
+}
 tabs.forEach(el=>el.addEventListener('click',()=>{thirdRoom(false);tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===el))) }))
 // One continuous pool of reflected light, centred at the bottom of the screen.
 const shell=document.querySelector('.screen-shell'),map=$('cinema-map')
