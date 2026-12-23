@@ -86,3 +86,8 @@
   #seat-journey .pov-screen{transform:perspective(560px) translate3d(var(--pov-turn-x,0px),var(--pov-arrival-lift,0px),0)
     rotateY(var(--pov-turn-yaw,0rad)) scale(var(--pov-arrival-scale,1)) scale(var(--pov-turn-scale,1));}
 }
+@media (min-width:761px) {
+  #seat-journey .pov-screen-frame {
+    bottom:calc(var(--pov-info-rail) + var(--pov-show-rail) + 18dvh);
+  }
+}

@@ -31,7 +31,8 @@ export function seatCameraFrame(progress,width,height,motion=true,reservedBottom
   const y=blend(a.y,b.y,t),z=blend(a.z,b.z,t),lookY=blend(a.lookY,b.lookY,t),lookZ=blend(a.lookZ,b.lookZ,t);
   const angle=Math.atan2(y-lookY,z-lookZ);
   const screenWidth=Math.min(Math.max(1,width)*.92,Math.max(1,height)*(height<520?.90:1.48));
-  const focal=Math.min(screenWidth*Math.hypot(420,1560)/1000,Math.max(1,height*.53-reservedBottom)/.177);
+  const desktopSeatView=width>760 ? height*.88 : Infinity;
+  const focal=Math.min(desktopSeatView,screenWidth*Math.hypot(420,1560)/1000,Math.max(1,height*.53-reservedBottom)/.177);
   return {progress:p,y,z,angle,focal,opacity:clamp(p/.075),settled:p===1};
 }
 // Also used to cull seat backs before they pass through the camera's near plane.
