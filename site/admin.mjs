@@ -1,3 +1,4 @@
+import {defaultPosters} from './poster-defaults.mjs';
 import {normalizeDriveVideoInput,isDriveVideo} from './drive-video.mjs';
 import {prepareVideoUpload} from './video-upload.mjs';
 import {changedProjectIds,pendingDeletionSources,publicationIsLive} from './admin-workflow.mjs';
@@ -142,11 +143,13 @@ function field(parent,label,value,onInput,{area=false,type='text',help='',option
 }
 function titleBlock(title,sub){const head=node('div','editor-heading'),copy=node('div');copy.append(node('p','eyebrow',view==='profile'?'BEHIND THE IDEAS':'THE PROGRAMME'),node('h2','',title),node('p','small',sub));head.append(copy);$('editor').append(head);return head;}
 function renderView(){
+ $('posters-tab').setAttribute('aria-pressed',String(view==='posters'));
  $('projects-tab').setAttribute('aria-pressed',String(view==='projects'));$('profile-tab').setAttribute('aria-pressed',String(view==='profile'));$('project-tools').hidden=view!=='projects';$('profile-note').hidden=view!=='profile';$('library-note').hidden=view!=='library';$('library-tab').setAttribute('aria-pressed',String(view==='library'));renderList();renderEditor();updateToolbar();
 }
 function renderEditor(){
  const editor=$('editor');editor.replaceChildren();fieldId=0;
  if(!ready)return;
+ if(view==='posters'){renderPosters();return;}
  if(view==='profile'){renderProfile();return;}
  if(view==='library'){renderLibrary();return;}
  const p=projectById(selected);if(!p){titleBlock('新增你嘅下一個作品。','由左邊揀作品，或者撳「新增作品」。');return;}
@@ -358,6 +361,31 @@ $('connect-submit').addEventListener('click',async()=>{$('connect-submit').disab
 $('disconnect').addEventListener('click',()=>{publisher.disconnect();$('github-token').value='';$('connect-dialog').close();updateToolbar();notice('已斷開 GitHub；草稿仍保留。');});
 for(const close of document.querySelectorAll('[data-close]'))close.addEventListener('click',()=>$(close.dataset.close).close());
 $('connect-dialog').addEventListener('close',()=>{$('github-token').value='';if(connectResolve){const resolve=connectResolve;connectResolve=null;resolve(false);}});
+$('posters-tab').onclick=()=>{view='posters';renderView()};
+function renderPosters(){
+ const items=draft.posters??defaultPosters;
+ const targets=[['originals','The Originals'],...currentEntries().filter(p=>!p.hidden).map(p=>[p.id,p.title])];
+ const head=titleBlock('海報牆','拖動手柄或用上下移按鈕排列。每張海報都有自己嘅燈箱。');
+ function change(fn,options){mutate(()=>{draft.posters??=clone(defaultPosters);fn(draft.posters)},options)}
+ head.append(button('新增海報',()=>change(rows=>rows.push({title:'新海報',image:'',status:'upcoming',target:'originals'}))));
+ let dragged=null;
+ items.forEach((poster,i)=>{
+  const row=node('section','poster-edit-row'),handle=node('span','','拖動排序');handle.draggable=true;
+  const move=to=>change(rows=>rows.splice(to,0,rows.splice(i,1)[0]));
+  handle.ondragstart=e=>{dragged=i;e.dataTransfer.setData('text/plain',String(i))};
+  handle.ondragend=()=>{dragged=null};
+  row.ondragover=e=>{if(dragged!==null)e.preventDefault()};
+  row.ondrop=e=>{e.preventDefault();if(dragged===null||dragged===i)return;const from=dragged;dragged=null;change(rows=>rows.splice(i,0,rows.splice(from,1)[0]))};
+  const up=button('上移',()=>move(i-1)),down=button('下移',()=>move(i+1));up.disabled=!i;down.disabled=i===items.length-1;
+  row.append(handle,up,down,button('移除海報',()=>change(rows=>rows.splice(i,1))));
+  const set=key=>value=>change(rows=>{rows[i][key]=value},{render:false,list:false});
+  field(row,'海報名稱',poster.title,set('title'));field(row,'海報圖片網址',poster.image,set('image'));
+  field(row,'燈牌',poster.status,set('status'),{options:[['encore','經典重溫'],['showing','正在上映'],['upcoming','即將上映']]});
+  field(row,'連結作品',poster.target,set('target'),{options:targets});
+  const mark=node('input');mark.type='checkbox';mark.checked=!!poster.wordmark;mark.onchange=()=>set('wordmark')(mark.checked);const label=node('label','','顯示 Routinu 字標 ');label.append(mark);row.append(label);
+  $('editor').append(row)
+ });
+}
 $('library-tab').addEventListener('click',()=>{view='library';renderView();});
 $('projects-tab').addEventListener('click',()=>{view='projects';renderView();});$('profile-tab').addEventListener('click',()=>{view='profile';renderView();});
 $('project-search').addEventListener('input',renderList);$('project-filter').addEventListener('change',renderList);$('add-project').addEventListener('click',addProject);

@@ -1,6 +1,6 @@
 {
-  "entry": "browser-app.e5bee2fe8c0b.js",
-  "sha256": "e5bee2fe8c0ba2817c05de41595528179e6e46e6d856add31ee14b7d590b673a",
+  "entry": "browser-app.78884b00a6ee.js",
+  "sha256": "78884b00a6eecbf3445c0775e2113d4a694c128840a9d11e05f2692b1e6ea8d1",
   "modules": [
     "app.mjs",
     "drive-video.mjs",

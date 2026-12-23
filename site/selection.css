@@ -145,3 +145,10 @@ html[data-motion=off] :is(.feature-poster,.handset,.poster-clip){transition:none
 }
 .tool-preview h4{position:relative;margin:0;color:#def0ff;font:650 clamp(24px,3vw,40px)/1.03 system-ui,sans-serif;letter-spacing:-.045em;text-shadow:0 1px 7px #88c9ff66;text-wrap:balance}
 .tool-grid article>p{padding:13px 2px;color:#bfccda}
+#work :is(h2,h3,h4,p,small,.original-copy,.desktop-tools,.tool-grid article,.film-details,.study-link,.case-study-header),.project-dialog :is(h2,h3,p,.case-study-stage){text-align:center}
+#work .section-kicker{justify-content:center;gap:1.5em;text-align:center}#work .original-copy p{margin-inline:auto}
+#work .archive-heading{justify-content:center;gap:1em}.opening-film-lead{justify-items:center}
+/* Keep public copy centered across the lobby, project stories and profile. */
+main :is(h1,h2,h3,h4,p,figcaption),.project-dialog :is(h2,h3,h4,p,figcaption),.about-copy,.contact-content,.original-copy,.film-details,.desktop-tools,.desktop-tools article{text-align:center}
+:is(.about-copy,.original-copy,.contact-content) p{margin-inline:auto}
+#work .section-kicker>span,#work .archive-heading>span{text-align:center}
