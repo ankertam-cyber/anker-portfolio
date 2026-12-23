@@ -56,7 +56,12 @@ const film=$('opening-film')
 function playOpening(){
   film.hidden=true
   film.pause()
-  if(reduced())return
+  if(reduced()){ $('opening-still').src='anker-v12.png';return }
+  const mobile=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)').matches
+  if(mobile){
+    $('opening-still').src='opening-seated.webp'
+    return
+  }
   if(!film.src)film.src='anker-v15.webm'
   film.currentTime=0
   film.play().catch(()=>{})
