@@ -91,3 +91,9 @@
     bottom:calc(var(--pov-info-rail) + var(--pov-show-rail) + 18dvh);
   }
 }
+
+.pov-auditorium{perspective:inherit;position:absolute;inset:0;perspective-origin:50% 47%;pointer-events:none}
+@media(max-width:760px) and (orientation:portrait){
+  #seat-journey .pov-screen-frame{bottom:52%}
+  .pov-auditorium{clip-path:inset(49% 0 0)}
+}

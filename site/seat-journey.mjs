@@ -5,7 +5,7 @@ import {projectMedia} from './project-media.mjs';
 import {loadPortfolioImage} from './image-loader.mjs';
 import {projectStoryFor} from './project-stories.mjs';
 
-export const SEAT_JOURNEY_MS=1660;
+export const SEAT_JOURNEY_MS=720;
 export const SEAT_TURN_MS=880;
 export function seatEntranceElapsed(start,now){return Math.min(SEAT_JOURNEY_MS,Math.max(0,now-start));}
 const clamp=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
@@ -90,7 +90,7 @@ export function mountSeatJourney(dialog,getMotion,{onGallery,onProject,onSelect,
     screen.style.setProperty('--pov-turn-x',`${-Math.sin(yaw)*screen.offsetWidth*.78}px`);
     screen.style.setProperty('--pov-turn-yaw',`${yaw}rad`);
     screen.style.setProperty('--pov-turn-scale',String(1-.13*Math.abs(Math.sin(yaw))));
-    screen.style.opacity=String(turn?.elapsed?(.22+.78*change.screenOpacity):1);
+    screen.style.opacity=String(turn?.elapsed?(.22+.78*change.screenOpacity):ease((frame.progress-.45)/.45));
     for(const seat of seats)seat.node.style.visibility=projectCinemaPoint(seat,frame,width,height).depth < -100?'visible':'hidden';
     if(frame.settled&&!turn)settle();
   }
