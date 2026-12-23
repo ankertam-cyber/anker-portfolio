@@ -286,6 +286,17 @@ function fillProject(id){
     }
   }
   featureStudy(p,storyContainer);
+  if(id==='1izI9spxl5fjwdvyw8g6iowBpPPAE5p0j'){
+    const opening=projectMedia(p).find(item=>item.type==='video' && item.label==='Opening film');
+    if(opening){
+      const lead=make('section','opening-film-lead');
+      const watch=make('button','outline-button','Watch the opening film');
+      watch.onclick=()=>viewer.open({media:[opening],index:0,title:'BAM Festival — Opening film'},{fullscreen:true});
+      lead.append(make('p','case-study-lead','I edited the opening film for Mercedes-Benz’s BAM Festival.'),watch);
+      storyContainer.prepend(lead);
+      storyContainer.hidden=false;
+    }
+  }
   const frag=document.createDocumentFragment();
   const media=projectMedia(p);
   media.forEach((item,index)=>{

@@ -161,12 +161,28 @@ appTabs.forEach((el,i)=>el.onclick=()=>{
   appTabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)))
   $('log-demo').hidden=!!i;$('sound-demo').hidden=!i
   originals.classList.toggle('music-view',!!i)
+  originals.querySelector('.original-copy h3').textContent=i?'PawRelax':'Routinu'
+  originals.querySelector('.original-copy > p').textContent=i?'I built PawRelax to keep pets company with music, from quiet afternoons at home to car rides.':'I designed and built Routinu myself to keep track of Meme’s walks, daily care and health.'
 })
 const zoom=$('screen-zoom')
 originals.querySelector('.log-phone').onclick=()=>{
   const copy=zoom.querySelector('img')
   copy.src=$('log-screen').src;copy.alt=$('log-screen').alt
   zoom.showModal()
+}
+originals.querySelector('.sound-phone').onclick=()=>{
+  const copy=zoom.querySelector('img')
+  copy.src='routinu/pawrelax.jpg';copy.alt='PawRelax music player'
+  zoom.showModal()
+}
+const storeUrls={Routinu:'',PawRelax:''}
+for(const entry of originals.querySelectorAll('[data-store]')){
+  const url=storeUrls[entry.dataset.store]
+  if(url){
+    const link=document.createElement('a')
+    link.href=url;link.className='store-entry';link.textContent='Download on the App Store'
+    entry.replaceWith(link)
+  }
 }
 zoom.onclick=()=>zoom.close()
 const captions={
