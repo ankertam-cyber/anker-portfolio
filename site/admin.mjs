@@ -368,7 +368,20 @@ function renderPosters(){
  const head=titleBlock('海報牆','拖動手柄或用上下移按鈕排列。每張海報都有自己嘅燈箱。');
  function change(fn,options){mutate(()=>{draft.posters??=clone(defaultPosters);fn(draft.posters)},options)}
  head.append(button('新增海報',()=>change(rows=>rows.push({title:'新海報',image:'',status:'upcoming',target:'originals'}))));
+ const strip=node('div','poster-order-strip');
+ $('editor').append(strip);
  let dragged=null;
+ items.forEach((item,index)=>{
+  const chip=node('button','',item.title);chip.type='button';chip.draggable=true;
+  chip.onclick=()=>document.querySelectorAll('.poster-edit-row')[index]?.scrollIntoView({block:'start'});
+  chip.ondragstart=event=>{dragged=index;event.dataTransfer.setData('text/plain',String(index))};
+  chip.ondragover=event=>event.preventDefault();
+  chip.ondrop=event=>{
+   event.preventDefault();const from=dragged;dragged=null;
+   if(from!==null&&from!==index)change(rows=>rows.splice(index,0,rows.splice(from,1)[0]))
+  };
+  strip.append(chip)
+ });
  items.forEach((poster,i)=>{
   const row=node('section','poster-edit-row'),handle=node('span','','拖動排序');handle.draggable=true;
   const move=to=>change(rows=>rows.splice(to,0,rows.splice(i,1)[0]));

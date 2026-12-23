@@ -70,3 +70,4 @@
 @media(max-width:760px){.project-save-bottom{width:100%;margin-top:12px}.editor-actions .project-save{flex-basis:100%}}
 
 .poster-edit-row{padding:20px;border:1px solid #506070;margin:16px 0}.poster-edit-row [draggable]{cursor:grab;margin-right:16px}.poster-edit-row label{display:block;margin-top:10px}
+.poster-order-strip{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.poster-order-strip button{cursor:grab}
