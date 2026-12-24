@@ -113,6 +113,7 @@ function renderList(){
  const sortable=!query&&['all','c1','c2'].includes(filter);
  $('project-order-help').textContent=sortable?'撳上移或下移，調整目前清單嘅次序。':'排序前請清除搜尋，並揀「全部作品」或其中一個 Cinema。';
  const allowDrag=sortable&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+ if(!all.some(p=>p.id===selected))selected=visible[0]?.id||all[0]?.id||'';
  for(const [index,p] of visible.entries()){
   const row=node('div','project-row'+(p.hidden?' hidden-project':''));row.draggable=allowDrag;row.dataset.project=p.id;
   const select=button('',()=>{selected=p.id;view='projects';renderView();if(matchMedia('(max-width: 760px)').matches)$('editor').scrollIntoView({block:'start'});},'project-select');select.setAttribute('aria-current',String(selected===p.id));const media=mediaForEditor(p),first=media.find(m=>m.type==='image'),cover=first?.thumbnail||first?.src||media.find(m=>m.poster)?.poster;if(cover){const image=node('img','project-folder-thumb');image.src=uploadedImageSource(new URL(cover,SITE).href);image.alt='';image.loading='lazy';select.append(image);}else select.append(node('span','project-folder-placeholder','PROJECT'));const copy=node('span','project-folder-copy');copy.append(node('span','project-name',p.title),node('span','small',(p.cinema==='c2'?'CINEMA 02':'CINEMA 01')+(p.year?' · '+p.year:'')+(p.hidden?' · 已隱藏':'')),node('span','project-media-count',media.filter(m=>m.type==='image').length+' 張相片 · '+media.filter(m=>m.type!=='image').length+' 條影片'));select.append(copy);
@@ -505,7 +506,16 @@ function renderPosters(){
 $('library-tab').addEventListener('click',()=>{view='library';renderView();});
 $('projects-tab').addEventListener('click',()=>{view='projects';renderView();});$('profile-tab').addEventListener('click',()=>{view='profile';renderView();});
 $('project-search').addEventListener('input',renderList);$('project-filter').addEventListener('change',renderList);$('add-project').addEventListener('click',addProject);
-$('undo').addEventListener('click',()=>{if(!undo.length)return;redo.push(clone(draft));draft=undo.pop();save();renderView();});$('redo').addEventListener('click',()=>{if(!redo.length)return;undo.push(clone(draft));draft=redo.pop();save();renderView();});
+function restoreHistory(source,destination){
+ if(!source.length||busy||stale)return;
+ destination.push(clone(draft));
+ draft=source.pop();
+ notice('');
+ save();
+ renderView();
+}
+$('undo').addEventListener('click',()=>restoreHistory(undo,redo));
+$('redo').addEventListener('click',()=>restoreHistory(redo,undo));
 $('export-draft').addEventListener('click',download);$('import-draft').addEventListener('click',()=>$('draft-file').click());
 $('draft-file').addEventListener('change',async()=>{try{const file=$('draft-file').files[0];if(!file)return;if(file.size>6000000)throw Error('草稿備份檔案太大');const imported=JSON.parse(await file.text());if(imported.format!=='anker-portfolio-draft-v1')throw Error('唔係本網站嘅草稿備份');validateEditorDraft(imported.draft,entries);assertNoDeletedMediaRestore(published,imported.draft);if(imported.baseline!==canonical(published))throw Error('呢份備份係較舊正式版本嘅草稿，請先核對版本，避免覆蓋較新內容');if(await ask('匯入備份會取代目前草稿。繼續？')){mutate(()=>draft=clone(imported.draft));renderView();notice('已匯入草稿備份，未發佈。');}}catch(error){notice(error.message,true);}finally{$('draft-file').value='';}});
 $('reload-published').addEventListener('click',startFromPublished);

@@ -654,13 +654,16 @@ function changedProjectIds(entries,before,after){
  const sharedMediaChanged=['removed','purged'].some(key=>
   canonical(before.library?.[key]??[])!==canonical(after.library?.[key]??[])
  );
- const affected=sharedMediaChanged?entries:entries.filter(({id})=>
+ const reordered=canonical(before.order)!==canonical(after.order);
+ const affected=sharedMediaChanged||reordered?entries:entries.filter(({id})=>
   canonical(before.overrides[id])!==canonical(after.overrides[id])
  );
  // editableEntries also includes all owner-created projects.
  const previous=editableEntries(affected,before),current=editableEntries(affected,after);
  const old=new Map(previous.map(p=>[p.id,p]));
- return current.filter(p=>canonical(p)!==canonical(old.get(p.id))).map(p=>p.id);
+ return current.filter((p,index)=>
+  (reordered&&previous[index]?.id!==p.id)||canonical(p)!==canonical(old.get(p.id))
+ ).map(p=>p.id);
 }
 
 function pendingDeletionSources(before,after){
@@ -1821,6 +1824,7 @@ function renderList(){
  const sortable=!query&&['all','c1','c2'].includes(filter);
  $('project-order-help').textContent=sortable?'撳上移或下移，調整目前清單嘅次序。':'排序前請清除搜尋，並揀「全部作品」或其中一個 Cinema。';
  const allowDrag=sortable&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+ if(!all.some(p=>p.id===selected))selected=visible[0]?.id||all[0]?.id||'';
  for(const [index,p] of visible.entries()){
   const row=node('div','project-row'+(p.hidden?' hidden-project':''));row.draggable=allowDrag;row.dataset.project=p.id;
   const select=button('',()=>{selected=p.id;view='projects';renderView();if(matchMedia('(max-width: 760px)').matches)$('editor').scrollIntoView({block:'start'});},'project-select');select.setAttribute('aria-current',String(selected===p.id));const media=mediaForEditor(p),first=media.find(m=>m.type==='image'),cover=first?.thumbnail||first?.src||media.find(m=>m.poster)?.poster;if(cover){const image=node('img','project-folder-thumb');image.src=uploadedImageSource(new URL(cover,SITE).href);image.alt='';image.loading='lazy';select.append(image);}else select.append(node('span','project-folder-placeholder','PROJECT'));const copy=node('span','project-folder-copy');copy.append(node('span','project-name',p.title),node('span','small',(p.cinema==='c2'?'CINEMA 02':'CINEMA 01')+(p.year?' · '+p.year:'')+(p.hidden?' · 已隱藏':'')),node('span','project-media-count',media.filter(m=>m.type==='image').length+' 張相片 · '+media.filter(m=>m.type!=='image').length+' 條影片'));select.append(copy);
@@ -2042,7 +2046,7 @@ async function stageUploads(projectId,files,{name,limit,megabytes,prepare}){
 }
 $('video-files').addEventListener('change',()=>{const files=[...$('video-files').files];$('video-files').value='';void stageVideos(uploadTarget,files);});
 $('photo-files').addEventListener('change',()=>{const files=[...$('photo-files').files];$('photo-files').value='';void stagePhotos(uploadTarget,files);});
-$('project-create').addEventListener('click',async()=>{try{const title=$('project-name').value.trim();if(!title)throw Error('請輸入 Project 名稱');const id='owner-'+crypto.randomUUID(),project={id,title,year:$('project-year').value.trim(),cinema:$('project-cinema').value,description:$('project-description').value.trim(),hidden:false,media:[],story:null},candidate=clone(draft);candidate.additions.push(project);validateContent(candidate,entries);const photos=[...$('new-project-photos').files];mutate(()=>{draft.additions.push(project);draft.order=[...currentEntries().map(p=>p.id).filter(value=>value!==id),id];selected=id;view='projects';},{render:false,list:false});$('project-dialog').close();showNewProject();notice('Project 已建立；加入相片後可以預覽及發佈。');if(photos.length)await stagePhotos(id,photos);}catch(error){$('project-create-error').textContent=error.message;$('project-create-error').hidden=false;}});
+$('project-create').addEventListener('click',async()=>{try{const title=$('project-name').value.trim();if(!title)throw Error('請輸入 Project 名稱');const id='owner-'+crypto.randomUUID(),project={id,title,year:$('project-year').value.trim(),cinema:$('project-cinema').value,description:$('project-description').value.trim(),hidden:false,media:[],story:null},candidate=clone(draft);candidate.additions.push(project);validateEditorDraft(candidate,entries);const photos=[...$('new-project-photos').files];mutate(()=>{draft.additions.push(project);draft.order=[...currentEntries().map(p=>p.id).filter(value=>value!==id),id];selected=id;view='projects';},{render:false,list:false});$('project-dialog').close();showNewProject();notice('Project 已建立；加入相片後可以預覽及發佈。');if(photos.length)await stagePhotos(id,photos);}catch(error){$('project-create-error').textContent=error.message;$('project-create-error').hidden=false;}});
 function showNewProject(){
  $('project-search').value='';
  $('project-filter').value='all';
@@ -2054,13 +2058,13 @@ function duplicate(p){
  const id='owner-'+crypto.randomUUID(),copy={id,title:p.title+' — Copy',year:p.year||'',category:p.category||'',location:p.location||'',cinema:p.cinema||'c1',description:p.description||'',hidden:true,media:mediaForEditor(p),story:normalizeStory(projectStoryFor(p.id,p))};
  const candidate=clone(draft);
  candidate.additions.push(copy);
- try{validateContent(candidate,entries);}catch(error){notice(error.message,true);return;}
+ try{validateEditorDraft(candidate,entries);}catch(error){notice(error.message,true);return;}
  mutate(()=>{draft=candidate;selected=id;},{render:false,list:false});
  showNewProject();
  notice('作品已複製到草稿，暫時隱藏。');
 }
 function openMedia(){for(const id of ['media-url','media-label','media-poster'])$(id).value='';$('media-error').hidden=true;$('media-dialog').showModal();}
-$('media-submit').addEventListener('click',()=>{try{const kind=$('media-type').value,raw=$('media-url').value.trim(),drive=kind==='drive'||kind==='video'&&isDriveVideo(raw),vimeo=kind==='vimeo'||kind==='video'&&/^https:\/\/(?:www\.)?(?:player\.)?vimeo\.com\//i.test(raw),src=drive?normalizeDriveVideoInput(raw):vimeo?normalizeVimeoInput(raw):raw;const item={type:kind==='photo'||kind==='graphic'?'image':vimeo?'vimeo':'video',mediaKind:kind==='graphic'?'graphic':kind==='photo'?'photo':'video',src,label:$('media-label').value.trim()};if($('media-poster').value.trim())item.poster=$('media-poster').value.trim();const media=orderedMedia([...mediaForEditor(projectById(selected)),item]);const candidate=clone(draft);candidate.overrides[selected]??={};candidate.overrides[selected].media=media;validateContent(candidate,entries);mutate(()=>{rememberLibrary(draft,[item]);restoreLibraryMedia(draft,[item.src]);patchProject(selected,'media',media);});$('media-dialog').close();}catch(error){$('media-error').textContent=error.message;$('media-error').hidden=false;}});
+$('media-submit').addEventListener('click',()=>{try{const kind=$('media-type').value,raw=$('media-url').value.trim(),drive=kind==='drive'||kind==='video'&&isDriveVideo(raw),vimeo=kind==='vimeo'||kind==='video'&&/^https:\/\/(?:www\.)?(?:player\.)?vimeo\.com\//i.test(raw),src=drive?normalizeDriveVideoInput(raw):vimeo?normalizeVimeoInput(raw):raw;const item={type:kind==='photo'||kind==='graphic'?'image':vimeo?'vimeo':'video',mediaKind:kind==='graphic'?'graphic':kind==='photo'?'photo':'video',src,label:$('media-label').value.trim()};if($('media-poster').value.trim())item.poster=$('media-poster').value.trim();const media=orderedMedia([...mediaForEditor(projectById(selected)),item]);const candidate=clone(draft);candidate.overrides[selected]??={};candidate.overrides[selected].media=media;validateEditorDraft(candidate,entries);mutate(()=>{rememberLibrary(draft,[item]);restoreLibraryMedia(draft,[item.src]);patchProject(selected,'media',media);});$('media-dialog').close();}catch(error){$('media-error').textContent=error.message;$('media-error').hidden=false;}});
 function preview(){try{assertDraft();save();if(!storageOK)return;const url=new URL(SITE);url.searchParams.set('owner-preview','1');url.searchParams.set('draft',crypto.randomUUID());if(view==='profile')url.hash='about';else if(view==='projects'&&selected&&!projectById(selected)?.hidden)url.hash='project='+encodeURIComponent(selected);else url.hash='work';const opened=window.open(url.href,'anker-owner-preview');if(!opened)notice('瀏覽器阻止咗預覽視窗，請允許呢個網站開新視窗。',true);}catch(error){notice(error.message,true);}}
 function recoveryKeys(){
  const found=[];try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(RECOVERY_PREFIX))found.push(key);}}catch{}return found.sort();
@@ -2213,7 +2217,16 @@ function renderPosters(){
 $('library-tab').addEventListener('click',()=>{view='library';renderView();});
 $('projects-tab').addEventListener('click',()=>{view='projects';renderView();});$('profile-tab').addEventListener('click',()=>{view='profile';renderView();});
 $('project-search').addEventListener('input',renderList);$('project-filter').addEventListener('change',renderList);$('add-project').addEventListener('click',addProject);
-$('undo').addEventListener('click',()=>{if(!undo.length)return;redo.push(clone(draft));draft=undo.pop();save();renderView();});$('redo').addEventListener('click',()=>{if(!redo.length)return;undo.push(clone(draft));draft=redo.pop();save();renderView();});
+function restoreHistory(source,destination){
+ if(!source.length||busy||stale)return;
+ destination.push(clone(draft));
+ draft=source.pop();
+ notice('');
+ save();
+ renderView();
+}
+$('undo').addEventListener('click',()=>restoreHistory(undo,redo));
+$('redo').addEventListener('click',()=>restoreHistory(redo,undo));
 $('export-draft').addEventListener('click',download);$('import-draft').addEventListener('click',()=>$('draft-file').click());
 $('draft-file').addEventListener('change',async()=>{try{const file=$('draft-file').files[0];if(!file)return;if(file.size>6000000)throw Error('草稿備份檔案太大');const imported=JSON.parse(await file.text());if(imported.format!=='anker-portfolio-draft-v1')throw Error('唔係本網站嘅草稿備份');validateEditorDraft(imported.draft,entries);assertNoDeletedMediaRestore(published,imported.draft);if(imported.baseline!==canonical(published))throw Error('呢份備份係較舊正式版本嘅草稿，請先核對版本，避免覆蓋較新內容');if(await ask('匯入備份會取代目前草稿。繼續？')){mutate(()=>draft=clone(imported.draft));renderView();notice('已匯入草稿備份，未發佈。');}}catch(error){notice(error.message,true);}finally{$('draft-file').value='';}});
 $('reload-published').addEventListener('click',startFromPublished);
