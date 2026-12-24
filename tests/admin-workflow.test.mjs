@@ -77,3 +77,11 @@ test('pending filter handles additions, shared removals and unchanged projects',
  draft.library={items:[],removed:['assets/one.jpg']};
  assert.ok(changedProjectIds(entries,published,draft).includes('one'));
 });
+
+test('pending projects reflect effective order changes',()=>{
+ const published=emptyContent(),draft=emptyContent();
+ draft.order=['one','two'];
+ assert.deepEqual(changedProjectIds(entries,published,draft),[]);
+ draft.order.reverse();
+ assert.deepEqual(changedProjectIds(entries,published,draft),['two','one']);
+});

@@ -31,13 +31,16 @@ export function changedProjectIds(entries,before,after){
  const sharedMediaChanged=['removed','purged'].some(key=>
   canonical(before.library?.[key]??[])!==canonical(after.library?.[key]??[])
  );
- const affected=sharedMediaChanged?entries:entries.filter(({id})=>
+ const reordered=canonical(before.order)!==canonical(after.order);
+ const affected=sharedMediaChanged||reordered?entries:entries.filter(({id})=>
   canonical(before.overrides[id])!==canonical(after.overrides[id])
  );
  // editableEntries also includes all owner-created projects.
  const previous=editableEntries(affected,before),current=editableEntries(affected,after);
  const old=new Map(previous.map(p=>[p.id,p]));
- return current.filter(p=>canonical(p)!==canonical(old.get(p.id))).map(p=>p.id);
+ return current.filter((p,index)=>
+  (reordered&&previous[index]?.id!==p.id)||canonical(p)!==canonical(old.get(p.id))
+ ).map(p=>p.id);
 }
 
 export function pendingDeletionSources(before,after){
