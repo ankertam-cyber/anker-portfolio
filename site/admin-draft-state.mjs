@@ -3,9 +3,39 @@ import {clone,canonical,validateContent} from './content-model.mjs';
 import {rebaseLibraryCleanup} from './draft-rebase.mjs';
 import {rebasePermanentDeletion} from './media-purge.mjs';
 
+// Autosave can run between keystrokes. Only relax unfinished text fields in
+// the editor. Preview and publication always validate the original document.
+export function validateEditorDraft(doc,entries){
+ try{
+  validateContent(doc,entries);
+  return true;
+ }catch(error){
+  const check=clone(doc);
+  for(const patch of Object.values(check.overrides)){
+   if(typeof patch.title==='string'&&!patch.title.trim())patch.title='未命名';
+  }
+  for(const key of ['name','aboutTitle','contactTitle']){
+   if(typeof check.profile[key]==='string'&&!check.profile[key].trim())check.profile[key]='未填寫';
+  }
+  for(const key of ['email','linkedin']){
+   if(typeof check.profile[key]==='string'&&check.profile[key].length<=20000)check.profile[key]='';
+  }
+  for(const poster of check.posters??[]){
+   if(typeof poster.title==='string'&&!poster.title.trim())poster.title='未命名';
+   if(typeof poster.image==='string'&&poster.image.length<=20000)poster.image='assets/placeholder.jpg';
+  }
+  validateContent(check,entries);
+  if(new TextEncoder().encode(JSON.stringify(doc)).length>900000)throw error;
+  return false;
+ }
+}
+
 export function restoreOwnerDraft(saved,published,entries){
  if(!saved?.draft)return {draft:clone(published),state:'current'};
- validateContent(saved.draft,entries);
+ if(!validateEditorDraft(saved.draft,entries)){
+  const state=saved.baseline===canonical(published)?'incomplete':'conflict';
+  return {draft:clone(saved.draft),state};
+ }
  const live=canonical(published),local=canonical(saved.draft);
  if(saved.baseline===live)return {draft:clone(saved.draft),state:local===live?'current':'restored'};
  // There is nothing unpublished to lose when the old draft was unmodified,

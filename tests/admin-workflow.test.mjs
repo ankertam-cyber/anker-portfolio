@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {emptyContent,clone,canonical} from '../site/content-model.mjs';
+import {emptyContent,clone,canonical,validateContent} from '../site/content-model.mjs';
 import {restoreOwnerDraft} from '../site/admin-draft-state.mjs';
-import {changedProjectIds,pendingDeletionSources,publicationIsLive} from '../site/admin-workflow.mjs';
+import {resetProjectEdits,linkedPosters,changedProjectIds,pendingDeletionSources,publicationIsLive} from '../site/admin-workflow.mjs';
 import {permanentlyRemoveMedia} from '../site/media-purge.mjs';
 import {pruneFingerprints} from '../scripts/prune-fingerprints.mjs';
 const entries=['one','two'].map(id=>({id,title:id,publicationStatus:'published',images:['assets/'+id+'.jpg'],videos:[],graphics:[],imageInfo:{}}));
@@ -33,4 +33,47 @@ test('fingerprint validation omits confirmed deleted files, retaining every acti
  const index={version:1,records:{[src]:{sha256:'deleted'},'assets/keep.jpg':{sha256:'keep'}}};
  assert.deepEqual(pruneFingerprints(index,{library:{purged:[src]}}).records,{'assets/keep.jpg':{sha256:'keep'}});
  assert.equal(Object.keys(index.records).length,2);assert.deepEqual(pruneFingerprints(index,emptyContent()),index);
+});
+
+test('reset keeps published edits and does not restore media pending deletion',()=>{
+ const published=emptyContent();
+ published.overrides.one={title:'Published',media:[{src:'assets/one.jpg',type:'image'}]};
+ const draft=permanentlyRemoveMedia(published,['assets/one.jpg']);
+ draft.overrides.one.title='Edited';
+ draft.overrides.two={title:'Another change'};
+ resetProjectEdits(draft,published,'one');
+ assert.deepEqual(draft.overrides.one,{title:'Published',media:[]});
+ assert.equal(published.overrides.one.media.length,1);
+ assert.equal(draft.overrides.two.title,'Another change');
+ resetProjectEdits(draft,published,'two');
+ assert.equal(draft.overrides.two,undefined);
+});
+
+test('incomplete fields survive a refresh but cannot be published',()=>{
+ const published=emptyContent(),draft=clone(published);
+ draft.overrides.one={title:''};
+ draft.profile.email='in progress';
+ draft.posters=[{title:'New',image:'',target:'one',status:'showing'}];
+ const saved={baseline:canonical(published),draft};
+ const restored=restoreOwnerDraft(saved,published,entries);
+ assert.equal(restored.state,'incomplete');
+ assert.deepEqual(restored.draft,draft);
+ assert.throws(()=>validateContent(restored.draft,entries));
+ assert.equal(linkedPosters(draft,'one').length,1);
+ assert.equal(linkedPosters(draft,'two').length,0);
+ const remote=clone(published);
+ remote.profile.name='New name';
+ assert.equal(restoreOwnerDraft(saved,remote,entries).state,'conflict');
+ draft.overrides.one.unexpected=true;
+ assert.throws(()=>restoreOwnerDraft(saved,published,entries));
+});
+
+test('pending filter handles additions, shared removals and unchanged projects',()=>{
+ const published=emptyContent(),draft=clone(published);
+ draft.profile.name='Profile only';
+ assert.deepEqual(changedProjectIds(entries,published,draft),[]);
+ draft.additions.push({id:'owner-new-one',title:'New project',media:[]});
+ assert.deepEqual(changedProjectIds(entries,published,draft),['owner-new-one']);
+ draft.library={items:[],removed:['assets/one.jpg']};
+ assert.ok(changedProjectIds(entries,published,draft).includes('one'));
 });

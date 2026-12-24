@@ -27,7 +27,16 @@ export function mergeIndependentDraft(baseline,remote,local,entries){
 }
 
 export function changedProjectIds(entries,before,after){
- const previous=editableEntries(entries,before),current=editableEntries(entries,after),old=new Map(previous.map(p=>[p.id,p]));
+ // Most keystrokes affect one override. A library removal can affect any project.
+ const sharedMediaChanged=['removed','purged'].some(key=>
+  canonical(before.library?.[key]??[])!==canonical(after.library?.[key]??[])
+ );
+ const affected=sharedMediaChanged?entries:entries.filter(({id})=>
+  canonical(before.overrides[id])!==canonical(after.overrides[id])
+ );
+ // editableEntries also includes all owner-created projects.
+ const previous=editableEntries(affected,before),current=editableEntries(affected,after);
+ const old=new Map(previous.map(p=>[p.id,p]));
  return current.filter(p=>canonical(p)!==canonical(old.get(p.id))).map(p=>p.id);
 }
 
@@ -41,4 +50,20 @@ export function publicationIsLive(pending,live,receipt){
  if(live?.revision!==pending.revision)return false;
  if(!pending.sources?.length)return true;
  return Boolean(receipt?.completed&&receipt.revision===live.revision&&pending.sources.every(src=>receipt.purged?.includes(src)));
+}
+
+// Keep saved overrides and any global media deletions while resetting one project.
+export function resetProjectEdits(draft,published,id){
+ const saved=published.overrides[id];
+ if(!saved){
+  delete draft.overrides[id];
+  return;
+ }
+ const purged=draft.library?.purged||[];
+ const source=purged.length?permanentlyRemoveMedia(published,purged):published;
+ draft.overrides[id]=clone(source.overrides[id]);
+}
+
+export function linkedPosters(doc,id){
+ return (doc.posters||[]).filter(poster=>poster.target===id);
 }
