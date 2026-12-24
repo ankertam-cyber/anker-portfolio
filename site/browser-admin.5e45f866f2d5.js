@@ -661,9 +661,16 @@ function changedProjectIds(entries,before,after){
  // editableEntries also includes all owner-created projects.
  const previous=editableEntries(affected,before),current=editableEntries(affected,after);
  const old=new Map(previous.map(p=>[p.id,p]));
- return current.filter((p,index)=>
-  (reordered&&previous[index]?.id!==p.id)||canonical(p)!==canonical(old.get(p.id))
- ).map(p=>p.id);
+ const moved=new Set();
+ if(reordered){
+  // Compare only surviving projects so insertion or deletion alone isn't a move.
+  const ids=new Set(current.map(p=>p.id));
+  const survivors=previous.filter(p=>ids.has(p.id));
+  current.filter(p=>old.has(p.id)).forEach((p,index)=>{
+   if(survivors[index].id!==p.id)moved.add(p.id);
+  });
+ }
+ return current.filter(p=>moved.has(p.id)||canonical(p)!==canonical(old.get(p.id))).map(p=>p.id);
 }
 
 function pendingDeletionSources(before,after){

@@ -84,4 +84,9 @@ test('pending projects reflect effective order changes',()=>{
  assert.deepEqual(changedProjectIds(entries,published,draft),[]);
  draft.order.reverse();
  assert.deepEqual(changedProjectIds(entries,published,draft),['two','one']);
+ published.additions=[{id:'owner-first',title:'First'}];
+ published.order=['owner-first','one','two'];
+ draft.order=['one','two'];
+ assert.deepEqual(changedProjectIds(entries,published,draft),[]);
+ assert.deepEqual(changedProjectIds(entries,draft,published),['owner-first']);
 });
