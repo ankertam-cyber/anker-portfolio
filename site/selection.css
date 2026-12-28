@@ -152,3 +152,19 @@ html[data-motion=off] :is(.feature-poster,.handset,.poster-clip){transition:none
 main :is(h1,h2,h3,h4,p,figcaption),.project-dialog :is(h2,h3,h4,p,figcaption),.about-copy,.contact-content,.original-copy,.film-details,.desktop-tools,.desktop-tools article{text-align:center}
 :is(.about-copy,.original-copy,.contact-content) p{margin-inline:auto}
 #work .section-kicker>span,#work .archive-heading>span{text-align:center}
+
+/* Studio monitors use a single photographed housing across the tool collection. */
+#originals .tool-preview{aspect-ratio:3/2;padding:0 27% 0 10%;border:0;border-radius:0;background:transparent url(studio-monitor.webp) center/contain no-repeat;box-shadow:none}
+#originals .tool-preview::before,#originals .tool-preview::after{content:none}
+#originals .tool-preview h4{font:500 clamp(15px,2vw,21px)/1.2 var(--sans);letter-spacing:.01em;text-shadow:none}
+#originals .original-copy h3,#originals .desktop-tools h3,#films-room h3{font:500 clamp(24px,3vw,34px)/1.12 var(--serif);margin:12px auto}
+#originals p,#films-room p{font:400 14px/1.55 var(--sans);max-width:49ch;margin-inline:auto}
+#originals .tool-grid article p{font-size:13px;margin:9px auto 18px}
+#originals :is(.screens,.app-tabs) button,#films-room button,.lightbox-bottom,.lightbox-bottom button{font-family:var(--sans)}
+#films-programme{display:flex;flex-direction:column;gap:0;text-align:center}
+#films-programme .film-screening{width:min(100%,860px);aspect-ratio:600/295;background:#09111b url(auditorium-stage.jpg) 50% 13.235%/168% auto no-repeat;border:0;overflow:hidden}
+#films-programme .film-screening img{position:absolute;left:12.667%;top:16.27%;width:73.5%;height:66.1%;object-fit:contain;background:#020406}
+#films-programme .film-screening span{left:50%;bottom:4%;transform:translateX(-50%);white-space:normal;width:max-content;max-width:85%;padding:4px 11px;font:500 11px/1.3 var(--sans);background:#08101bec}
+#films-room .film-details{margin:6px auto 24px}
+#films-room .film-upcoming{border-top:1px solid #566676;padding-top:16px}
+@media(max-width:760px){#originals .original-copy h3,#films-room .film-details h3{font-size:25px}#originals .desktop-tools h3,#films-room #ai-films-title{font-size:21px}#originals .tool-preview{width:min(100%,290px);margin:auto}#originals .original-copy p,#originals .desktop-tools p,#films-room p{font-size:13px}#originals .app-tabs button,#originals .screens button{font-size:12px;min-height:44px}}
