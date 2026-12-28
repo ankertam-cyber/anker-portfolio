@@ -2329,7 +2329,83 @@
       ]
     }
   },
-  "additions": [],
+  "additions": [
+    {
+      "id": "owner-original-routinu",
+      "title": "Routinu",
+      "description": "I designed and built Routinu to keep track of Meme’s daily care, walks and health.",
+      "cinema": "c3",
+      "originalType": "app",
+      "media": [
+        {
+          "type": "image",
+          "src": "https://ankertam-cyber.github.io/anker-portfolio/routinu/4.png",
+          "mediaKind": "photo"
+        },
+        {
+          "type": "image",
+          "src": "https://ankertam-cyber.github.io/anker-portfolio/routinu/32.png",
+          "mediaKind": "photo"
+        },
+        {
+          "type": "image",
+          "src": "https://ankertam-cyber.github.io/anker-portfolio/routinu/11.png",
+          "mediaKind": "photo"
+        },
+        {
+          "type": "image",
+          "src": "https://ankertam-cyber.github.io/anker-portfolio/routinu/13.png",
+          "mediaKind": "photo"
+        }
+      ]
+    },
+    {
+      "id": "owner-original-pawrelax",
+      "title": "PawRelax",
+      "description": "My second app for dogs brings together music I composed and a gentle heartbeat for company.",
+      "cinema": "c3",
+      "originalType": "app",
+      "media": [
+        {
+          "type": "image",
+          "src": "https://ankertam-cyber.github.io/anker-portfolio/routinu/pawrelax.jpg",
+          "mediaKind": "photo"
+        }
+      ]
+    },
+    {
+      "id": "owner-original-bleed",
+      "title": "Bleed & Dimensions",
+      "description": "An Illustrator plug-in for adding bleed and dimension marks to artwork.",
+      "cinema": "c3",
+      "originalType": "tool",
+      "media": []
+    },
+    {
+      "id": "owner-original-titlebar",
+      "title": "Presentation Title Bar",
+      "description": "A studio tool for preparing consistent title bars across a presentation.",
+      "cinema": "c3",
+      "originalType": "tool",
+      "media": []
+    },
+    {
+      "id": "owner-original-receipts",
+      "title": "Receipt System",
+      "description": "I built this tool to organise my day-to-day receipts.",
+      "cinema": "c3",
+      "originalType": "tool",
+      "media": []
+    },
+    {
+      "id": "owner-original-quotes",
+      "title": "Quotation System",
+      "description": "A tool I use to prepare quotations for projects.",
+      "cinema": "c3",
+      "originalType": "tool",
+      "media": []
+    }
+  ],
   "library": {
     "items": [
       {

@@ -110,13 +110,13 @@ function renderList(){
   return filter==='all'||project.cinema===filter;
  });
  if(query||filter!=='all')$('project-count').textContent='找到 '+visible.length+' 個作品';
- const sortable=!query&&['all','c1','c2','c4'].includes(filter);
+ const sortable=!query&&['all','c1','c2','c3','c4'].includes(filter);
  $('project-order-help').textContent=sortable?'撳上移或下移，調整目前清單嘅次序。':'排序前請清除搜尋，並揀「全部作品」或其中一個 Cinema。';
  const allowDrag=sortable&&matchMedia('(hover: hover) and (pointer: fine)').matches;
  if(!all.some(p=>p.id===selected))selected=visible[0]?.id||all[0]?.id||'';
  for(const [index,p] of visible.entries()){
   const row=node('div','project-row'+(p.hidden?' hidden-project':''));row.draggable=allowDrag;row.dataset.project=p.id;
-  const select=button('',()=>{selected=p.id;view='projects';renderView();if(matchMedia('(max-width: 760px)').matches)$('editor').scrollIntoView({block:'start'});},'project-select');select.setAttribute('aria-current',String(selected===p.id));const media=mediaForEditor(p),first=media.find(m=>m.type==='image'),cover=first?.thumbnail||first?.src||media.find(m=>m.poster)?.poster;if(cover){const image=node('img','project-folder-thumb');image.src=uploadedImageSource(new URL(cover,SITE).href);image.alt='';image.loading='lazy';select.append(image);}else select.append(node('span','project-folder-placeholder','PROJECT'));const copy=node('span','project-folder-copy');copy.append(node('span','project-name',p.title),node('span','small',(p.cinema==='c2'?'CINEMA 02':'CINEMA 01')+(p.year?' · '+p.year:'')+(p.hidden?' · 已隱藏':'')),node('span','project-media-count',media.filter(m=>m.type==='image').length+' 張相片 · '+media.filter(m=>m.type!=='image').length+' 條影片'));select.append(copy);
+  const select=button('',()=>{selected=p.id;view='projects';renderView();if(matchMedia('(max-width: 760px)').matches)$('editor').scrollIntoView({block:'start'});},'project-select');select.setAttribute('aria-current',String(selected===p.id));const media=mediaForEditor(p),first=media.find(m=>m.type==='image'),cover=first?.thumbnail||first?.src||media.find(m=>m.poster)?.poster;if(cover){const image=node('img','project-folder-thumb');image.src=uploadedImageSource(new URL(cover,SITE).href);image.alt='';image.loading='lazy';select.append(image);}else select.append(node('span','project-folder-placeholder','PROJECT'));const copy=node('span','project-folder-copy');copy.append(node('span','project-name',p.title),node('span','small',('CINEMA '+(p.cinema||'c1').slice(1).padStart(2,'0'))+(p.year?' · '+p.year:'')+(p.hidden?' · 已隱藏':'')),node('span','project-media-count',media.filter(m=>m.type==='image').length+' 張相片 · '+media.filter(m=>m.type!=='image').length+' 條影片'));select.append(copy);
   const moves=node('div','row-moves');
   for(const [label,delta] of [['上移',-1],['下移',1]]){
    const target=visible[index+delta]?.id;
@@ -149,7 +149,7 @@ function saveScopedOrder(visible,ids){
 function moveProject(id,target){
  if(!target)return;
  const all=currentEntries(),filter=$('project-filter').value;
- if($('project-search').value.trim()||!['all','c1','c2','c4'].includes(filter))return;
+ if($('project-search').value.trim()||!['all','c1','c2','c3','c4'].includes(filter))return;
  const visible=all.filter(p=>filter==='all'||p.cinema===filter),ids=visible.map(p=>p.id),from=ids.indexOf(id),to=ids.indexOf(target);
  if(from<0||to<0||Math.abs(from-to)!==1)return;
  [ids[from],ids[to]]=[ids[to],ids[from]];
@@ -186,7 +186,12 @@ function renderEditor(){
  field(editor,'作品名稱',p.title,value=>{mutate(()=>patchProject(p.id,'title',value),{render:false});head.querySelector('h2').textContent=value;});
  const grid=node('div','field-grid');editor.append(grid);
  for(const [key,label]of [['year','年份'],['category','類別'],['location','地點']])field(grid,label,p[key]||'',value=>mutate(()=>patchProject(p.id,key,value),{render:false,list:key==='year'||key==='category'}));
- field(grid,'影院',p.cinema||'c1',value=>mutate(()=>patchProject(p.id,'cinema',value),{render:true}),{options:[['c4','Cinema 04 · Films'],['c1','Cinema 01 · Executed projects'],['c2','Cinema 02 · Concepts & design']]});
+ field(grid,'影院',p.cinema||'c1',value=>mutate(()=>patchProject(p.id,'cinema',value),{render:true}),{options:[['c3','Cinema 03 · Apps & tools'],['c4','Cinema 04 · Films'],['c1','Cinema 01 · Executed projects'],['c2','Cinema 02 · Concepts & design']]});
+ if(p.cinema==='c3'){
+ field(grid,'作品類型',p.originalType||'app',value=>mutate(()=>patchProject(p.id,'originalType',value)),{options:[['app','App'],['tool','工具']]});
+ if(p.originalType!=='tool')field(editor,'App Store 網址（選填）',p.storeUrl||'',value=>mutate(()=>patchProject(p.id,'storeUrl',value),{render:false,list:false}));
+ editor.append(node('p','small','第一張圖片會釘喺展示櫃。其餘相片會加入介紹頁，可以用素材排序調整。'));
+ }
  if(p.cinema==='c4'){
    const link=field(editor,'YouTube 影片連結',p.youtubeId?'https://youtu.be/'+p.youtubeId:'',()=>{},{type:'url',help:'貼上後按套用。留空並套用，即會播放作品內第一條上載影片。第一張相會用作自訂封面。'});
    editor.append(button('套用影片連結',()=>{
@@ -280,9 +285,10 @@ function renderLibrary(){
 }
 function renderProfile(){
  titleBlock('個人簡介與聯絡資料','修改後可以預覽整個網站，再確認發佈。');const values={...PROFILE_DEFAULTS,...draft.profile};
+ for(const [key,label] of Object.entries({"caseMarquee":"燈箱標題","caseProgramme":"節目表標題","caseSection":"節目表分類","caseBack":"返回按鈕","caseDownload":"下載按鈕"}))field($('editor'),'Cinema 03 · '+label,values[key],value=>mutate(()=>draft.profile[key]=value,{render:false,list:false}));
  for(const [key,label,area]of [['name','姓名'],['role','職銜'],['location','所在地'],['aboutTitle','About 標題（可換行）',true],['aboutIntro','個人簡介第一段',true],['aboutBody','個人簡介第二段',true],['email','聯絡電郵'],['linkedin','LinkedIn 網址'],['contactTitle','Box Office 標題（可換行）',true],['metaDescription','網站簡介',true]])field($('editor'),label,values[key],value=>mutate(()=>draft.profile[key]=value,{render:false,list:false}),{area});
 }
-function addProject(){if(busy||stale)return;$('project-name').value='';$('project-year').value='';$('project-description').value='';$('project-cinema').value='c1';$('project-create-error').hidden=true;$('new-project-photos').value='';$('project-dialog').showModal();$('project-name').focus();}
+function addProject(){if(busy||stale)return;$('project-name').value='';$('project-year').value='';$('project-description').value='';$('project-cinema').value=$('project-filter').value==='c3'?'c3':'c1';$('project-create-error').hidden=true;$('new-project-photos').value='';$('project-dialog').showModal();$('project-name').focus();}
 function pickVideos(id){if(busy||stale)return;uploadTarget=id;$('video-files').value='';$('video-files').click();}
 function pickPhotos(id){if(busy||stale)return;uploadTarget=id;$('photo-files').value='';$('photo-files').click();}
 function uploadProgress(copy){$('upload-status').hidden=false;$('upload-status').textContent=copy;if(busy){
@@ -365,7 +371,7 @@ function duplicate(p){
 }
 function openMedia(){for(const id of ['media-url','media-label','media-poster'])$(id).value='';$('media-error').hidden=true;$('media-dialog').showModal();}
 $('media-submit').addEventListener('click',()=>{try{const kind=$('media-type').value,raw=$('media-url').value.trim(),drive=kind==='drive'||kind==='video'&&isDriveVideo(raw),vimeo=kind==='vimeo'||kind==='video'&&/^https:\/\/(?:www\.)?(?:player\.)?vimeo\.com\//i.test(raw),src=drive?normalizeDriveVideoInput(raw):vimeo?normalizeVimeoInput(raw):raw;const item={type:kind==='photo'||kind==='graphic'?'image':vimeo?'vimeo':'video',mediaKind:kind==='graphic'?'graphic':kind==='photo'?'photo':'video',src,label:$('media-label').value.trim()};if($('media-poster').value.trim())item.poster=$('media-poster').value.trim();const media=orderedMedia([...mediaForEditor(projectById(selected)),item]);const candidate=clone(draft);candidate.overrides[selected]??={};candidate.overrides[selected].media=media;validateEditorDraft(candidate,entries);mutate(()=>{rememberLibrary(draft,[item]);restoreLibraryMedia(draft,[item.src]);patchProject(selected,'media',media);});$('media-dialog').close();}catch(error){$('media-error').textContent=error.message;$('media-error').hidden=false;}});
-function preview(){try{assertDraft();save();if(!storageOK)return;const url=new URL(SITE);url.searchParams.set('owner-preview','1');url.searchParams.set('draft',crypto.randomUUID());if(view==='profile')url.hash='about';else if(view==='projects'&&selected&&!projectById(selected)?.hidden)url.hash='project='+encodeURIComponent(selected);else url.hash='work';const opened=window.open(url.href,'anker-owner-preview');if(!opened)notice('瀏覽器阻止咗預覽視窗，請允許呢個網站開新視窗。',true);}catch(error){notice(error.message,true);}}
+function preview(){try{assertDraft();save();if(!storageOK)return;const url=new URL(SITE);url.searchParams.set('owner-preview','1');url.searchParams.set('draft',crypto.randomUUID());if(view==='projects'&&projectById(selected)?.cinema==='c3'){url.searchParams.set('cinema','03');}else if(view==='profile')url.hash='about';else if(view==='projects'&&selected&&!projectById(selected)?.hidden)url.hash='project='+encodeURIComponent(selected);else url.hash='work';const opened=window.open(url.href,'anker-owner-preview');if(!opened)notice('瀏覽器阻止咗預覽視窗，請允許呢個網站開新視窗。',true);}catch(error){notice(error.message,true);}}
 function recoveryKeys(){
  const found=[];try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(RECOVERY_PREFIX))found.push(key);}}catch{}return found.sort();
 }
@@ -411,7 +417,7 @@ async function initialize(){
   if(saved?.draft)try{const restored=restoreOwnerDraft(saved,published,entries);draft=restored.draft;if(restored.state==='incomplete'){
    try{validateContent(draft,entries);}catch(error){notice('已保留未填完嘅草稿。預覽或發佈前請修正：'+error.message,true);}
   }else if(restored.state==='purged'){save();notice('已同步確認嘅永久刪除；其他未發佈草稿修改保留。');}else if(restored.state==='merged'){save();notice('已同步最新提交，並保留你未發佈嘅草稿修改。');}else if(restored.state==='refreshed'){save();notice('已讀取最新正式內容；原有草稿冇未發佈改動。');}else if(restored.state==='conflict'){setConflict('published',raw);}else if(restored.state==='restored')notice('已還原你上次喺呢個瀏覽器未發佈嘅草稿。');}catch{setConflict('invalid',raw);}
-  showSavedRecovery();ready=true;selected=currentEntries()[0]?.id||'';renderView();$('office').dataset.loadState='ready';dispatchEvent(new Event('anker-admin-ready'));let pending=null;try{pending=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch{}if(pending?.sha)void monitorDeployment(pending);
+  showSavedRecovery();ready=true;if(location.search.includes('cinema=03'))$('project-filter').value='c3';selected=currentEntries().find(p=>p.cinema===$('project-filter').value)?.id||currentEntries()[0]?.id||'';renderView();$('office').dataset.loadState='ready';dispatchEvent(new Event('anker-admin-ready'));let pending=null;try{pending=JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch{}if(pending?.sha)void monitorDeployment(pending);
  }catch(error){loadError=true;updateToolbar();notice(error.message,true);$('draft-status').textContent='網站內容未能載入';$('office').dataset.loadState='error';$('office').setAttribute('aria-busy','false');dispatchEvent(new CustomEvent('anker-admin-error',{detail:error.message+'。原有草稿仍保留。'}));}
 }
 async function review(){

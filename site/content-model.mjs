@@ -2,13 +2,13 @@ import {projectMedia} from './project-media.mjs';
 import {isDriveVideo} from './drive-video.mjs';
 
 export const DRAFT_KEY='anker-portfolio-owner-draft-v1';
-export const PROFILE_DEFAULTS=Object.freeze({name:'Anker Tam',role:'Creative Director',location:'Hong Kong',aboutTitle:'Hello,\nI’m Anker.',aboutIntro:'I’m Anker Tam, a Hong Kong-based Creative Director and Head of Design with 15 years of experience in visual communication, brand storytelling and experiential design.',aboutBody:'My work brings together concept development, spatial design, graphics and motion. I lead creative teams from the first pitch through design development and execution — shaping how an idea becomes an experience people can step into.',email:'ankertam@gmail.com',linkedin:'https://www.linkedin.com/in/anker-tam-a733a4266/',contactTitle:'Let’s make\nthe next show.',metaDescription:'Anker Tam, a Hong Kong-based Creative Director. A portfolio of brand experiences, events and spatial design.'});
+export const PROFILE_DEFAULTS=Object.freeze({...{"caseMarquee":"The Originals","caseProgramme":"Studio programme","caseSection":"Apps & studio tools","caseBack":"Back to the board","caseDownload":"Download on the App Store"},name:'Anker Tam',role:'Creative Director',location:'Hong Kong',aboutTitle:'Hello,\nI’m Anker.',aboutIntro:'I’m Anker Tam, a Hong Kong-based Creative Director and Head of Design with 15 years of experience in visual communication, brand storytelling and experiential design.',aboutBody:'My work brings together concept development, spatial design, graphics and motion. I lead creative teams from the first pitch through design development and execution — shaping how an idea becomes an experience people can step into.',email:'ankertam@gmail.com',linkedin:'https://www.linkedin.com/in/anker-tam-a733a4266/',contactTitle:'Let’s make\nthe next show.',metaDescription:'Anker Tam, a Hong Kong-based Creative Director. A portfolio of brand experiences, events and spatial design.'});
 export const emptyContent=()=>({version:1,profile:{},order:[],overrides:{},additions:[]});
 export const clone=value=>JSON.parse(JSON.stringify(value));
 export function canonical(value){if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';return JSON.stringify(value);}
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const badKeys=new Set(['__proto__','prototype','constructor']);
-const patchKeys=new Set(['title','year','category','location','cinema','description','hidden','media','story','youtubeId']);
+const patchKeys=new Set(['title','year','category','location','cinema','description','hidden','media','story','youtubeId','originalType','storeUrl']);
 const storyKeys=new Set(['eyebrow','intro','challenge','approach','role','outcome','highlights','stage','spotlight']);
 export function normalizeStory(story){return story===null?null:Object.fromEntries(Object.entries(story||{}).filter(([k])=>storyKeys.has(k)));}
 export const hasEmoji=text=>/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u20E3]/u.test(text.replaceAll('©',''));
@@ -53,7 +53,9 @@ function validatePatch(patch){
  record(patch,'作品');for(const k of Object.keys(patch))if(!patchKeys.has(k))throw Error('不支援嘅作品欄位：'+k);
  for(const k of ['title','year','category','location','description'])if(own(patch,k))text(patch[k],'作品 '+k,k==='description'?20000:1000);
  if(own(patch,'title')&&!patch.title.trim())throw Error('作品名稱唔可以留空');
- if(own(patch,'cinema')&&!['c1','c2','c4'].includes(patch.cinema))throw Error('請選擇影院');
+ if(own(patch,'cinema')&&!['c1','c2','c3','c4'].includes(patch.cinema))throw Error('請選擇影院');
+ if(own(patch,'originalType')&&!['app','tool'].includes(patch.originalType))throw Error('請選擇 App 或工具');
+ if(own(patch,'storeUrl')&&patch.storeUrl&&!/^https:\/\/apps\.apple\.com\/[^\s]+\/id\d+([?#].*)?$/.test(patch.storeUrl))throw Error('請輸入 Apple App Store 作品網址');
  if(own(patch,'youtubeId')&&(typeof patch.youtubeId!=='string'||(patch.youtubeId&&!/^[a-zA-Z0-9_-]{11}$/.test(patch.youtubeId))))throw Error('YouTube 影片編號不正確');
  if(own(patch,'hidden')&&typeof patch.hidden!=='boolean')throw Error('作品顯示狀態不正確');
  if(own(patch,'media'))validateMedia(patch.media);

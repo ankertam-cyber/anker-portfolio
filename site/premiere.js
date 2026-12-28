@@ -50,7 +50,7 @@ function startAudio(){
 const film=$('opening-film')
 const mobileScene=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)')
 const frames=new Image(), canvas=$('opening-canvas'), brush=canvas.getContext('2d')
-let frameTimer,frameNumber=0,direction=1
+let frameTimer,frameNumber=70,direction=1,workPasses=0
 function drawFrame(){
   if(!frames.naturalWidth || document.hidden || !mobileScene.matches || reduced())return
   brush.clearRect(0,0,464,288)
@@ -58,7 +58,10 @@ function drawFrame(){
   canvas.hidden=false
   $('opening-still').style.visibility='hidden'
   if(frameNumber===127)direction=-1
-  if(direction<0 && frameNumber===40)direction=1
+  if(direction<0 && frameNumber===108){
+    direction=1
+    if(++workPasses===8){frameNumber=47;workPasses=0}
+  }
   frameNumber+=direction
 }
 frames.onload=drawFrame
@@ -77,7 +80,7 @@ function playOpening(){
     return
   }
   if(!film.src)film.src='anker-v15.webm'
-  film.currentTime=0
+  film.currentTime=5.85
   film.play().catch(()=>{})
 }
 // Some browsers decode VP9 but render its transparent pixels black.
@@ -90,7 +93,7 @@ film.addEventListener('playing',()=>{
 // The catch and swivel play once. Frame 80 starts the seated cycle.
 film.addEventListener('ended',()=>{
   if(reduced()||film.hidden)return
-  film.currentTime=80/24
+  film.currentTime=4.5
   film.play().catch(()=>{})
 })
 film.addEventListener('error',()=>{film.hidden=true})
