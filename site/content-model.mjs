@@ -8,7 +8,7 @@ export const clone=value=>JSON.parse(JSON.stringify(value));
 export function canonical(value){if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';return JSON.stringify(value);}
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const badKeys=new Set(['__proto__','prototype','constructor']);
-const patchKeys=new Set(['title','year','category','location','cinema','description','hidden','media','story']);
+const patchKeys=new Set(['title','year','category','location','cinema','description','hidden','media','story','youtubeId']);
 const storyKeys=new Set(['eyebrow','intro','challenge','approach','role','outcome','highlights','stage','spotlight']);
 export function normalizeStory(story){return story===null?null:Object.fromEntries(Object.entries(story||{}).filter(([k])=>storyKeys.has(k)));}
 export const hasEmoji=text=>/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u20E3]/u.test(text.replaceAll('©',''));
@@ -53,7 +53,8 @@ function validatePatch(patch){
  record(patch,'作品');for(const k of Object.keys(patch))if(!patchKeys.has(k))throw Error('不支援嘅作品欄位：'+k);
  for(const k of ['title','year','category','location','description'])if(own(patch,k))text(patch[k],'作品 '+k,k==='description'?20000:1000);
  if(own(patch,'title')&&!patch.title.trim())throw Error('作品名稱唔可以留空');
- if(own(patch,'cinema')&&!['c1','c2'].includes(patch.cinema))throw Error('請選擇影院');
+ if(own(patch,'cinema')&&!['c1','c2','c4'].includes(patch.cinema))throw Error('請選擇影院');
+ if(own(patch,'youtubeId')&&(typeof patch.youtubeId!=='string'||(patch.youtubeId&&!/^[a-zA-Z0-9_-]{11}$/.test(patch.youtubeId))))throw Error('YouTube 影片編號不正確');
  if(own(patch,'hidden')&&typeof patch.hidden!=='boolean')throw Error('作品顯示狀態不正確');
  if(own(patch,'media'))validateMedia(patch.media);
  if(own(patch,'story')&&patch.story!==null){record(patch.story,'Case study');for(const [k,v]of Object.entries(patch.story)){if(!storyKeys.has(k))throw Error('不支援嘅 Case study 欄位');if(k==='highlights'){if(!Array.isArray(v)||v.length>30)throw Error('重點格式不正確');v.forEach(s=>text(s,'Case study 重點',1000));}else if(k==='spotlight'){if(typeof v!=='boolean')throw Error('精選狀態不正確');}else text(v,'Case study '+k);}}

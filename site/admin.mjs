@@ -110,7 +110,7 @@ function renderList(){
   return filter==='all'||project.cinema===filter;
  });
  if(query||filter!=='all')$('project-count').textContent='找到 '+visible.length+' 個作品';
- const sortable=!query&&['all','c1','c2'].includes(filter);
+ const sortable=!query&&['all','c1','c2','c4'].includes(filter);
  $('project-order-help').textContent=sortable?'撳上移或下移，調整目前清單嘅次序。':'排序前請清除搜尋，並揀「全部作品」或其中一個 Cinema。';
  const allowDrag=sortable&&matchMedia('(hover: hover) and (pointer: fine)').matches;
  if(!all.some(p=>p.id===selected))selected=visible[0]?.id||all[0]?.id||'';
@@ -149,7 +149,7 @@ function saveScopedOrder(visible,ids){
 function moveProject(id,target){
  if(!target)return;
  const all=currentEntries(),filter=$('project-filter').value;
- if($('project-search').value.trim()||!['all','c1','c2'].includes(filter))return;
+ if($('project-search').value.trim()||!['all','c1','c2','c4'].includes(filter))return;
  const visible=all.filter(p=>filter==='all'||p.cinema===filter),ids=visible.map(p=>p.id),from=ids.indexOf(id),to=ids.indexOf(target);
  if(from<0||to<0||Math.abs(from-to)!==1)return;
  [ids[from],ids[to]]=[ids[to],ids[from]];
@@ -186,7 +186,18 @@ function renderEditor(){
  field(editor,'作品名稱',p.title,value=>{mutate(()=>patchProject(p.id,'title',value),{render:false});head.querySelector('h2').textContent=value;});
  const grid=node('div','field-grid');editor.append(grid);
  for(const [key,label]of [['year','年份'],['category','類別'],['location','地點']])field(grid,label,p[key]||'',value=>mutate(()=>patchProject(p.id,key,value),{render:false,list:key==='year'||key==='category'}));
- field(grid,'影院',p.cinema||'c1',value=>mutate(()=>patchProject(p.id,'cinema',value),{render:false}),{options:[['c1','Cinema 01 · Executed projects'],['c2','Cinema 02 · Concepts & design']]});
+ field(grid,'影院',p.cinema||'c1',value=>mutate(()=>patchProject(p.id,'cinema',value),{render:true}),{options:[['c4','Cinema 04 · Films'],['c1','Cinema 01 · Executed projects'],['c2','Cinema 02 · Concepts & design']]});
+ if(p.cinema==='c4'){
+   const link=field(editor,'YouTube 影片連結',p.youtubeId?'https://youtu.be/'+p.youtubeId:'',()=>{},{type:'url',help:'貼上後按套用。留空並套用，即會播放作品內第一條上載影片。第一張相會用作自訂封面。'});
+   editor.append(button('套用影片連結',()=>{
+     let id='';
+     if(link.value.trim()){
+       try{const u=new URL(link.value.trim());if(u.protocol==='https:'&&['www.youtube.com','youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)){id=u.hostname==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)\/?$/)?.[1]}}catch{}
+       if(!id||!/^[a-zA-Z0-9_-]{11}$/.test(id)){notice('請貼有效嘅 YouTube 影片連結。',true);return}
+     }
+     mutate(()=>patchProject(p.id,'youtubeId',id));notice('已更新影片來源草稿。')
+   }));
+ }
  field(editor,'作品 Description',p.description||'',value=>mutate(()=>patchProject(p.id,'description',value),{render:false,list:false}),{area:true,help:'顯示喺作品詳細頁面。留空會移除你自行加入嘅 Description。'});
  const storySection=node('details'),summary=node('summary','','編輯 Case study／創作故事');storySection.append(summary);editor.append(storySection);
  const story=projectStoryFor(p.id,p),storyLabel=node('label','visibility-label'),storyCheck=node('input');storyCheck.type='checkbox';storyCheck.checked=Boolean(story);storyLabel.append(storyCheck,document.createTextNode('顯示 Case study／創作故事'));storySection.append(storyLabel);

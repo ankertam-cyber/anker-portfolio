@@ -17,3 +17,5 @@ dialog.screening-room[open]{position:fixed;inset:0;box-sizing:border-box;margin:
 #work .seat:focus,#work .seat:focus-visible{outline:none;box-shadow:none}
 #work .seat:focus-visible .seat-number{text-decoration:underline;text-underline-offset:3px}
 .screening-back:focus-visible{outline:none;background:#334556;color:white}
+
+.channel-film{width:min(96vw,1100px);padding:12px;background:#080d15;color:white;border:0}.channel-film::backdrop{background:#020408ef}.channel-film button{display:block;margin-left:auto;min-height:44px}.channel-film iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
