@@ -1,0 +1,86 @@
+export function mountAuditorium(getMotion){
+ const root=document.createElement('dialog');
+ root.className='screening-room';
+ root.setAttribute('aria-labelledby','screening-title');
+ root.innerHTML='<div class="screening-stage"><canvas width="960" height="540"></canvas><video playsinline preload="none" hidden></video></div><button type="button" class="screening-back" aria-label="Back to seats">←</button><footer><small></small><h2><button id="screening-title" type="button"></button></h2><button type="button" class="screening-film" hidden>Watch film</button></footer>';
+ document.body.append(root);
+const c=root.querySelector('canvas'),ctx=c.getContext('2d'),stage=document.createElement('canvas');stage.width=1008;stage.height=567;
+const scene=stage.getContext('2d'),base=new Image(),chair=new Image(),video=root.querySelector('video');
+stage.setAttribute('aria-hidden','true');stage.style.cssText='position:absolute;top:0;left:0;width:1008px;height:567px;transform-origin:0 0;pointer-events:none';
+c.before(stage);c.style.cssText='position:relative;background:transparent;pointer-events:none';
+let lastArt,composed=false;
+let viewSeat=2,viewColumn=2,anim=0,standing=0,lean=0;let art=null;
+const outline=new Path2D('M11 143 C10 103 4 66 14 41 C24 10 52 3 113 4 C174 3 214 7 230 32 C242 50 245 96 251 143 Z');
+let arrivalLean=1,arrivalHeight=0;function draw(){
+ if(!base.naturalWidth)return;
+ const row=viewSeat/6-viewColumn/6,col=viewColumn,offset=(col-2.5)/2.5;
+ if(!composed||lastArt!==art){scene.imageSmoothingQuality='high';scene.drawImage(base,0,0,1008,567);
+ if(art?.naturalWidth){const w=441,h=195,f=Math.min(w/art.naturalWidth,h/art.naturalHeight);scene.fillStyle='#04070a';scene.fillRect(280,84,w,h);scene.drawImage(art,280+(w-art.naturalWidth*f)/2,84+(h-art.naturalHeight*f)/2,art.naturalWidth*f,art.naturalHeight*f)}
+ if(!art){scene.fillStyle='#0c1723';scene.fillRect(280,84,441,195);scene.fillStyle='#d9e4ec';scene.font='22px Georgia';scene.textAlign='center';scene.fillText(current?.title||'',500,189,400)}lastArt=art;composed=true;}
+ const eyeX=col-2.5,wallDepth=8.4+row*.85;
+ const yaw=Math.atan2(-eyeX,wallDepth),cs=Math.cos(yaw),sn=Math.sin(yaw);
+ const focal=(675+row*27)*(1-.055*(1-arrivalLean)),horizon=253;
+ function project(x,belowEye,forward){
+   const dx=x-eyeX,z=dx*sn+forward*cs;
+   return [480+focal*(dx*cs-forward*sn)/z,horizon+focal*(belowEye+.35*arrivalHeight)/z];
+ }
+ ctx.clearRect(0,0,960,540);
+ function screenPoint(s,t){return project((s-504)*.015,(t-250)*.015,wallDepth)}
+ const [lx,ly]=screenPoint(280,84),[rx,ry]=screenPoint(721,84);
+ const leftScale=(screenPoint(280,279)[1]-ly)/195;
+ const rightScale=(screenPoint(721,279)[1]-ry)/195;
+ const q=leftScale/rightScale,g=(q-1)/441,k=c.clientWidth/960;
+ video.style.transform='matrix3d('+[(rx*q-lx)/441*k,(ry*q-ly)/441*k,0,g,0,leftScale*k,0,0,0,0,1,0,lx*k,ly*k,0,1].join(',')+')';
+ stage.style.transform=video.style.transform+' translate(-280px,-84px)';
+ if(chair.naturalWidth)for(let r=0;r<row;r++){
+   const distance=2.35+(row-r-1)*1.03;
+   for(let j=0;j<6;j++){
+     const x=j-2.5,below=.46+(row-r-1)*.055;
+     const a=project(x-.46,below,distance),b=project(x+.46,below,distance),foot=project(x,below+.60,distance);
+     const height=foot[1]-(a[1]+b[1])/2;
+     ctx.save();ctx.transform((b[0]-a[0])/252,(b[1]-a[1])/252,0,height/143,a[0],a[1]);
+     ctx.clip(outline);ctx.drawImage(chair,0,0);const velvet=ctx.createLinearGradient(0,75,0,143);velvet.addColorStop(0,'transparent');velvet.addColorStop(1,'#060a10');ctx.fillStyle=velvet;ctx.fillRect(0,75,252,68);ctx.restore()}}
+}
+function transition(n){
+   let start;
+   const reduce=!getMotion();
+   cancelAnimationFrame(anim);viewSeat=n;viewColumn=n%6;standing=reduce?0:1;lean=0;
+   function frame(now){
+     if(!base.naturalWidth)return;
+     start??=now;
+     const t=reduce?1:Math.min(1,(now-start)/690);
+     const smooth=v=>{const x=Math.max(0,Math.min(1,v));return x*x*(3-2*x)};
+     // Look at the screen from the chosen aisle position, then lower the hips.
+     // A small cushion compression is followed by a single release.
+     const advance=smooth(t/.44),land=smooth((t-.30)/.70);
+     lean=advance;standing=1-land;arrivalLean=lean;arrivalHeight=standing;
+     viewSeat=n;viewColumn=n%6;
+     draw();if(t<1)anim=requestAnimationFrame(frame);
+   }
+   anim=requestAnimationFrame(frame);
+ }
+  let current,trigger,revision=0;
+ const watch=root.querySelector('.screening-film');
+ const back=root.querySelector('.screening-back');
+ watch.onclick=()=>{if(!video.paused){video.pause();return}if(!video.getAttribute('src'))video.src=current.film;video.play().catch(()=>{if(root.open)watch.textContent='Retry film'})};
+ video.onplaying=()=>{video.hidden=false;watch.textContent='Pause film';draw()};
+ video.onended=video.onpause=()=>watch.textContent='Watch film';
+ video.onerror=()=>{if(root.open&&video.getAttribute('src'))watch.textContent='Retry film'};
+ back.onclick=()=>root.close();
+ root.addEventListener('close',()=>{revision++;cancelAnimationFrame(anim);video.pause();video.removeAttribute('src');video.load();video.hidden=true;document.body.classList.remove('cinema-in-seat');trigger?.focus({preventScroll:true})});
+ window.addEventListener('resize',()=>{if(root.open)draw()});
+ base.onload=()=>{if(root.open)transition(current.index)};
+ chair.onload=()=>{if(root.open)draw()};
+ return function open(item,seatButton){
+   current=item;trigger=seatButton;const id=++revision;
+   art=null;composed=false;video.hidden=true;ctx.clearRect(0,0,960,540);
+   root.querySelector('small').textContent='Seat '+seatButton.dataset.seat;
+   root.querySelector('#screening-title').textContent=item.title;root.querySelector('#screening-title').setAttribute('aria-label','View project: '+item.title);root.querySelector('#screening-title').onclick=()=>{root.close();item.onProject()};
+   watch.hidden=!item.film;watch.textContent='Watch film';
+   root.showModal();document.body.classList.add('cinema-in-seat');
+   if(!base.src){base.src='auditorium-stage.jpg';chair.src='velvet-back.png'}
+   transition(item.index);
+   if(item.photo){const img=new Image();img.onload=()=>{if(id===revision){art=img;draw()}};img.onerror=()=>{if(id===revision&&item.fallback){img.onerror=null;img.src=item.fallback}};img.src=item.photo}
+   back.focus({preventScroll:true});
+ };
+}

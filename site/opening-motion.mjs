@@ -4,13 +4,13 @@ const ease=(start,end,value)=>{const t=clamp((value-start)/(end-start));return t
 export function openingFrame(progress,motion=true){
   const p=clamp(Number.isFinite(progress)?progress:0);
   if(!motion)return {curtain:0,hero:1,heroLift:0,reveal:0,revealLift:0,stage:1,cinema:1,title:1,titleLift:0,screen:1,screenLift:0,screenScale:1,projection:0};
-  const hero=1-ease(.06,.30,p),screen=ease(.57,1,p),title=ease(.55,.85,p);
+  const hero=1-ease(.06,.30,p),screen=ease(.57,1,p),title=ease(.42,.74,p);
   return {
     curtain:ease(.045,.49,p),hero,heroLift:-16*(1-hero),
-    reveal:ease(.16,.36,p)*(1-ease(.54,.78,p)),
-    revealLift:18*(1-ease(.10,.30,p))-64*ease(.54,.78,p),
-    stage:1-ease(.76,1,p),cinema:ease(.47,.92,p),
-    title,titleLift:20*(1-title),screen,screenLift:36*(1-screen),screenScale:.974+.026*screen,
+    reveal:ease(.16,.36,p)*(1-ease(.50,.80,p)),
+    revealLift:18*(1-ease(.10,.30,p))-320*ease(.30,.72,p),
+    stage:1-ease(.76,1,p),cinema:ease(.36,.70,p),
+    title,titleLift:52*(1-title),screen,screenLift:36*(1-screen),screenScale:.974+.026*screen,
     projection:Math.sin(screen*Math.PI)*.16
   };
 }
@@ -42,7 +42,7 @@ export function mountOpeningTransition(opening,work,getMotion){
     stage.style.opacity=String(frame.stage);stage.style.visibility=frame.stage<.002?'hidden':'visible';
     if(footnote)footnote.style.opacity=String(frame.hero);
     work.style.opacity=String(frame.cinema);work.style.pointerEvents=frame.cinema<.35?'none':'';
-    title.style.opacity=String(frame.title);title.style.transform=`translate3d(0,${frame.titleLift}px,0)`;
+    title.style.opacity=String(frame.cinema ? Math.min(1,frame.title/frame.cinema) : 0);title.style.transform=`translate3d(0,${frame.titleLift}px,0)`;
     screen.style.opacity=String(frame.screen);screen.style.transform=`translate3d(0,${frame.screenLift}px,0) scale(${frame.screenScale})`;
     if(projection)projection.style.opacity=String(frame.projection);
     rows.forEach((row,index)=>{const lift=24*(1-rowFrames[index]);rowLifts.set(row,lift);row.style.opacity=String(rowFrames[index]);row.style.transform=`translate3d(0,${lift}px,0)`;});

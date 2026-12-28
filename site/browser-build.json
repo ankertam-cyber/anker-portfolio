@@ -1,8 +1,9 @@
 {
-  "entry": "browser-app.faacc7017a58.js",
-  "sha256": "faacc7017a581be9669c4c5691cd29063c7abd161754c463be9252396c4e6526",
+  "entry": "browser-app.2556dabaa2e7.js",
+  "sha256": "2556dabaa2e7c4587cb7b2fd3c758945cb5affc2749e634bbdb86d4439057f76",
   "modules": [
     "app.mjs",
+    "auditorium.mjs",
     "drive-video.mjs",
     "video-delivery.mjs",
     "upload-paths.mjs",
