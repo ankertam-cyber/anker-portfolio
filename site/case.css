@@ -31,7 +31,13 @@
 .case-detail .device-rail button{min-width:44px;font-size:25px;text-decoration:none}
 .case-detail .app-device{margin:0}.case-detail .app-device img{max-width:48vw;max-height:min(42dvh,390px)}
 .case-detail .shot-count{display:block;margin:6px auto;color:#b8c3cc}.case-detail p{margin:12px auto;line-height:1.55}.case-detail .switch-app,.case-detail a{display:block;margin:8px auto;font-size:13px}
-html body :is(button,a,[tabindex]):focus-visible{outline:none!important;text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:.24em}
+html body :is(button,a,[tabindex]):focus-visible{outline:none!important;text-decoration:none;text-shadow:0 0 5px #cde9ff,0 0 11px #84b8e3}
 html body .case-pin:focus-visible{filter:drop-shadow(0 1px 3px #fff)}
 html body .case-pin:focus-visible::before{background:#fff;transform:scale(1.7)}
 html body .case-detail button:focus{outline:none!important;box-shadow:none}
+
+html body button[aria-pressed="true"]{text-decoration:none;text-shadow:0 0 7px #a1cff299}
+#work .seat:focus-visible .seat-number{text-decoration:none;text-shadow:0 0 5px white}
+.paper-render{opacity:0;transition:opacity .22s ease-out}.paper-ready .paper-render{opacity:1}.case-pin>:is(img,i,span){transition:opacity .22s ease-out}
+@media(prefers-reduced-motion:reduce){.paper-render,.case-pin>:is(img,i,span){transition:none}}
+@media(forced-colors:active){html body :is(button,a,[tabindex]):focus-visible{outline:2px solid Highlight!important}}

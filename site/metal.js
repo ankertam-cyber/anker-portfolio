@@ -15,7 +15,8 @@ export async function polish(board){
  const pins=[...board.querySelectorAll('.case-pin')];await Promise.all(pins.flatMap(p=>[...p.querySelectorAll('img')].map(i=>i.decode())));
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});renderer.setClearColor(0,0);renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  const layer=renderer.domElement;layer.className='case-metal paper-render';layer.setAttribute('aria-hidden','true');board.append(layer);
- function draw(){const w=board.clientWidth,h=board.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);
+ let lastWidth=0,lastHeight=0;
+ function draw(){const w=board.clientWidth,h=board.clientHeight;if(!w||!h||(w===lastWidth&&h===lastHeight))return;lastWidth=w;lastHeight=h;renderer.setSize(w,h,false);
  const scene=new T.Scene(),camera=new T.OrthographicCamera(0,w,h,0,.1,1500);camera.position.z=600;
  const sun=new T.DirectionalLight(0xfff8ea,1.45);sun.position.set(w*.5-100,h*.5+160,180);sun.target.position.set(w*.5,h*.5,0);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-w,right:w,top:h,bottom:-h,far:1200});sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.15;scene.add(sun,sun.target,new T.AmbientLight(0xffffff,1.55));
  const wall=new T.Mesh(new T.PlaneGeometry(w,h),new T.ShadowMaterial({opacity:.37}));wall.position.set(w/2,h/2,0);wall.receiveShadow=true;scene.add(wall);

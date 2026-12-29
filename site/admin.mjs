@@ -98,6 +98,8 @@ function assertDraft(){
  if(!storageOK)throw Error('請先解決草稿儲存問題或下載備份');
 }
 function renderList(){
+ const cinemaLabels={c1:'新增已完成作品',c2:'新增概念作品',c3:'新增 App 或工具',c4:'新增影片'};
+ $('add-project').textContent=cinemaLabels[$('project-filter').value]||'新增作品';
  const all=currentEntries(),query=$('project-search').value.trim().toLocaleLowerCase(),filter=$('project-filter').value;
  $('project-count').textContent=all.filter(p=>!p.hidden).length+' 顯示中 / '+all.length+' 個作品';
  const list=$('project-list'),scrollTop=list.scrollTop;list.replaceChildren();
@@ -288,7 +290,7 @@ function renderProfile(){
  for(const [key,label] of Object.entries({"caseMarquee":"燈箱標題","caseProgramme":"節目表標題","caseSection":"節目表分類","caseBack":"返回按鈕","caseDownload":"下載按鈕"}))field($('editor'),'Cinema 03 · '+label,values[key],value=>mutate(()=>draft.profile[key]=value,{render:false,list:false}));
  for(const [key,label,area]of [['name','姓名'],['role','職銜'],['location','所在地'],['aboutTitle','About 標題（可換行）',true],['aboutIntro','個人簡介第一段',true],['aboutBody','個人簡介第二段',true],['email','聯絡電郵'],['linkedin','LinkedIn 網址'],['contactTitle','Box Office 標題（可換行）',true],['metaDescription','網站簡介',true]])field($('editor'),label,values[key],value=>mutate(()=>draft.profile[key]=value,{render:false,list:false}),{area});
 }
-function addProject(){if(busy||stale)return;$('project-name').value='';$('project-year').value='';$('project-description').value='';$('project-cinema').value=$('project-filter').value==='c3'?'c3':'c1';$('project-create-error').hidden=true;$('new-project-photos').value='';$('project-dialog').showModal();$('project-name').focus();}
+function addProject(){if(busy||stale)return;$('project-name').value='';$('project-year').value='';$('project-description').value='';$('project-cinema').value=['c1','c2','c3','c4'].includes($('project-filter').value)?$('project-filter').value:'c1';$('project-create-error').hidden=true;$('new-project-photos').value='';$('project-dialog').showModal();$('project-name').focus();}
 function pickVideos(id){if(busy||stale)return;uploadTarget=id;$('video-files').value='';$('video-files').click();}
 function pickPhotos(id){if(busy||stale)return;uploadTarget=id;$('photo-files').value='';$('photo-files').click();}
 function uploadProgress(copy){$('upload-status').hidden=false;$('upload-status').textContent=copy;if(busy){
