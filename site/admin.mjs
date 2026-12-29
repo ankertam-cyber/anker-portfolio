@@ -70,7 +70,7 @@ function updateToolbar(){
  if(stale)for(const id of ['preview','add-project','import-draft'])$(id).disabled=true;
  $('office').setAttribute('aria-busy',String(!ready||busy));
  $('connection-status').textContent=publisher.connected()?'GitHub 已連接':'GitHub 未連接';$('connection-status').classList.toggle('connected',publisher.connected());
- $('draft-status').textContent=ownerDraftStatus({ready,busy,stale,changed,storageOK,loadError});
+ $('draft-status').textContent=ready&&!busy&&!stale&&storageOK&&changed?'草稿已儲存 · 只有你睇到修改':ownerDraftStatus({ready,busy,stale,changed,storageOK,loadError});
  $('mobile-office-bar').hidden=!ready||loadError;
  $('mobile-save').disabled=!ready||busy||stale;
  $('mobile-publish').disabled=$('publish-open').disabled;
@@ -553,7 +553,7 @@ $('reload-published').addEventListener('click',startFromPublished);
 $('resume-published').addEventListener('click',startFromPublished);
 $('download-stale').addEventListener('click',download);
 $('mobile-projects').addEventListener('click',()=>{if(view!=='projects'){view='projects';renderView();}$('section-tabs').scrollIntoView({block:'start'});$('section-tabs').focus({preventScroll:true});});
-$('mobile-save').addEventListener('click',saveProject);
+$('mobile-save').addEventListener('click',preview);
 $('mobile-publish').addEventListener('click',review);
 $('preview').addEventListener('click',preview);$('review-preview').addEventListener('click',preview);$('publish-open').addEventListener('click',review);$('publish-confirm').addEventListener('click',()=>void publish());
 addEventListener('storage',event=>{if(event.key!==DRAFT_KEY||!ready||(busy&&!staging))return;try{const incoming=JSON.parse(event.newValue||'null');if(incoming?.baseline===canonical(published)&&canonical(incoming.draft)===canonical(draft))return;}catch{}setConflict('other-tab');updateToolbar();});

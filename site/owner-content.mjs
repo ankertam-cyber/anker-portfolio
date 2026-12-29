@@ -8,7 +8,9 @@ export async function loadOwnerContent(entries){
  if(preview){
   document.documentElement.dataset.ownerPreview='true';
   const saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(!saved?.draft)throw Error('Preview draft unavailable');content=saved.draft;
-  const banner=document.createElement('aside');banner.className='owner-preview-banner';banner.textContent='草稿預覽 · 未發佈';const close=document.createElement('button');close.type='button';close.textContent='關閉預覽';close.addEventListener('click',()=>window.close());banner.append(close);document.body.prepend(banner);
+  const banner=document.createElement('aside');banner.className='owner-preview-banner';banner.textContent='預覽模式 · 只有你睇到呢個預覽';const close=document.createElement('button');close.type='button';close.textContent='返回編輯';close.addEventListener('click',()=>{if(window.opener&&!window.opener.closed){window.opener.focus();window.close()}else location.assign('./admin/')});banner.append(close);document.body.prepend(banner);
+  const moveBanner=()=>{const dialogs=document.querySelectorAll('dialog[open]');const host=dialogs[dialogs.length-1]||document.body;if(banner.parentNode!==host)host.prepend(banner)};
+  new MutationObserver(moveBanner).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
  }
  let result=applyContent(entries,content);if(preview){await ownerUploads.restore();result=previewUploadedEntries(result,uploadedImageSource);}window.originalCopy=content.profile;applyProfile(content.profile);if(preview)document.title='草稿預覽 · '+document.title;document.documentElement.dataset.contentRevision=content.revision||'baseline';return result;
 }
