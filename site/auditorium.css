@@ -3,7 +3,7 @@ dialog.screening-room[open]{position:fixed;inset:0;box-sizing:border-box;margin:
 .screening-room::backdrop{background:#060a10}
 .screening-stage{position:absolute;width:min(128svh,132vw);left:50%;top:46%;transform:translate(-50%,-50%);overflow:hidden}
 .screening-stage canvas{display:block;width:100%;height:auto}
-.screening-stage .seated-poster,.screening-stage video{max-width:none;position:absolute;top:0;left:0;width:441px;height:195px;object-fit:contain;background:#04070a;transform-origin:0 0}
+.screening-stage .screening-embed,.screening-stage .seated-poster,.screening-stage video{border:0;max-width:none;position:absolute;top:0;left:0;width:441px;height:195px;object-fit:contain;background:#04070a;transform-origin:0 0}
 .screening-stage:after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(#060a10,transparent 18%,transparent 73%,#060a10)}
 .screening-back{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;background:#101823bb;color:#dee6ec;font-size:24px}
 .screening-room footer{position:absolute;inset:auto 8% max(16px,env(safe-area-inset-bottom));background:transparent;padding:0;text-align:center}
