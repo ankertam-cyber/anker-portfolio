@@ -63,7 +63,7 @@ function validatePatch(patch){
 }
 export function validateContent(doc,entries=[]){
  record(doc,'網站內容');if(doc.version!==1)throw Error('唔支援呢個草稿版本');
- for(const k of Object.keys(doc))if(!['version','revision','updatedAt','profile','order','overrides','additions','library','posters'].includes(k))throw Error('不支援嘅網站內容欄位');
+ for(const k of Object.keys(doc))if(!['version','revision','updatedAt','profile','order','overrides','additions','library','posters','comparisons'].includes(k))throw Error('不支援嘅網站內容欄位');
  record(doc.profile,'個人簡介');record(doc.overrides,'作品修改');
  for(const [k,v]of Object.entries(doc.profile)){if(!own(PROFILE_DEFAULTS,k))throw Error('不支援嘅個人簡介欄位');text(v,'個人簡介 '+k);if(['name','aboutTitle','contactTitle'].includes(k)&&!v.trim())throw Error('名稱或標題唔可以留空');}
  if(doc.profile.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(doc.profile.email))throw Error('電郵地址格式不正確');
@@ -72,6 +72,10 @@ export function validateContent(doc,entries=[]){
  if(!Array.isArray(doc.additions)||doc.additions.length>300||!Array.isArray(doc.order)||doc.order.length>1000)throw Error('作品清單格式不正確');
  const ids=new Set(entries.map(p=>p.id));
  for(const p of doc.additions){record(p,'新增作品');if(typeof p.id!=='string'||!/^owner-[a-zA-Z0-9-]{5,80}$/.test(p.id)||ids.has(p.id))throw Error('新增作品編號重複或不正確');ids.add(p.id);const {id,...patch}=p;validatePatch(patch);if(!p.title?.trim())throw Error('新增作品需要名稱');}
+ if(doc.comparisons!==undefined){
+  if(!Array.isArray(doc.comparisons)||doc.comparisons.length>100)throw Error('對照圖清單格式不正確');
+  for(const item of doc.comparisons)if(!item||!ids.has(item.target)||!safeMediaUrl(item.before)||!safeMediaUrl(item.after))throw Error('請為每組對照揀作品並上傳 Before 同 After。');
+ }
  if(doc.posters!==undefined){
   if(!Array.isArray(doc.posters)||doc.posters.length>100)throw Error('海報清單格式不正確');
   for(const p of doc.posters){
@@ -106,6 +110,7 @@ export function changeSummary(before,after,entries){
  const changes=[];if(canonical(before.profile)!==canonical(after.profile))changes.push('更新個人簡介／聯絡資料');
  if(canonical(before.library||{})!==canonical(after.library||{})){const old=new Set(before.library?.removed||[]),next=new Set(after.library?.removed||[]),deleted=[...next].filter(src=>!old.has(src)).length,restored=[...old].filter(src=>!next.has(src)).length;changes.push('更新素材庫'+(deleted?'：移除 '+deleted+' 個素材':'')+(restored?'：還原 '+restored+' 個素材':'')+((after.library?.purged||[]).filter(src=>!before.library?.purged?.includes(src)).length?'；發佈時永久刪除 '+(after.library?.purged||[]).filter(src=>!before.library?.purged?.includes(src)).length+' 個素材原檔':'（原檔保留）'));}
  if(canonical(before.order)!==canonical(after.order))changes.push('調整作品排序');
+ if(canonical(before.comparisons??null)!==canonical(after.comparisons??null))changes.push("更新作品對照圖");
  if(canonical(before.posters??null)!==canonical(after.posters??null))changes.push('更新海報牆／排列次序');
  const old=new Map(editableEntries(entries,before).map(p=>[p.id,p]));
  for(const p of editableEntries(entries,after)){const prev=old.get(p.id);if(!prev){changes.push('新增作品：'+p.title+(p.hidden?'（隱藏）':''));continue;}if(canonical(p)===canonical(prev))continue;const labels=[];if(p.title!==prev.title)labels.push('改名');if(Boolean(p.hidden)!==Boolean(prev.hidden))labels.push(p.hidden?'隱藏':'重新顯示');if(canonical(mediaForEditor(p))!==canonical(mediaForEditor(prev)))labels.push('素材／排序');if(!labels.length)labels.push('文字／設定');changes.push(p.title+'：'+labels.join('、'));}

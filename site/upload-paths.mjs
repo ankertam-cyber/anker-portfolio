@@ -9,6 +9,7 @@ export function referencedMediaSources(content){
  const sources=new Set(),remember=item=>{for(const value of [item?.src,item?.thumbnail,item?.poster])if(typeof value==='string')sources.add(value);};
  for(const project of [...Object.values(content.overrides||{}),...(content.additions||[])])for(const item of project.media||[])remember(item);
  for(const item of content.library?.items||[])remember(item);
+ for(const row of content.comparisons||[]){sources.add(row.before);sources.add(row.after)}
  return sources;
 }
 import {libraryInventory} from './content-model.mjs';

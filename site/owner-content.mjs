@@ -12,7 +12,7 @@ export async function loadOwnerContent(entries){
   const moveBanner=()=>{const dialogs=document.querySelectorAll('dialog[open]');const host=dialogs[dialogs.length-1]||document.body;if(banner.parentNode!==host)host.prepend(banner)};
   new MutationObserver(moveBanner).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
  }
- let result=applyContent(entries,content);if(preview){await ownerUploads.restore();result=previewUploadedEntries(result,uploadedImageSource);}window.originalCopy=content.profile;applyProfile(content.profile);if(preview)document.title='草稿預覽 · '+document.title;document.documentElement.dataset.contentRevision=content.revision||'baseline';return result;
+ let result=applyContent(entries,content);if(preview){await ownerUploads.restore();result=previewUploadedEntries(result,uploadedImageSource);}window.ownerComparisons=content.comparisons?.map(row=>({...row,before:preview?uploadedImageSource(row.before):row.before,after:preview?uploadedImageSource(row.after):row.after}));window.originalCopy=content.profile;applyProfile(content.profile);if(preview)document.title='草稿預覽 · '+document.title;document.documentElement.dataset.contentRevision=content.revision||'baseline';return result;
 }
 export function applyProfile(profile){
  const set=(selector,value)=>{const el=document.querySelector(selector);if(el){el.textContent=value;el.style.whiteSpace='pre-line';}};

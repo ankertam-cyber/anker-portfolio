@@ -243,7 +243,7 @@ function showSelection(){
   $('selection').scrollLeft=0;
 }
 function comparison(p,f,onOpen){
-  const [,before,after]=featurePhotos(p,f);
+  const [,before,after]=f.pair?[null,...f.pair]:featurePhotos(p,f);
   if(!before||!after)return null;
   const compare=make('div','compare'),range=make('input','split');
   if(f.compareOnly)compare.classList.add('installation');
@@ -266,10 +266,10 @@ function comparison(p,f,onOpen){
 }
 function showComparisons(){
   const selectedFeatures=[...features].sort((a,b)=>Number(!!b.compareOnly)-Number(!!a.compareOnly));
-  const cases=selectedFeatures.map(f=>({f,p:state.entries.find(p=>p.id===f.id)})).filter(({f,p})=>p&&featurePhotos(p,f).slice(1).every(Boolean));
+  const cases=window.ownerComparisons?window.ownerComparisons.flatMap(row=>{const p=state.entries.find(item=>item.id===row.target);return p?[{p,f:{name:p.title,labels:['Before','After'],pair:[row.before,row.after]}}]:[]}):selectedFeatures.map(f=>({f,p:state.entries.find(p=>p.id===f.id)})).filter(({f,p})=>p&&featurePhotos(p,f).slice(1).every(Boolean));
   if(!cases.length)return;
   const section=make('section','featured-studies'),tabs=make('div','study-tabs'),panel=make('div');
-  section.setAttribute('aria-label','Selected project comparisons');
+  section.id='comparisons';section.setAttribute('aria-label','Selected project comparisons');if(location.hash==='#comparisons')requestAnimationFrame(()=>section.scrollIntoView());
   function display(index){
     const {f,p}=cases[index];
     const open=()=>{document.querySelector('[data-cinema-category="'+p.cinema+'"]')?.click();selectProject(p.id);openProject(p.id)};

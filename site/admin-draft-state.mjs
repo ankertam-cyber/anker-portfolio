@@ -20,6 +20,7 @@ export function validateEditorDraft(doc,entries){
   for(const key of ['email','linkedin']){
    if(typeof check.profile[key]==='string'&&check.profile[key].length<=20000)check.profile[key]='';
   }
+  for(const row of check.comparisons??[])for(const key of ["before","after"])if(row[key]==="")row[key]="assets/placeholder.jpg";
   for(const poster of check.posters??[]){
    if(typeof poster.title==='string'&&!poster.title.trim())poster.title='未命名';
    if(typeof poster.image==='string'&&poster.image.length<=20000)poster.image='assets/placeholder.jpg';

@@ -1,3 +1,4 @@
+import {defaultComparisons} from './comparison-defaults.mjs';
 import {defaultPosters} from './poster-defaults.mjs';
 import {normalizeDriveVideoInput,isDriveVideo} from './drive-video.mjs';
 import {prepareVideoUpload} from './video-upload.mjs';
@@ -57,7 +58,7 @@ function updateToolbar(){
  $('review-preview').disabled=busy;
  document.querySelector('[data-close="review-dialog"]').disabled=busy;
  $('connect-open').textContent=publisher.connected()?'管理連接':'連接 GitHub';
- $('editor').inert=busy||stale;$('project-list').inert=busy||stale;$('posters-tab').disabled=$('projects-tab').disabled=$('profile-tab').disabled=$('library-tab').disabled=!ready||busy;
+ $('editor').inert=busy||stale;$('project-list').inert=busy||stale;$('comparisons-tab').disabled=$('posters-tab').disabled=$('projects-tab').disabled=$('profile-tab').disabled=$('library-tab').disabled=!ready||busy;
  if(stale)for(const id of ['preview','add-project','import-draft'])$(id).disabled=true;
  $('office').setAttribute('aria-busy',String(!ready||busy));
  $('connection-status').textContent=publisher.connected()?'GitHub 已連接':'GitHub 未連接';$('connection-status').classList.toggle('connected',publisher.connected());
@@ -82,6 +83,8 @@ function mutate(action,{render=true,list=true}={}){
 function patchProject(id,key,value){draft.overrides[id]??={};draft.overrides[id][key]=value;}
 function assertDraft(){
  const hidden=new Set(currentEntries().filter(p=>p.hidden).map(p=>p.id));
+ const purged=new Set(draft.library?.purged||[]);
+ if(draft.comparisons?.some(row=>hidden.has(row.target)||purged.has(row.before)||purged.has(row.after)))throw Error('對照圖連結到已隱藏作品或待刪除圖片，請先到「左右對照」更新。');
  const broken=(draft.posters??defaultPosters).find(poster=>hidden.has(poster.target));
  if(broken)throw Error('海報「'+broken.title+'」連結到已隱藏作品。請更改海報連結或重新顯示作品。');
  if(stale)throw Error('草稿版本已過期，請先下載備份並重新載入正式內容');
@@ -165,12 +168,14 @@ function field(parent,label,value,onInput,{area=false,type='text',help='',option
 }
 function titleBlock(title,sub){const head=node('div','editor-heading'),copy=node('div');copy.append(node('p','eyebrow',view==='profile'?'BEHIND THE IDEAS':'THE PROGRAMME'),node('h2','',title),node('p','small',sub));head.append(copy);$('editor').append(head);return head;}
 function renderView(){
+ $('comparisons-tab').setAttribute('aria-pressed',String(view==='comparisons'));
  $('posters-tab').setAttribute('aria-pressed',String(view==='posters'));
  $('projects-tab').setAttribute('aria-pressed',String(view==='projects'));$('profile-tab').setAttribute('aria-pressed',String(view==='profile'));$('project-tools').hidden=view!=='projects';$('profile-note').hidden=view!=='profile';$('library-note').hidden=view!=='library';$('library-tab').setAttribute('aria-pressed',String(view==='library'));renderList();renderEditor();updateToolbar();
 }
 function renderEditor(){
  const editor=$('editor');editor.replaceChildren();fieldId=0;
  if(!ready)return;
+ if(view==='comparisons'){renderComparisons();return;}
  if(view==='posters'){renderPosters();return;}
  if(view==='profile'){renderProfile();return;}
  if(view==='library'){renderLibrary();return;}
@@ -365,7 +370,7 @@ function duplicate(p){
 }
 function openMedia(){for(const id of ['media-url','media-label','media-poster'])$(id).value='';$('media-error').hidden=true;$('media-dialog').showModal();}
 $('media-submit').addEventListener('click',()=>{try{const kind=$('media-type').value,raw=$('media-url').value.trim(),drive=kind==='drive'||kind==='video'&&isDriveVideo(raw),vimeo=kind==='vimeo'||kind==='video'&&/^https:\/\/(?:www\.)?(?:player\.)?vimeo\.com\//i.test(raw),src=drive?normalizeDriveVideoInput(raw):vimeo?normalizeVimeoInput(raw):raw;const item={type:kind==='photo'||kind==='graphic'?'image':vimeo?'vimeo':'video',mediaKind:kind==='graphic'?'graphic':kind==='photo'?'photo':'video',src,label:$('media-label').value.trim()};if($('media-poster').value.trim())item.poster=$('media-poster').value.trim();const media=orderedMedia([...mediaForEditor(projectById(selected)),item]);const candidate=clone(draft);candidate.overrides[selected]??={};candidate.overrides[selected].media=media;validateEditorDraft(candidate,entries);mutate(()=>{rememberLibrary(draft,[item]);restoreLibraryMedia(draft,[item.src]);patchProject(selected,'media',media);});$('media-dialog').close();}catch(error){$('media-error').textContent=error.message;$('media-error').hidden=false;}});
-function preview(){try{assertDraft();save();if(!storageOK)return;const url=new URL(SITE);url.searchParams.set('owner-preview','1');url.searchParams.set('draft',crypto.randomUUID());if(view==='projects'&&projectById(selected)?.cinema==='c3'){url.searchParams.set('cinema','03');}else if(view==='profile')url.hash='about';else if(view==='projects'&&selected&&!projectById(selected)?.hidden)url.hash='project='+encodeURIComponent(selected);else url.hash='work';const opened=window.open(url.href,'anker-owner-preview');if(!opened)notice('瀏覽器阻止咗預覽視窗，請允許呢個網站開新視窗。',true);}catch(error){notice(error.message,true);}}
+function preview(){try{assertDraft();save();if(!storageOK)return;const url=new URL(SITE);url.searchParams.set('owner-preview','1');url.searchParams.set('draft',crypto.randomUUID());if(view==='projects'&&projectById(selected)?.cinema==='c3'){url.searchParams.set('cinema','03');}else if(view==='comparisons')url.hash='comparisons';else if(view==='profile')url.hash='about';else if(view==='projects'&&selected&&!projectById(selected)?.hidden)url.hash='project='+encodeURIComponent(selected);else url.hash='work';const opened=window.open(url.href,'anker-owner-preview');if(!opened)notice('瀏覽器阻止咗預覽視窗，請允許呢個網站開新視窗。',true);}catch(error){notice(error.message,true);}}
 function recoveryKeys(){
  const found=[];try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(RECOVERY_PREFIX))found.push(key);}}catch{}return found.sort();
 }
@@ -473,6 +478,35 @@ $('connect-submit').addEventListener('click',async()=>{$('connect-submit').disab
 $('disconnect').addEventListener('click',()=>{publisher.disconnect();$('github-token').value='';$('connect-dialog').close();updateToolbar();notice('已斷開 GitHub；草稿仍保留。');});
 for(const close of document.querySelectorAll('[data-close]'))close.addEventListener('click',()=>$(close.dataset.close).close());
 $('connect-dialog').addEventListener('close',()=>{$('github-token').value='';if(connectResolve){const resolve=connectResolve;connectResolve=null;resolve(false);}});
+$('comparisons-tab').onclick=()=>{view='comparisons';renderView()};
+function renderComparisons(){
+ const projects=currentEntries().filter(p=>!p.hidden&&['c1','c2'].includes(p.cinema));
+ const options=projects.map(p=>[p.id,p.title]);
+ const rows=draft.comparisons??defaultComparisons(currentEntries(),mediaForEditor);
+ const change=fn=>mutate(()=>{draft.comparisons??=clone(rows);fn(draft.comparisons)});
+ const head=titleBlock('左右對照','揀作品，再上傳兩張相。訪客可以左右拉，或者撳圖打開作品。');
+ const add=button('新增對照',()=>change(items=>items.push({target:projects[0].id,before:'',after:''})));
+ add.disabled=!projects.length;head.append(add);
+ rows.forEach((row,i)=>{
+  const card=node('section','poster-edit-row');
+  field(card,'作品名稱',row.target,id=>change(items=>items[i].target=id),{options});
+  for(const key of ['before','after']){
+   const label=node('label','',key==='before'?'Before · 之前':'After · 之後');
+   if(row[key]){const img=node('img');img.src=ownerUploads.resolve(row[key]);img.alt=label.textContent;img.width=96;img.loading='lazy';label.append(img)}
+   const input=node('input');input.type='file';input.accept='image/*';
+   input.onchange=async()=>{
+    const file=input.files[0];if(!file||busy||stale)return;
+    busy=true;staging=true;updateToolbar();
+    try{const record=await preparePhotoUpload(file,row.target);await ownerUploads.put(record);
+     if(stale)throw Error('請重開後台再揀相。');
+     busy=false;change(items=>items[i][key]=record.src);
+    }catch(error){notice(error.message,true)}finally{busy=false;staging=false;updateToolbar();input.value=''}
+   };
+   label.append(input);card.append(label)
+  }
+  card.append(button('移除對照',()=>change(items=>items.splice(i,1))));$('editor').append(card)
+ });
+}
 $('posters-tab').onclick=()=>{view='posters';renderView()};
 function renderPosters(){
  const items=draft.posters??defaultPosters;
