@@ -1,6 +1,6 @@
 {
-  "entry": "browser-app.c52b616a5141.js",
-  "sha256": "c52b616a5141ec68b305930a6151771687f22a521cb5ae297da7cce8c1b57380",
+  "entry": "browser-app.d08a14d409b6.js",
+  "sha256": "d08a14d409b6dc6411428a21a61377deceb4f731ad4a8c12ff0328057f7e7106",
   "modules": [
     "app.mjs",
     "auditorium.mjs",

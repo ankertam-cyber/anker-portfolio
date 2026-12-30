@@ -216,21 +216,7 @@ function showSelection(){
     const p=state.entries.find(e=>e.id===f.id);
     if(!p)continue;
     const [lead]=featurePhotos(p,f);
-    if(f.compareOnly){
-      const [,drawing,built]=featurePhotos(p,f);
-      if(!drawing||!built)continue;
-      const link=make('button','study-link');
-      const pair=make('span','study-pair');
-      for(const src of [drawing,built]){
-        const img=make('img');img.src=src;img.alt='';img.loading='lazy';pair.append(img);
-      }
-      const legend=make('span','study-legend');
-      legend.append(make('small','','Concept / Reality'),make('strong','',f.name));
-      link.append(pair,legend,make('span','study-open','Compare'));
-      link.onclick=()=>{openProject(p.id);dialog.scrollTop=0};
-      $('selection').after(link);
-      continue;
-    }
+    if(f.compareOnly)continue;
     const card=make('button','feature-poster'),img=make('img','feature-photo'),bill=make('span','bill');
     img.alt='';img.loading='lazy';img.src=lead||projectMedia(p).find(m=>m.type==='image')?.src||p.videos[0].poster;
     bill.append(make('small','',f.brand),make('strong','',f.name),make('span','','View case study'));
@@ -252,24 +238,55 @@ function showSelection(){
     card.onclick=()=>{card.querySelector('video')?.pause();openProject(p.id);dialog.scrollTop=0};
     $('selection').insertBefore(card,$('routinu-poster'));
   }
+  showComparisons();
   $('selection').classList.add('curated');
   $('selection').scrollLeft=0;
+}
+function comparison(p,f,onOpen){
+  const [,before,after]=featurePhotos(p,f);
+  if(!before||!after)return null;
+  const compare=make('div','compare'),range=make('input','split');
+  if(f.compareOnly)compare.classList.add('installation');
+  for(const [i,src] of [before,after].entries()){
+    const image=make('img');image.loading='lazy';image.src=src;image.alt=f.labels[i];
+    compare.append(image,make('span','compare-label',f.labels[i]));
+  }
+  range.type='range';range.value='50';
+  range.setAttribute('aria-label',p.title+' — '+f.labels.join(' / '));
+  range.oninput=()=>compare.style.setProperty('--split',range.value+'%');
+  if(onOpen){
+    let tap=null;
+    range.onpointerdown=e=>{if(e.isPrimary&&e.button===0)tap={id:e.pointerId,x:e.clientX,y:e.clientY,value:range.value}};
+    range.onpointermove=e=>{if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6)tap=null};
+    range.onpointercancel=()=>{tap=null};
+    range.onpointerup=e=>{if(tap?.id===e.pointerId){range.value=tap.value;range.oninput();onOpen()}tap=null};
+  }
+  compare.append(make('span','divider','‹  ›'),range);
+  return compare;
+}
+function showComparisons(){
+  const selectedFeatures=[...features].sort((a,b)=>Number(!!b.compareOnly)-Number(!!a.compareOnly));
+  const cases=selectedFeatures.map(f=>({f,p:state.entries.find(p=>p.id===f.id)})).filter(({f,p})=>p&&featurePhotos(p,f).slice(1).every(Boolean));
+  if(!cases.length)return;
+  const section=make('section','featured-studies'),tabs=make('div','study-tabs'),panel=make('div');
+  section.setAttribute('aria-label','Selected project comparisons');
+  function display(index){
+    const {f,p}=cases[index];
+    const open=()=>{document.querySelector('[data-cinema-category="'+p.cinema+'"]')?.click();selectProject(p.id);openProject(p.id)};
+    const link=make('button','text-button','View project — '+f.name);link.onclick=open;
+    panel.replaceChildren(comparison(p,f,open),link);
+    [...tabs.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  }
+  cases.forEach(({f},i)=>{const btn=make('button','',f.name);btn.onclick=()=>display(i);tabs.append(btn)});
+  section.append(make('h3','','Drag to compare'),tabs,panel);$('selection').after(section);display(0);
 }
 function featureStudy(p,container){
   const f=features.find(item=>item.id===p.id);
   if(!f)return;
-  const [,before,after]=featurePhotos(p,f);
-  if(!before||!after)return;
-  const section=make('section','study'),compare=make('div','compare'),range=make('input','split');
-  if(f.compareOnly)compare.classList.add('installation');
+  const compare=comparison(p,f);
+  if(!compare)return;
+  const section=make('section','study');
   section.append(make('h3','',f.title),make('p','',f.copy));
-  for(const [i,src] of [before,after].entries()){
-    const image=make('img');image.src=src;image.alt=f.labels[i];compare.append(image,make('span','compare-label',f.labels[i]));
-  }
-  range.type='range';range.min=0;range.max=100;range.value=50;
-  range.setAttribute('aria-label','Compare '+f.labels.join(' and '));
-  range.oninput=()=>compare.style.setProperty('--split',range.value+'%');
-  compare.append(make('span','divider','‹  ›'),range);
   section.append(compare,make('small','','Drag to compare   /   '+f.labels.join('   +   ')));
   container.hidden=false;container.prepend(section);
 }

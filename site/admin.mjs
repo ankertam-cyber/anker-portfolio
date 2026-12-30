@@ -42,15 +42,6 @@ function save(){
  catch{storageOK=false;$('draft-status').textContent='瀏覽器無法儲存草稿，請下載備份';notice('草稿未能儲存。請先下載備份，並檢查瀏覽器儲存空間。',true);}
  updateToolbar();
 }
-function saveProject(){
- if(!ready||busy||stale)return;
- save();
- if(storageOK){
-  const section={profile:'個人簡介',posters:'海報牆',library:'素材庫'}[view]||projectById(selected)?.title||'目前內容';
-  const copy='已儲存「'+section+'」草稿。可以繼續編輯，最後檢查並發佈。';
-  notice(copy);mobileFeedback(copy);
- }
-}
 function setConflict(reason,original){if(!stale){conflictSnapshot=original??JSON.stringify({draft,baseline:canonical(published)});}stale=reason;}
 function updateToolbar(){
  const changed=canonical(draft)!==canonical(published);
@@ -185,7 +176,7 @@ function renderEditor(){
  if(view==='library'){renderLibrary();return;}
  const p=projectById(selected);if(!p){titleBlock('新增你嘅下一個作品。','由左邊揀作品，或者撳「新增作品」。');return;}
  const head=titleBlock(p.title,p.hidden?'已隱藏 · 正式網站唔會顯示':'顯示中 · 改動會先存入草稿');
- const actions=node('div','editor-actions');actions.append(button('儲存 Project',saveProject,'primary project-save'),button('複製作品',()=>duplicate(projectById(p.id))),button(p.hidden?'重新顯示':'隱藏作品',()=>toggleProject(p.id)));head.append(actions);const saveStatus=node('p','small project-save-status','草稿會自動保留；儲存唔會更新公開網站。');saveStatus.setAttribute('role','status');editor.append(saveStatus);
+ const actions=node('div','editor-actions');actions.append(button('複製作品',()=>duplicate(projectById(p.id))),button(p.hidden?'重新顯示':'隱藏作品',()=>toggleProject(p.id)));head.append(actions);const saveStatus=node('p','small project-save-status','草稿會自動保留；儲存唔會更新公開網站。');saveStatus.setAttribute('role','status');editor.append(saveStatus);
  field(editor,'作品名稱',p.title,value=>{mutate(()=>patchProject(p.id,'title',value),{render:false});head.querySelector('h2').textContent=value;});
  const grid=node('div','field-grid');editor.append(grid);
  for(const [key,label]of [['year','年份'],['category','類別'],['location','地點']])field(grid,label,p[key]||'',value=>mutate(()=>patchProject(p.id,key,value),{render:false,list:key==='year'||key==='category'}));
@@ -217,7 +208,7 @@ function renderEditor(){
  const mediaHead=node('div','section-title');mediaHead.append(node('h3','','相片與影片'),button('上載相片',()=>pickPhotos(p.id),'primary'),button('上載影片',()=>pickVideos(p.id),'primary'),button('貼影片連結 / 素材網址',()=>openMedia()),button('找重複相片',event=>photoDuplicates.open({projectId:p.id,trigger:event.currentTarget})));editor.append(mediaHead,node('p','small','影片可由電腦直接上載 MP4，每條最多 50 MB、每批最多 3 條。先存草稿，發佈時一併上載；大型影片可貼 Vimeo 網址。'));
  const drop=node('div','photo-upload-dropzone');drop.tabIndex=0;drop.setAttribute('role','button');drop.setAttribute('aria-label','上載相片到 '+p.title);drop.append(node('strong','','揀選手機或電腦入面嘅相片'),node('span','small','可以一次揀多張，或將相片拖到呢度。原相解像度會保留；確認發佈時一併上載。'));drop.addEventListener('click',()=>pickPhotos(p.id));drop.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();pickPhotos(p.id);}});drop.addEventListener('dragover',event=>{if([...event.dataTransfer.types].includes('Files')){event.preventDefault();drop.classList.add('drag-over');}});drop.addEventListener('dragleave',()=>drop.classList.remove('drag-over'));drop.addEventListener('drop',event=>{event.preventDefault();event.stopPropagation();drop.classList.remove('drag-over');void stagePhotos(p.id,[...event.dataTransfer.files]);});editor.append(drop,node('p','small','長按縮圖或勾選多個素材，再一批移動或刪除。影片、相片、設計圖會保持分組。'));
  const mediaList=node('div','media-list');editor.append(mediaList);renderMedia(mediaList,p);
- const restore=node('div','section-title');restore.append(node('p','small','草稿自動保留喺呢個瀏覽器；儲存後可以繼續編輯其他作品。'),button('還原呢個作品',async()=>{if(await ask('還原呢個作品嘅所有草稿修改？其他作品唔受影響。'))mutate(()=>resetProjectEdits(draft,published,p.id));}));editor.append(restore,button('儲存 Project',saveProject,'primary project-save-bottom'));
+ const restore=node('div','section-title');restore.append(node('p','small','修改會自動儲存，可以直接編輯下一個作品。'),button('還原呢個作品',async()=>{if(await ask('還原呢個作品嘅所有草稿修改？其他作品唔受影響。'))mutate(()=>resetProjectEdits(draft,published,p.id));}));editor.append(restore);
  if(draft.additions.some(x=>x.id===p.id))editor.append(button('移除呢個新增作品',async()=>{const posters=linkedPosters(draft,p.id);
   if(posters.length){
    notice('請先喺海報牆更改或移除連結到呢個作品嘅海報：'+posters.map(item=>item.title).join('、'),true);

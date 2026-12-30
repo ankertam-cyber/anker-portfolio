@@ -21,11 +21,11 @@
   <link rel="stylesheet" href="seat-journey.css?v=29.1">
   <link rel="stylesheet" href="cinema-refinement.css?v=2">
   <script defer src="assets/vendor/vimeo-player-v27.js"></script>
-  <script id="portfolio-entry" defer src="browser-app.c52b616a5141.js"></script>
+  <script id="portfolio-entry" defer src="browser-app.d08a14d409b6.js"></script>
   <link rel="canonical" href="https://ankertam-cyber.github.io/anker-portfolio/">
 <link rel="stylesheet" href="premiere.css?v=16">
   <script defer src="premiere.js?v=cinema04"></script>
-  <link rel="stylesheet" href="selection.css?v=studio2">
+  <link rel="stylesheet" href="selection.css?v=studies3">
 <link rel="stylesheet" href="auditorium.css?v=4"><script defer src="public-media.js"></script><link rel="stylesheet" href="case.css?v=2"><link rel="preload" as="image" href="case.webp?v=nickelticket6" fetchpriority="low"><script defer src="case.js?v=2"></script></head>
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>
@@ -41,7 +41,7 @@
   </header>
   <nav id="site-menu" class="site-menu" aria-label="Main navigation" hidden>
     <p class="eyebrow">A portfolio by Anker Tam</p>
-    <a href="#work"><span>01</span> The work</a><a href="#about"><span>02</span> About Anker</a><a href="#contact"><span>03</span> Box office</a>
+    <a href="#work"><span>01</span> The work</a><a href="#about"><span>02</span> About Anker</a><a href="#contact"><span>03</span> Contact Anker</a>
     <a class="menu-email" href="mailto:ankertam@gmail.com">ankertam@gmail.com <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </nav>
 
@@ -82,6 +82,11 @@
       <div class="section-kicker"><span>01 / The work</span><span>Director’s selection</span></div>
       <h2 class="cinema-title" id="work-title">THE<br><span>LINEUP</span><svg aria-hidden="true"><use href="#star-art"/></svg></h2>
       <style>.opening-reveal{text-align:center;padding-inline:7vw}.opening-reveal .opening-intro-line{max-width:48ch;text-wrap:balance;line-height:1.5;color:#cad6e4}.lobby-frame{width:100%;height:min(98vw,1480px);border:0;display:block}#selection{display:none!important}.lobby-frame{background:#090e15}#work .study-link{width:100%;margin:clamp(24px,4vw,56px) auto 48px}.opening .hero-scene img{image-rendering:auto}@media(max-width:700px){.lobby-frame{height:165vw}}</style>
+      <button id="archive-toggle" class="text-button" aria-expanded="false" aria-controls="archive-panel">View all projects <span aria-hidden="true">+</span></button>
+      <div id="archive-panel" class="archive-panel" hidden>
+        <label for="project-search" class="eyebrow">Find a project</label><input id="project-search" type="search" placeholder="Search by project, brand or year…" autocomplete="off">
+        <p id="search-count" class="search-count" aria-live="polite"></p><div id="archive-list" class="archive-list"></div>
+      </div>
       <iframe class="lobby-frame" loading="lazy" title="Cinema poster gallery" src="cinema-lobby.html?v=individual-posters"></iframe>
       <div id="selection" aria-label="Director’s selection">
         <button id="routinu-poster" class="feature-poster routinu-cover" aria-label="Explore Routinu and music for dogs">
@@ -140,11 +145,7 @@
       <p class="cinema-help">Swipe for more seats in this cinema <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M8 8l-4 4 4 4m8-8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
       <div class="selection-bar" aria-live="polite"><span class="eyebrow" id="selected-seat">SEAT A01</span><span id="selected-title">BAM Festival</span></div>
       <button id="issue-ticket" class="outline-button">PRINT YOUR TICKET <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-      <button id="archive-toggle" class="text-button" aria-expanded="false" aria-controls="archive-panel">Browse the project index <span aria-hidden="true">+</span></button>
-      <div id="archive-panel" class="archive-panel" hidden>
-        <label for="project-search" class="eyebrow">Find a project</label><input id="project-search" type="search" placeholder="Search by project, brand or year…" autocomplete="off">
-        <p id="search-count" class="search-count" aria-live="polite"></p><div id="archive-list" class="archive-list"></div>
-      </div>
+
 
       <noscript><p>Enable JavaScript to explore the projects, or <a href="#contact">contact Anker at the box office</a>.</p></noscript>
       <p id="catalogue-error" class="load-error" hidden>The project index could not load. Please refresh, or <a href="#contact">contact Anker at the box office</a>.</p>
