@@ -270,15 +270,17 @@ function showComparisons(){
   if(!cases.length)return;
   const section=make('section','featured-studies'),tabs=make('div','study-tabs'),panel=make('div');
   section.id='comparisons';section.setAttribute('aria-label','Selected project comparisons');if(location.hash==='#comparisons')requestAnimationFrame(()=>section.scrollIntoView());
+  const heading=make('h3');
   function display(index){
     const {f,p}=cases[index];
     const open=()=>{document.querySelector('[data-cinema-category="'+p.cinema+'"]')?.click();selectProject(p.id);openProject(p.id)};
-    const link=make('button','text-button','View project — '+f.name);link.onclick=open;
+    heading.textContent=f.name;
+    const link=make('button','text-button','View project');link.setAttribute('aria-label','View '+f.name);link.onclick=open;
     panel.replaceChildren(comparison(p,f,open),link);
     [...tabs.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   }
   cases.forEach(({f},i)=>{const btn=make('button','',f.name);btn.onclick=()=>display(i);tabs.append(btn)});
-  section.append(make('h3','','Drag to compare'),tabs,panel);$('selection').after(section);display(0);
+  section.append(tabs,heading,make('small','compare-hint','Drag to compare'),panel);$('selection').after(section);display(0);
 }
 function featureStudy(p,container){
   const f=features.find(item=>item.id===p.id);

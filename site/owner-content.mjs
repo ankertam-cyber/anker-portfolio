@@ -17,7 +17,7 @@ export async function loadOwnerContent(entries){
 export function applyProfile(profile){
  const set=(selector,value)=>{const el=document.querySelector(selector);if(el){el.textContent=value;el.style.whiteSpace='pre-line';}};
  if(profile.name!==undefined){const mark=document.querySelector('.wordmark');mark.firstChild.textContent=profile.name.toUpperCase();mark.setAttribute('aria-label',profile.name+', home');const year=document.getElementById('copyright-year');year.nextSibling.textContent=' '+profile.name.toUpperCase();document.title=profile.name+' — Ideas take the stage.';}
- if(profile.role!==undefined||profile.location!==undefined){const caption=document.querySelector('.brand-caption');caption.textContent=(profile.role??'Creative Director')+' /\n'+(profile.location??'Hong Kong');caption.style.whiteSpace='pre-line';}
+ if(profile.location!==undefined)set('.brand-caption',profile.location);
  if(profile.location!==undefined)set('.preview-label',profile.location.toUpperCase());
  for(const [key,selector]of Object.entries({aboutTitle:'#about-title',aboutIntro:'.about-copy>p:first-child',aboutBody:'.about-copy>p:nth-child(2)',contactTitle:'.contact-content h2'}))if(profile[key]!==undefined)set(selector,profile[key]);
  if(profile.email!==undefined)for(const el of document.querySelectorAll('.contact-email,.menu-email')){el.firstChild.textContent=profile.email+' ';el.href='mailto:'+profile.email;}
