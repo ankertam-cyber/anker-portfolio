@@ -39,7 +39,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!menu.hidde
 
 const opening=document.querySelector('.opening');
 openingTransition=mountOpeningTransition(opening,$('work'),getMotion);
-$('begin-show').addEventListener('click',()=>{$('work').scrollIntoView({behavior:motion?'smooth':'instant'});});
+
 $('replay-opening').addEventListener('click',()=>{window.scrollTo({top:0,behavior:motion?'smooth':'instant'});});
 
 const make=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;};

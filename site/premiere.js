@@ -50,9 +50,10 @@ function startAudio(){
 const film=$('opening-film')
 const mobileScene=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)')
 const frames=new Image(), canvas=$('opening-canvas'), brush=canvas.getContext('2d')
-let frameTimer,frameNumber=70,direction=1,workPasses=0,revisiting=false
+let frameTimer,frameNumber=54,direction=1,workPasses=0
+let canvasMode=false
 function drawFrame(){
-  if(!frames.naturalWidth || document.hidden || !mobileScene.matches || reduced())return
+  if(!frames.naturalWidth || document.hidden || !canvasMode || reduced())return
   brush.clearRect(0,0,464,288)
   brush.drawImage(frames,(frameNumber%8)*464,Math.floor(frameNumber/8)*288,464,288,0,0,464,288)
   canvas.hidden=false
@@ -60,13 +61,19 @@ function drawFrame(){
   if(frameNumber===127)direction=-1
   if(direction<0 && frameNumber===108){
     direction=1
-    if(++workPasses===8){direction=-1;revisiting=true;workPasses=0}
+    if(++workPasses===8){frameNumber=40;workPasses=0}
   }
-  if(revisiting && frameNumber===70){direction=1;revisiting=false}
   frameNumber+=direction
 }
 frames.onload=drawFrame
+function useFrames(){
+  clearInterval(frameTimer)
+  canvasMode=true;film.hidden=true;film.pause()
+  if(!frames.src)frames.src='opening-frames.webp'
+  drawFrame();frameTimer=setInterval(drawFrame,1000/12)
+}
 function playOpening(){
+  canvasMode=false;frameNumber=54;direction=1;workPasses=0
   clearInterval(frameTimer)
   canvas.hidden=true
   $('opening-still').style.visibility=''
@@ -74,21 +81,16 @@ function playOpening(){
   film.pause()
   if(reduced()){ $('opening-still').src='anker-v12.png';return }
   const mobile=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)').matches
-  if(mobile){
-    if(!frames.src)frames.src='opening-frames.webp'
-    drawFrame()
-    frameTimer=setInterval(drawFrame,1000/12)
-    return
-  }
+  if(mobile){useFrames();return}
   if(!film.src)film.src='anker-v15.webm'
-  film.currentTime=5.85
-  film.play().catch(()=>{})
+  film.currentTime=4.5
+  film.play().catch(()=>{if(!reduced()&&!canvasMode)useFrames()})
 }
 // Some browsers decode VP9 but render its transparent pixels black.
 film.addEventListener('playing',()=>{
   const probe=document.createElement('canvas').getContext('2d')
   probe.drawImage(film,0,0,1,1,0,0,1,1)
-  if(probe.getImageData(0,0,1,1).data[3]>10){film.pause();return}
+  if(probe.getImageData(0,0,1,1).data[3]>10){useFrames();return}
   film.hidden=false
 })
 // The catch and swivel play once. Frame 80 starts the seated cycle.
@@ -97,11 +99,11 @@ film.addEventListener('ended',()=>{
   film.currentTime=80/24
   film.play().catch(()=>{})
 })
-film.addEventListener('error',()=>{film.hidden=true})
+film.addEventListener('error',()=>{if(!reduced())useFrames()})
 new MutationObserver(playOpening).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']})
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',playOpening)
 function begin(){
-  playOpening()
+  stage.classList.remove('reading-intro');playOpening()
   finish();intro=true
   voice.currentTime=0
   if(!reduced())stage.classList.add('rising')
@@ -139,8 +141,10 @@ function travel(to,ms,done){
 for(const type of ['wheel','touchstart','keydown'])addEventListener(type,()=>cancelAnimationFrame(travelling),{passive:true})
 $('begin-show').addEventListener('click',e=>{
   e.stopImmediatePropagation();finish()
-  if(reduced())return $('work').scrollIntoView({behavior:'instant'})
-  travel($('work').getBoundingClientRect().top+scrollY,1350)
+  const panel=stage.querySelector('.opening-stage'),reveal=stage.querySelector('.opening-reveal')
+  const focusIntro=()=>reveal.focus({preventScroll:true})
+  if(reduced()){stage.classList.add('reading-intro');focusIntro();return}
+  travel(stage.getBoundingClientRect().top+scrollY+(stage.offsetHeight-panel.offsetHeight)*.36,800,focusIntro)
 },true)
 $('replay-opening').addEventListener('click',e=>{
   e.stopImmediatePropagation()
