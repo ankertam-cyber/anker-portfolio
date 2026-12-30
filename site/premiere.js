@@ -50,7 +50,7 @@ function startAudio(){
 const film=$('opening-film')
 const mobileScene=matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)')
 const frames=new Image(), canvas=$('opening-canvas'), brush=canvas.getContext('2d')
-let frameTimer,frameNumber=70,direction=1,workPasses=0
+let frameTimer,frameNumber=70,direction=1,workPasses=0,revisiting=false
 function drawFrame(){
   if(!frames.naturalWidth || document.hidden || !mobileScene.matches || reduced())return
   brush.clearRect(0,0,464,288)
@@ -60,8 +60,9 @@ function drawFrame(){
   if(frameNumber===127)direction=-1
   if(direction<0 && frameNumber===108){
     direction=1
-    if(++workPasses===8){frameNumber=47;workPasses=0}
+    if(++workPasses===3){direction=-1;revisiting=true;workPasses=0}
   }
+  if(revisiting && frameNumber===70){direction=1;revisiting=false}
   frameNumber+=direction
 }
 frames.onload=drawFrame
@@ -91,9 +92,12 @@ film.addEventListener('playing',()=>{
   film.hidden=false
 })
 // The catch and swivel play once. Frame 80 starts the seated cycle.
+film.addEventListener('timeupdate',()=>{
+  if(!film.hidden&&!film.paused&&film.currentTime>=19)film.currentTime=80/24
+})
 film.addEventListener('ended',()=>{
   if(reduced()||film.hidden)return
-  film.currentTime=4.5
+  film.currentTime=80/24
   film.play().catch(()=>{})
 })
 film.addEventListener('error',()=>{film.hidden=true})
