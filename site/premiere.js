@@ -58,10 +58,10 @@ function drawFrame(){
   brush.drawImage(frames,(frameNumber%8)*464,Math.floor(frameNumber/8)*288,464,288,0,0,464,288)
   canvas.hidden=false
   $('opening-still').style.visibility='hidden'
-  if(frameNumber===121)direction=-1
+  if(frameNumber===122)direction=-1
   if(direction<0 && frameNumber===108){
     direction=1
-    if(++workPasses===2){frameNumber=40;workPasses=0}
+    if(++workPasses===4){frameNumber=40;workPasses=0}
   }
   frameNumber+=direction
 }
@@ -96,7 +96,7 @@ film.addEventListener('playing',()=>{
 // The catch and swivel play once. Frame 80 starts the seated cycle.
 // End on a neutral typing pose before replaying the seated greeting.
 film.addEventListener('timeupdate',()=>{
-  if(!film.hidden&&!film.paused&&film.currentTime>=329/24)film.currentTime=80/24
+  if(!film.hidden&&!film.paused&&film.currentTime>=440/24)film.currentTime=80/24
 })
 film.addEventListener('ended',()=>{
   if(reduced()||film.hidden)return
