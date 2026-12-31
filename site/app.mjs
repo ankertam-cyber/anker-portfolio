@@ -119,7 +119,8 @@ const programmeSeat=project=>{const location=projectLocation(state.entries,proje
 seatPrompt=mountSeatPrompt($('seat-prompt'),{onConfirm:({id,trigger})=>{selectProject(id,{issue:true});seatJourney.open(selected(),{seat:$('selected-seat').textContent,trigger,programme:cinemaEntries(state.entries,state.cinema),seatLabelFor:programmeSeat});}});
 $('cinema-map').addEventListener('click',event=>{const btn=event.target.closest('.seat[data-project]');if(!btn)return;selectProject(btn.dataset.project);const p=selected(),media=projectMedia(p),film=media.find(m=>m.type==='video'),still=media.find(m=>m.type==='image');
  const photos=[...new Set([media[0]?.poster,still?.src,still?.thumbnail,...media.filter(m=>m.type==='image').map(m=>m.src)].filter(Boolean))];
- openAuditorium({title:p.title,youtubeId:p.cinema==='c4'?p.youtubeId:null,onProject:()=>openProject(p.sourceProject||p.id),index:Number(btn.dataset.index),photos,film:film?videoPlaybackSource(film.src):''},btn);});
+ const gallery=media.filter(item=>item.type==='image');
+ openAuditorium({photoCount:gallery.length,onGallery:()=>viewer.open({media:gallery,index:0,title:p.title},{fullscreen:true}),title:p.title,youtubeId:p.cinema==='c4'?p.youtubeId:null,onProject:()=>openProject(p.sourceProject||p.id),index:Number(btn.dataset.index),photos,film:film?videoPlaybackSource(film.src):''},btn);});
 $('cinema-map').addEventListener('keydown',event=>{
   const btn=event.target.closest('.seat[data-project]');if(!btn)return;
   const index=Number(btn.dataset.index),coords=seatCoordinates(index);let next=index;

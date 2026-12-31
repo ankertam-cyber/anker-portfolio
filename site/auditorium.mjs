@@ -2,7 +2,7 @@ export function mountAuditorium(getMotion){
  const root=document.createElement('dialog');
  root.className='screening-room';
  root.setAttribute('aria-labelledby','screening-title');
- root.innerHTML='<div class="screening-stage"><canvas width="960" height="540"></canvas><video playsinline preload="none" hidden></video></div><button type="button" class="screening-back" aria-label="Back to seats">←</button><footer><small></small><h2><button id="screening-title" type="button"></button></h2><button type="button" class="screening-film" hidden>Watch film</button></footer>';
+ root.innerHTML='<div class="screening-stage"><canvas width="960" height="540"></canvas><video playsinline preload="none" hidden></video></div><button type="button" class="screening-back" aria-label="Back to seats">←</button><footer><small></small><h2><button id="screening-title" type="button"></button></h2><button type="button" class="screening-film" hidden>Watch film</button><button type="button" class="screening-gallery" hidden>View photos</button></footer>';
  document.body.append(root);
 const c=root.querySelector('canvas'),ctx=c.getContext('2d'),stage=document.createElement('canvas');stage.width=1008;stage.height=567;
 const scene=stage.getContext('2d'),base=new Image(),chair=new Image(),video=root.querySelector('video');
@@ -76,6 +76,10 @@ function transition(n){
    poster?.remove();poster=new Image();poster.className='seated-poster';poster.hidden=true;poster.alt=item.title;c.before(poster);composed=false;video.hidden=true;ctx.clearRect(0,0,960,540);
    root.querySelector('small').textContent='Seat '+seatButton.dataset.seat;
    root.querySelector('#screening-title').textContent=item.title;root.querySelector('#screening-title').setAttribute('aria-label','View project: '+item.title);root.querySelector('#screening-title').onclick=()=>{root.close();item.onProject()};
+   const gallery=root.querySelector('.screening-gallery');
+   gallery.hidden=!item.photoCount;
+   gallery.textContent=item.photoCount===1?'View photo':'View photos ('+item.photoCount+')';
+   gallery.onclick=()=>{video.pause();if(embedded)embedded.src='about:blank';if(embedded)root.close();item.onGallery()};
    watch.hidden=!item.film||Boolean(item.youtubeId);watch.textContent='Watch film';
    root.showModal();document.body.classList.add('cinema-in-seat');
    if(!base.src){base.src='auditorium-stage.jpg';chair.src='velvet-back.png'}
