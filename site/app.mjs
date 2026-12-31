@@ -273,19 +273,30 @@ function showComparisons(){
   const selectedFeatures=[...features].sort((a,b)=>Number(!!b.compareOnly)-Number(!!a.compareOnly));
   const cases=window.ownerComparisons?window.ownerComparisons.flatMap(row=>{const p=state.entries.find(item=>item.id===row.target);return p?[{p,f:{name:p.title,labels:['Before','After'],pair:[row.before,row.after],frames:[row.beforeFrame,row.afterFrame]}}]:[]}):selectedFeatures.map(f=>({f,p:state.entries.find(p=>p.id===f.id)})).filter(({f,p})=>p&&featurePhotos(p,f).slice(1).every(Boolean));
   if(!cases.length)return;
-  const section=make('section','featured-studies'),tabs=make('div','study-tabs'),panel=make('div');
+  const section=make('section','featured-studies'),nav=make('div','compare-nav'),panel=make('div');
   section.id='comparisons';section.setAttribute('aria-label','Selected project comparisons');if(location.hash==='#comparisons')requestAnimationFrame(()=>section.scrollIntoView());
   const heading=make('h3');
+  let current=0;
+  heading.setAttribute('aria-live','polite');
   function display(index){
+    current=index;
     const {f,p}=cases[index];
     const open=()=>{document.querySelector('[data-cinema-category="'+p.cinema+'"]')?.click();selectProject(p.id);openProject(p.id)};
     heading.textContent=f.name;
     const link=make('button','text-button','View project');link.setAttribute('aria-label','View '+f.name);link.onclick=open;
     panel.replaceChildren(comparison(p,f,open),link);
-    [...tabs.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+
   }
-  cases.forEach(({f},i)=>{const btn=make('button','',f.name);btn.onclick=()=>display(i);tabs.append(btn)});
-  section.append(tabs,heading,make('small','compare-hint','Drag to compare'),panel);$('selection').after(section);display(0);
+  for(const step of [-1,1]){
+    if(step===1)nav.append(heading);
+    if(cases.length===1)continue;
+    const btn=make('button','icon-button');
+    btn.setAttribute('aria-label',step<0?'Previous comparison':'Next comparison');
+    btn.append(document.querySelector(step<0?'#cinema-prev svg':'#cinema-next svg').cloneNode(true));
+    btn.onclick=()=>display((current+step+cases.length)%cases.length);
+    nav.append(btn);
+  }
+  section.append(nav,make('small','compare-hint','Drag to compare'),panel);$('selection').after(section);display(0);
 }
 function featureStudy(p,container){
   const f=features.find(item=>item.id===p.id);

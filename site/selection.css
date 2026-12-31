@@ -173,3 +173,7 @@ main :is(h1,h2,h3,h4,p,figcaption),.project-dialog :is(h2,h3,h4,p,figcaption),.a
 
 .featured-studies h3{margin:18px auto 3px}.compare-hint{display:block;color:#b8c7d4;font:12px/1.5 var(--sans)}
 @media(max-width:760px){#begin-show{min-width:150px;min-height:54px;justify-content:center;gap:3px;font:600 13px/1.35 var(--sans);letter-spacing:.15em;color:#edf3f7}#begin-show .begin-arrow{color:#dee9f2;opacity:1;animation:none}#begin-show .ui-icon{width:18px;height:19px}}
+#comparisons .compare-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 6px}
+#comparisons .compare-nav h3{flex:1;min-width:0;margin:0;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
+#comparisons .compare-nav button{flex:none;width:44px;height:44px;border-radius:50%;background:#101720;color:#dbe8f3}
+#comparisons .compare-nav button svg{filter:drop-shadow(0 0 3px #a5d9ff88)}
