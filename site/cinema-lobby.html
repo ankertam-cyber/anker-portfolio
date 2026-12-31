@@ -12,7 +12,16 @@ figure a{display:block;position:absolute;inset:0}figure img{width:100%;height:10
 aside{left:50%;transform:translateX(-50%)}
 article.lit{box-shadow:0 0 0 2px #def3ff,0 0 18px #bdeaff,0 0 38px #5598daaa}
 @media(max-width:700px){main{padding-block:6vw}}
-</style><main></main><script type="module">
+
+.rail-arrow{display:none}
+@media(min-width:701px){
+ main{display:flex;gap:clamp(20px,2vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6%;padding:28px 6% 44px;scrollbar-width:none}
+ article{flex:0 0 clamp(290px,27vw,390px);scroll-snap-align:start;padding:8px}
+ header{height:48px;font-size:13px}figure{margin-top:6px}
+ .rail-arrow{position:fixed;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:46px;height:46px;border:1px solid #8da1b5;border-radius:50%;background:#0a121dee;color:#eef4fa;font:30px/1 Arial;cursor:pointer}
+ #prev{left:1%}#next{right:1%}.rail-arrow:disabled{opacity:.32;cursor:default}
+}
+</style><main></main><button type="button" id="prev" class="rail-arrow" aria-label="Previous posters">&#8249;</button><button type="button" id="next" class="rail-arrow" aria-label="Next posters">&#8250;</button><script type="module">
 import {defaultPosters} from './poster-defaults.mjs';
 import {DRAFT_KEY} from './content-model.mjs';
 const gallery=document.querySelector('main');
@@ -34,7 +43,20 @@ try{
  const doc=preview?JSON.parse(localStorage.getItem(DRAFT_KEY)).draft:await fetch('content.json',{cache:'no-store'}).then(r=>r.json());
  render(doc.posters??defaultPosters);
 }catch{render(defaultPosters)}
-new ResizeObserver(()=>{if(window.frameElement)window.frameElement.style.height=Math.ceil(gallery.getBoundingClientRect().height)+'px'}).observe(gallery);
+const prev=document.querySelector('#prev'),next=document.querySelector('#next');
+function updateArrows(){
+ prev.disabled=gallery.scrollLeft<2;
+ next.disabled=gallery.scrollLeft+gallery.clientWidth>=gallery.scrollWidth-2;
+}
+function step(direction){
+ const cards=gallery.children;
+ if(cards.length<2)return;
+ gallery.scrollBy({left:direction*(cards[1].offsetLeft-cards[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+}
+prev.onclick=()=>step(-1);
+next.onclick=()=>step(1);
+gallery.addEventListener('scroll',updateArrows,{passive:true});
+new ResizeObserver(()=>{updateArrows();if(window.frameElement)window.frameElement.style.height=Math.ceil(gallery.getBoundingClientRect().height)+'px'}).observe(gallery);
 gallery.addEventListener('click',event=>{
   const link=event.target.closest('a');
   if(!link || !window.frameElement)return;
