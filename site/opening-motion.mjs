@@ -7,9 +7,9 @@ export function openingFrame(progress,motion=true){
   const hero=1-ease(.06,.30,p),screen=ease(.57,1,p),title=ease(.42,.74,p);
   return {
     curtain:ease(.045,.49,p),hero,heroLift:-16*(1-hero),
-    reveal:ease(.16,.36,p)*(1-ease(.50,.80,p)),
-    revealLift:18*(1-ease(.10,.30,p))-320*ease(.30,.72,p),
-    stage:1-ease(.76,1,p),cinema:ease(.36,.70,p),
+    reveal:ease(.16,.36,p),
+    revealLift:18*(1-ease(.10,.30,p)),
+    stage:1,cinema:ease(.36,.70,p),
     title,titleLift:52*(1-title),screen,screenLift:36*(1-screen),screenScale:.974+.026*screen,
     projection:Math.sin(screen*Math.PI)*.16
   };

@@ -3,7 +3,7 @@
 /* The cinema overlaps the final pinned viewport: no empty page after the invitation. */
 @supports (overflow:clip){body{overflow-x:clip}}
 html[data-stage-transition=on] .opening{height:calc(var(--opening-stage-size,100svh)*1.8);min-height:0;z-index:0}
-html[data-stage-transition=on] .cinema-section{margin-top:calc(0px - var(--opening-stage-size,100svh));z-index:2}
+html[data-stage-transition=on] .cinema-section{margin-top:0;z-index:2}
 html[data-stage-transition=on] .opening-stage,html[data-stage-transition=on] .opening-reveal{will-change:opacity,transform}
 html[data-stage-transition=on] .screen-shell{transform-origin:50% 40%;will-change:opacity,transform}
 .screen-arrival-light{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 35%,#e7f5ffcc,#a7d4f536 58%,transparent 85%);mix-blend-mode:screen}

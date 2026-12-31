@@ -5,7 +5,7 @@ import {openingFrame,seatRevealProgress} from '../site/opening-motion.mjs';
 test('opening hands the invitation directly to the visible cinema',()=>{
   const start=openingFrame(0);assert.equal(start.hero,1);assert.equal(start.curtain,0);assert.equal(start.cinema,0);
   const invitation=openingFrame(.4);assert.equal(invitation.hero,0);assert.equal(invitation.reveal,1);assert.ok(invitation.curtain>.8);
-  const end=openingFrame(1);assert.equal(end.stage,0);assert.equal(end.reveal,0);assert.equal(end.cinema,1);assert.equal(end.title,1);assert.equal(end.screen,1);assert.equal(end.screenScale,1);assert.ok(Math.abs(end.projection)<1e-8);
+  const end=openingFrame(1);assert.equal(end.stage,1);assert.equal(end.reveal,1);assert.equal(end.cinema,1);assert.equal(end.title,1);assert.equal(end.screen,1);assert.equal(end.screenScale,1);assert.ok(Math.abs(end.projection)<1e-8);
 });
 
 test('the transition never loses every visible content layer between scenes',()=>{
