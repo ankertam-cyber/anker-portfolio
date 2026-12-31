@@ -61,11 +61,11 @@
     "p24",
     "p25",
     "wix-35f86cde-dd04-4071-9dea-a3d755da871e",
+    "owner-93718646-fd5b-4d77-be68-40865b3ece55",
+    "owner-ae4919ce-d5f0-401e-9229-f731434dae71",
     "1VvuqxdUW2jjzA5e_ndIebagvWs795-I2",
     "website",
     "p3",
-    "p14",
-    "p23",
     "owner-original-routinu",
     "owner-original-pawrelax",
     "owner-original-bleed",
@@ -73,8 +73,8 @@
     "owner-original-receipts",
     "owner-original-quotes",
     "owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9",
-    "owner-93718646-fd5b-4d77-be68-40865b3ece55",
-    "owner-ae4919ce-d5f0-401e-9229-f731434dae71"
+    "p14",
+    "p23"
   ],
   "overrides": {
     "1HzrCC4WXfdJPcGMIH98CTaufv4oauGLG": {
@@ -2614,7 +2614,8 @@
           "height": 627
         }
       ],
-      "title": "agnès b. & Sport B – In-house Website Design"
+      "title": "agnès b. & Sport B – In-house Website Design",
+      "cinema": "c1"
     },
     "owner-93718646-fd5b-4d77-be68-40865b3ece55": {
       "media": [
@@ -4699,8 +4700,8 @@
       "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/58dba284-d3e4-4b64-9f06-5525b2064c92.png"
     ]
   },
-  "revision": "8e1d0fd3-0def-4e2f-aa79-15042a2bb724",
-  "updatedAt": "2026-12-31T19:55:55.082Z",
+  "revision": "fb544230-0ce8-4f86-bf03-8da5c9670a30",
+  "updatedAt": "2026-12-31T19:57:38.342Z",
   "deletedProjects": [
     "1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr",
     "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW",
