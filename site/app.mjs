@@ -1,3 +1,4 @@
+import {frameComparison} from './compare-frame.mjs';
 import {mountAuditorium} from './auditorium.mjs';
 import {isDriveVideo} from './drive-video.mjs';
 import {videoPlaybackSource} from './video-delivery.mjs';
@@ -250,7 +251,10 @@ function comparison(p,f,onOpen){
   if(f.compareOnly)compare.classList.add('installation');
   for(const [i,src] of [before,after].entries()){
     const image=make('img');image.loading='lazy';image.src=src;image.alt=f.labels[i];
-    compare.append(image,make('span','compare-label',f.labels[i]));
+    const layer=make('div','compare-layer');
+    Object.assign(layer.style,{position:'absolute',inset:'0',overflow:'hidden',zIndex:i?'0':'1',clipPath:i?'none':'inset(0 calc(100% - var(--split)) 0 0)'});
+    frameComparison(image,f.frames?.[i]);layer.append(image);
+    compare.append(layer,make('span','compare-label',f.labels[i]));
   }
   range.type='range';range.value='50';
   range.setAttribute('aria-label',p.title+' — '+f.labels.join(' / '));
@@ -267,7 +271,7 @@ function comparison(p,f,onOpen){
 }
 function showComparisons(){
   const selectedFeatures=[...features].sort((a,b)=>Number(!!b.compareOnly)-Number(!!a.compareOnly));
-  const cases=window.ownerComparisons?window.ownerComparisons.flatMap(row=>{const p=state.entries.find(item=>item.id===row.target);return p?[{p,f:{name:p.title,labels:['Before','After'],pair:[row.before,row.after]}}]:[]}):selectedFeatures.map(f=>({f,p:state.entries.find(p=>p.id===f.id)})).filter(({f,p})=>p&&featurePhotos(p,f).slice(1).every(Boolean));
+  const cases=window.ownerComparisons?window.ownerComparisons.flatMap(row=>{const p=state.entries.find(item=>item.id===row.target);return p?[{p,f:{name:p.title,labels:['Before','After'],pair:[row.before,row.after],frames:[row.beforeFrame,row.afterFrame]}}]:[]}):selectedFeatures.map(f=>({f,p:state.entries.find(p=>p.id===f.id)})).filter(({f,p})=>p&&featurePhotos(p,f).slice(1).every(Boolean));
   if(!cases.length)return;
   const section=make('section','featured-studies'),tabs=make('div','study-tabs'),panel=make('div');
   section.id='comparisons';section.setAttribute('aria-label','Selected project comparisons');if(location.hash==='#comparisons')requestAnimationFrame(()=>section.scrollIntoView());

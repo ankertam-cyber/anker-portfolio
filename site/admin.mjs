@@ -1,3 +1,4 @@
+import {frameComparison} from './compare-frame.mjs';
 import {defaultComparisons} from './comparison-defaults.mjs';
 import {defaultPosters} from './poster-defaults.mjs';
 import {normalizeDriveVideoInput,isDriveVideo} from './drive-video.mjs';
@@ -525,6 +526,25 @@ function renderComparisons(){
     }catch(error){notice(error.message,true)}finally{busy=false;staging=false;updateToolbar();input.value=''}
    };
    label.append(input);card.append(label)
+  }
+  if(row.before && row.after){
+   const preview=node('div');Object.assign(preview.style,{position:'relative',aspectRatio:'16/9',overflow:'hidden'});
+   const images={};
+   for(const key of ['after','before']){
+    const layer=node('div');Object.assign(layer.style,{position:'absolute',inset:'0',overflow:'hidden'});
+    if(key==='before')layer.style.clipPath='inset(0 50% 0 0)';
+    const image=node('img');image.alt=key;image.src=ownerUploads.resolve(row[key]);frameComparison(image,row[key+'Frame']);images[key]=image;layer.append(image);preview.append(layer)
+   }
+   card.append(preview);
+   for(const key of ['before','after']){
+    const frame={...(row[key+'Frame']||{})};
+    for(const [axis,title,min,max,step] of [['zoom','縮放',1,3,.01],['x','左右',0,100,1],['y','上下',0,100,1]]){
+     const label=node('label','',key+' · '+title),slider=node('input');slider.type='range';slider.min=min;slider.max=max;slider.step=step;slider.value=frame[axis]??(axis==='zoom'?1:50);
+     slider.oninput=()=>{frame[axis]=Number(slider.value);frameComparison(images[key],frame)};
+     slider.onchange=()=>change(items=>items[i][key+'Frame']={...frame});
+     label.append(slider);card.append(label)
+    }
+   }
   }
   card.append(button('移除對照',()=>change(items=>items.splice(i,1))));$('editor').append(card)
  });
