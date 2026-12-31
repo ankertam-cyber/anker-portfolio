@@ -9,6 +9,7 @@
     "o4",
     "o5",
     "1HzrCC4WXfdJPcGMIH98CTaufv4oauGLG",
+    "1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td",
     "1itLYRKm8UqlmboE7fSKzy1EnTCwlu4-U",
     "o6",
     "o7",
@@ -16,12 +17,10 @@
     "1z-_GTfPZIsJ__c6S0pa45FJ-DuvvXU5E",
     "o10",
     "1G95A_GW19nnaetyvU3rOlU8DJwTtr58D",
-    "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW",
     "1oukMYbyoBZf8fLnITN0qcWfUn10KhPGQ",
     "1GfyV3sNkUN5jf38IkIePWYTmgj-64lX0",
     "1TbCipQqe25zIREgvrAMoD9TyQuNkDiUp",
     "1AFiS56tpQYV45aNLxA2MNqM7ojQqaROV",
-    "1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td",
     "1q-nQt189zNzrOogdo3fbYMZU4LwHZ97P",
     "1wko49Yx2Tdk96dN_Tfj0HwOk9g5tKikO",
     "1UZuJY4WeCJAFJBMasuGlvDFKDh_s5v-C",
@@ -36,7 +35,6 @@
     "1_Kw87ovGpiZaIlxf7IErssUdoZ3X14oE",
     "1Y5JQ1Kzp1r2kRrw62sgNI6l7o8Hj0HKD",
     "1mXDiXFnazJ836O_QmpJhfo-YOEgkj5Bq",
-    "1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr",
     "1twYj8qbxEw8pnH9nKyMvF_ZSvKuHapSQ",
     "1MKyea3H-xjJghrxSm9HO-Zz9n3l4heaH",
     "1HYtIWPJzSWzKYAqkbN4HqS8OB8Khqxht",
@@ -2432,31 +2430,78 @@
     "1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td": {
       "media": [
         {
-          "type": "video",
-          "src": "https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5-39f9930cc1536bbabc4c.mp4",
-          "mediaKind": "video",
-          "poster": "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5-poster.jpg",
-          "width": 720,
-          "height": 1280
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/0d301f4a-81a9-4f1d-a188-e0573c12aea7.jpg",
+          "mediaKind": "photo",
+          "label": "JR5_1444_re.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/0d301f4a-81a9-4f1d-a188-e0573c12aea7-preview.jpg",
+          "alt": "JR5_1444_re.jpg",
+          "width": 2816,
+          "height": 1584
         },
         {
-          "type": "video",
-          "src": "https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/drive-1pIJDIr_7nX4lJpzkMa9MYq4N7l1DFUUu-0a4517850c8eb326931b.mp4",
-          "mediaKind": "video",
-          "poster": "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/drive-1pIJDIr_7nX4lJpzkMa9MYq4N7l1DFUUu-poster.jpg",
-          "width": 832,
-          "height": 464
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/27b902d2-894f-492c-87da-08150a6d3b50.jpg",
+          "mediaKind": "photo",
+          "label": "4.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/27b902d2-894f-492c-87da-08150a6d3b50-preview.jpg",
+          "alt": "4.jpg",
+          "width": 6000,
+          "height": 4002
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/55ae4791-b834-44c7-9e51-079f7902f468.jpg",
+          "mediaKind": "photo",
+          "label": "5.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/55ae4791-b834-44c7-9e51-079f7902f468-preview.jpg",
+          "alt": "5.jpg",
+          "width": 4002,
+          "height": 6000
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/c30869a5-2d20-4b30-ba7b-d83986933a09.jpg",
+          "mediaKind": "photo",
+          "label": "2.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/c30869a5-2d20-4b30-ba7b-d83986933a09-preview.jpg",
+          "alt": "2.jpg",
+          "width": 4002,
+          "height": 6000
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/e7d9ce9d-40e7-4e3e-9430-e977120525b3.jpg",
+          "mediaKind": "photo",
+          "label": "4.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/e7d9ce9d-40e7-4e3e-9430-e977120525b3-preview.jpg",
+          "alt": "4.jpg",
+          "width": 6000,
+          "height": 4002
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/7459fa2e-21d8-4b4b-9eef-afabe5832223.jpg",
+          "mediaKind": "photo",
+          "label": "2.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/7459fa2e-21d8-4b4b-9eef-afabe5832223-preview.jpg",
+          "alt": "2.jpg",
+          "width": 6000,
+          "height": 4002
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/568da8f4-69c8-4192-baba-9b5f925559f3.jpg",
+          "mediaKind": "photo",
+          "label": "5.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/568da8f4-69c8-4192-baba-9b5f925559f3-preview.jpg",
+          "alt": "5.jpg",
+          "width": 4002,
+          "height": 6000
         },
         {
           "type": "image",
           "src": "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/1nYZkEtiMxKgfBHoEvCu_Y6q0RbgIxHYX-3e6b2f0228-v27.jpg",
-          "mediaKind": "photo",
-          "width": 1600,
-          "height": 1200
-        },
-        {
-          "type": "image",
-          "src": "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/1-3cUKo9TawuDZ_Vyydn4cVvIVQUl_3QP-54571e99c1-v27.jpg",
           "mediaKind": "photo",
           "width": 1600,
           "height": 1200
@@ -2486,12 +2531,89 @@
           "type": "image",
           "src": "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/1g2LeZ6QG1WOo7bWNGUGc8w-W_eM01_SW-557282e810-v27.jpg",
           "mediaKind": "photo",
-          "width": 1080,
-          "height": 1350,
           "label": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9/3dc0a100-5b1e-4cbe-ab11-47570f5899ea.jpg",
-          "alt": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9/3dc0a100-5b1e-4cbe-ab11-47570f5899ea.jpg"
+          "alt": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9/3dc0a100-5b1e-4cbe-ab11-47570f5899ea.jpg",
+          "width": 1080,
+          "height": 1350
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/9ae57b48-f8ef-40c8-a8c9-dd2f10bfbf67.jpg",
+          "mediaKind": "photo",
+          "label": "1.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/9ae57b48-f8ef-40c8-a8c9-dd2f10bfbf67-preview.jpg",
+          "alt": "1.png",
+          "width": 1080,
+          "height": 1350
         }
-      ]
+      ],
+      "title": "Grand Hyatt 2026 12 Festive",
+      "year": "2026"
+    },
+    "website": {
+      "media": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1oYPrx88ym-DUDvsY3GTKvpBLJfeWKvsu.png",
+          "mediaKind": "graphic",
+          "label": "Sport B. Website_01",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1oYPrx88ym-DUDvsY3GTKvpBLJfeWKvsu-preview.jpg",
+          "alt": "Sport B. Website_01",
+          "width": 818,
+          "height": 484
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1_XopIDVoq-D425iSYUSWtCHxhbq94vlw.png",
+          "mediaKind": "graphic",
+          "label": "Sport B. Website_03",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1_XopIDVoq-D425iSYUSWtCHxhbq94vlw-preview.jpg",
+          "alt": "Sport B. Website_03",
+          "width": 818,
+          "height": 484
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1fMFVO6zWOaFa_2uHe-b7S6ovnDs6J533.png",
+          "mediaKind": "graphic",
+          "label": "Sport B. Website_02",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1fMFVO6zWOaFa_2uHe-b7S6ovnDs6J533-preview.jpg",
+          "alt": "Sport B. Website_02",
+          "width": 818,
+          "height": 484
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1f_NAjiQH4X1m-uPGyuICZ389s_VNXLst.png",
+          "mediaKind": "graphic",
+          "label": "Sport B. EDM",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1f_NAjiQH4X1m-uPGyuICZ389s_VNXLst-preview.jpg",
+          "alt": "Sport B. EDM",
+          "width": 662,
+          "height": 716
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/10jfm7wtL3NwDtHan-AdqNwi9rdkSHJnw.png",
+          "mediaKind": "graphic",
+          "label": "agnes b. Fleuriste website_01",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/10jfm7wtL3NwDtHan-AdqNwi9rdkSHJnw-preview.jpg",
+          "alt": "agnes b. Fleuriste website_01",
+          "width": 841,
+          "height": 622
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1n9SzeiwLpzCr52swgMX0s51z25yIpGX9.png",
+          "mediaKind": "graphic",
+          "label": "agnes b. Fleuriste website_02",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/website/1n9SzeiwLpzCr52swgMX0s51z25yIpGX9-preview.jpg",
+          "alt": "agnes b. Fleuriste website_02",
+          "width": 828,
+          "height": 627
+        }
+      ],
+      "title": "agnès b. & Sport B – In-house Website Design"
     }
   },
   "additions": [
@@ -2583,6 +2705,14 @@
   ],
   "library": {
     "items": [
+      {
+        "type": "video",
+        "src": "https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/drive-1pIJDIr_7nX4lJpzkMa9MYq4N7l1DFUUu-0a4517850c8eb326931b.mp4",
+        "mediaKind": "video",
+        "poster": "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/drive-1pIJDIr_7nX4lJpzkMa9MYq4N7l1DFUUu-poster.jpg",
+        "width": 832,
+        "height": 464
+      },
       {
         "type": "image",
         "src": "assets/at-events/4db186_f753beba61a4485990967c3f8c87688f~mv2-2048.jpg",
@@ -2803,6 +2933,559 @@
         "alt": "Merry Christmas! May your holidays be filled with lots of happiness and love. We wish you a wond.jpg",
         "width": 1080,
         "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/0d301f4a-81a9-4f1d-a188-e0573c12aea7.jpg",
+        "mediaKind": "photo",
+        "label": "JR5_1444_re.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/0d301f4a-81a9-4f1d-a188-e0573c12aea7-preview.jpg",
+        "alt": "JR5_1444_re.jpg",
+        "width": 2816,
+        "height": 1584
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/27b902d2-894f-492c-87da-08150a6d3b50.jpg",
+        "mediaKind": "photo",
+        "label": "4.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/27b902d2-894f-492c-87da-08150a6d3b50-preview.jpg",
+        "alt": "4.jpg",
+        "width": 6000,
+        "height": 4002
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/55ae4791-b834-44c7-9e51-079f7902f468.jpg",
+        "mediaKind": "photo",
+        "label": "5.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/55ae4791-b834-44c7-9e51-079f7902f468-preview.jpg",
+        "alt": "5.jpg",
+        "width": 4002,
+        "height": 6000
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/9ae57b48-f8ef-40c8-a8c9-dd2f10bfbf67.jpg",
+        "mediaKind": "photo",
+        "label": "1.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/9ae57b48-f8ef-40c8-a8c9-dd2f10bfbf67-preview.jpg",
+        "alt": "1.png",
+        "width": 1080,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/c30869a5-2d20-4b30-ba7b-d83986933a09.jpg",
+        "mediaKind": "photo",
+        "label": "2.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/c30869a5-2d20-4b30-ba7b-d83986933a09-preview.jpg",
+        "alt": "2.jpg",
+        "width": 4002,
+        "height": 6000
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/e7d9ce9d-40e7-4e3e-9430-e977120525b3.jpg",
+        "mediaKind": "photo",
+        "label": "4.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/e7d9ce9d-40e7-4e3e-9430-e977120525b3-preview.jpg",
+        "alt": "4.jpg",
+        "width": 6000,
+        "height": 4002
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/568da8f4-69c8-4192-baba-9b5f925559f3.jpg",
+        "mediaKind": "photo",
+        "label": "5.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/568da8f4-69c8-4192-baba-9b5f925559f3-preview.jpg",
+        "alt": "5.jpg",
+        "width": 4002,
+        "height": 6000
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/7459fa2e-21d8-4b4b-9eef-afabe5832223.jpg",
+        "mediaKind": "photo",
+        "label": "2.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/7459fa2e-21d8-4b4b-9eef-afabe5832223-preview.jpg",
+        "alt": "2.jpg",
+        "width": 6000,
+        "height": 4002
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr/1r6yVWwp-4hbcbcmhU5Uo87H5_-H0VV_Z-84177d7588-srgb.jpg",
+        "mediaKind": "photo",
+        "thumbnail": "assets/imported/o37/repair/1r6yVWwp-4hbcbcmhU5Uo87H5_-H0VV_Z.jpg",
+        "width": 4032,
+        "height": 3024,
+        "animated": false
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr/1KW6Tq8_aBkYn_MeiFjdXhBKCrZqTXnne-0c80e3a13e-srgb.jpg",
+        "mediaKind": "photo",
+        "thumbnail": "assets/imported/o37/repair/1KW6Tq8_aBkYn_MeiFjdXhBKCrZqTXnne.jpg",
+        "width": 4032,
+        "height": 3024,
+        "animated": false
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr/1W9V8jXK56JZY1aa5u6QbsrMSDYCqHWLP-977a1c027e-srgb.jpg",
+        "mediaKind": "photo",
+        "thumbnail": "assets/imported/o37/repair/1W9V8jXK56JZY1aa5u6QbsrMSDYCqHWLP.jpg",
+        "width": 4032,
+        "height": 3024,
+        "animated": false
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/repair/1KEBPI0r2rlYzlCOv1EiaJcUYerY5vZG2.jpg",
+        "mediaKind": "photo",
+        "thumbnail": "assets/imported/o37/repair/1KEBPI0r2rlYzlCOv1EiaJcUYerY5vZG2.jpg",
+        "width": 2560,
+        "height": 1707,
+        "animated": false
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1YyawG1AZpLNT1FQEdJuI61ds0aI7m-1-.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1S8UH0ykQ0qNx0df_8KsEqF0Gevzz6Up8.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1yQwLoILARh0J1cXIZXt8wRX9hWVg2fhZ.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1dF3ybySyJ4vl2L6fe7w0QPD6oH6pLoGb.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1jiPAWoSFgnSeMk2rbgGzuCFM6cFbCS_1.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1dz38fZOpqtt1MlYtmDm4w5NVD4wHfENZ.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1PnWILtz7Hctl98LcFkAKBiWfazg-EIY7.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1pQ-69BLYL2A9NB2ZP-4HpeFq8kLyjBOr.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1p4BSpFhEzc9IpGXLLCu8EWqcv1_TovBJ.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1u6biH_44ty4yz2hxjWY_1r6CY9C2pqVI.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1M9oJUSdOvfjxmP1jRehAhicmrohSI2U6.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1FljokjMxHgypaagtxRwGEMY46WL7wdM-.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1cK0FS6PgQc4V_sZA_a5HmUdG4wYcsI9y.jpg",
+        "mediaKind": "photo",
+        "width": 4160,
+        "height": 6240
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1VaxBNqQC6vwcExw2OY-9yHPTL9Kcin2Z.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1ILUulKCvFkGhN23hShfRMl431n0joHUR.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1WcL1hLU0N1hz2vq-IQqMPl5Q4XtNK9J4.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1WAFCviTuWhMntSgLtWJ6jHF4hvCEBB9K.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1LEaYtD_RdHXCpr-PzFI8bTS8xhCrwE82.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1xcA-yI23A1xhSIby736r2z7Kb_cK1cBf.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1wIzbv_Sf3IM3UU7yS-U5u3FCw2QdzXOB.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1Gy6J2x4EeaYZaBOhPWRBM3L3w02yOBWE.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1AvqEtb8wbS7xshh17ES6vr5XIvIpv86P.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1BC7rwPx8IltIXDPNP0aKuvanvSu8k2V3.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1_eRByappIk0dZ5N5WJ1cd13CFEszernc.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1PhCJG2ZtAE29KA6PJHTzABWsG5h4rVPz.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1jAcapCQB5a6p6o7T0Up5Y9S-3QtWppQo.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1724FM-0NTiyFp8j38DEhuTJ5LG8D-uxY.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1hnAOyKA3DXoB3qD-g1qWkeqFrQo0Qxq4.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1vw8uW94Vgb4aF5TcgRUJZJXFw57GSePa.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/10BqjHfGEdZVOELIk2X5V3guYerB1Z2Sm.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1h2YgwPO5_smrXaoLdWItH1uTsYsXKCtn.jpg",
+        "mediaKind": "photo",
+        "width": 4160,
+        "height": 6240
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1CMWUhLbM3mgDBRxi96REbND5ZYd4lDno.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1PbMoPKX7tZCLwj--h7S397TGUjwx9URt.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1XyxvPHJPSlOAAdMMGzPJph7IA00YrA6p.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1olPyxCdOP2UZW3NDaPrPH4Bd8613RjJJ.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1uiXOZCZaubNns_Xe6DdDo7AToPIje9pE.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/12Iei0x7mZhxCscTL_dsnmY5CrrHQtjl9.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1Ge6v-tCV_5HQKolVBS_zL8FCOi9YSLIL.jpg",
+        "mediaKind": "photo",
+        "width": 4160,
+        "height": 6240
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1g0jNOSIZ5uyV2eP5RHzUqk8Y1ARnxn8a.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1G0CN6qcqM35P5OQnlcZK-YfnaQGpNo6M.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1CXLfdjE03l46p79MjaORizv2C251JW2c.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1F4YZKQQ2l61I6JkpftIhMSDYJQ5SLwkD.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1ONP_66St7sijg_rDenvk2L9sEfQa3e8g.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1xwhy90d1PGIcnSwX2zrDY6TFNqyoD7FJ.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1Hx7LrsUq3Zr3TkMJk76mI0UwYdoxZMcu.jpg",
+        "mediaKind": "photo",
+        "width": 4160,
+        "height": 6240
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1MH0XGVuzGwbkmQEmrj8HGz_rcXi4c3yA.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1De1mbOQGTn_vQ3U5xrbzBpzJwVtPUbTQ.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1t_FYfr5EJt-KlFnpCkpkHPGUcHBd5V0R.jpg",
+        "mediaKind": "photo",
+        "width": 6240,
+        "height": 4160
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/o37/drive/1doXUz4qTmqNAT7ZEN1mT095HOJ4O4Z0r.jpg",
+        "mediaKind": "photo",
+        "width": 4160,
+        "height": 6240
+      },
+      {
+        "type": "image",
+        "src": "assets/at-events/52e2da_2052e7d8ff0b4d9481c6f6e8e79a07f2~mv2-2048.jpg",
+        "mediaKind": "photo",
+        "thumbnail": "assets/at-events/52e2da_2052e7d8ff0b4d9481c6f6e8e79a07f2~mv2-480.jpg",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "type": "image",
+        "src": "assets/at-events/52e2da_42445ddd4a0647beb0752ddbcaefe6f2~mv2-2048.jpg",
+        "mediaKind": "photo",
+        "thumbnail": "assets/at-events/52e2da_42445ddd4a0647beb0752ddbcaefe6f2~mv2-480.jpg",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "type": "image",
+        "src": "assets/at-events/52e2da_6678274f71044a3b83d671997a115d00~mv2-2048.jpg",
+        "mediaKind": "photo",
+        "thumbnail": "assets/at-events/52e2da_6678274f71044a3b83d671997a115d00~mv2-480.jpg",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr/18wKy2f6HuvYjQwlq6fx3INMooXUyugsb-e3cbf0e63f-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr/1FW0RTs72MXArYFxEPHZlO-7AxZWSw8hW-f52e132c47-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr/1p4O8pFF2hK_okc0UXC3bEXn-w9LiTTFu-5e7b40c2f8-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW/1YnaPpPfiy24ZASpxc1HQ-IEFEBXHC5H_-29689f74f0-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW/13qPNsU4vioGkwfiCWjovTOiZBedbEB4p-11a3898386-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 1536,
+        "height": 2048
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW/1r4iinwqHIy0EjFLUYzRjEs4XIBU4jAsJ-3bada2bf18-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW/1m4Te5SU0Y3tZJ4a1JrDvwxkzg7cI7W3a-799b6e63dd-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW/1Q3T5KDbXt-Bf-Xp2z8Z8qI10jGH5OGxj-101e0e55e2-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW/1bZcT-qY8Nz2HUROYh_IdjCX_ELtP4KqO-b494e93189-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "type": "image",
+        "src": "assets/portfolio/1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW/1LZL_CUyuA9RqDmoB98WW-dgLuo9r32nO-3e5445b0e4-srgb-v27.jpg",
+        "mediaKind": "photo",
+        "width": 1365,
+        "height": 2048
       }
     ],
     "removed": [
@@ -2843,9 +3526,33 @@
       "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o5/1gyYc5cAhAeZfB6ABxhP_dEgkBtOM0KPV.jpg",
       "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/o4/c3e3c69d-98a9-4f4b-be7e-84d0fdf87bf1.jpg",
       "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9/d958bc9c-7a83-46ff-a4e6-4fe8021edff1.jpg",
-      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9/5f572ece-f371-43db-8ff9-7c69a0edae74.jpg"
+      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9/5f572ece-f371-43db-8ff9-7c69a0edae74.jpg",
+      "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/1-3cUKo9TawuDZ_Vyydn4cVvIVQUl_3QP-54571e99c1-v27.jpg",
+      "https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5-39f9930cc1536bbabc4c.mp4",
+      "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5.mp4"
     ]
   },
-  "revision": "fec31fda-1225-4d3f-b56e-4171ff3268c1",
-  "updatedAt": "2026-12-31T03:52:21.744Z"
+  "revision": "ed3be901-5b81-4975-b25f-d2a71c8d46dd",
+  "updatedAt": "2026-12-31T04:58:01.604Z",
+  "deletedProjects": [
+    "1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr",
+    "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW"
+  ],
+  "comparisons": [
+    {
+      "target": "1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td",
+      "before": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/df3c9bb9-6753-4d3e-9d00-15942cca2585.jpg",
+      "after": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/08d0f117-4f1c-4741-b020-43ec34e5cde6.jpg"
+    },
+    {
+      "target": "1izI9spxl5fjwdvyw8g6iowBpPPAE5p0j",
+      "before": "assets/imported/o0/graphics/1_RJM0bfekgoUEuCgRB86IbWOW_z-PF2e.jpg",
+      "after": "assets/at-events/4db186_fdf88a1b14d14aa18e5560a4b507a3c9~mv2-2048.jpg"
+    },
+    {
+      "target": "1suawVT8NiDvCSslbqgJEKl84YRrUIBXc",
+      "before": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/178ugsz-H53BAGteo0JCJ4XcxdT-McZuW-4a236dfa09-srgb-v27.jpg",
+      "after": "assets/portfolio/1suawVT8NiDvCSslbqgJEKl84YRrUIBXc/1lQFOGt-f2BBx4AIdTzK4kXW5RmRvSTtq-ac0b408f38-srgb-v27.jpg"
+    }
+  ]
 }
