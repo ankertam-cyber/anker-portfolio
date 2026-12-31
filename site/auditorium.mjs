@@ -75,6 +75,8 @@ function transition(n){
    const switching=root.open;
    if(switching){embedded?.remove();embedded=null;video.pause();video.removeAttribute('src');video.load()}
    const [prev,next]=root.querySelectorAll('.seat-switch button');
+   prev.hidden=next.hidden=!item.previous&&!item.next;
+   prev.setAttribute('aria-label',item.filmList?'Previous film':'Previous seat');next.setAttribute('aria-label',item.filmList?'Next film':'Next seat');
    prev.disabled=!item.previous;next.disabled=!item.next;
    prev.onclick=()=>item.onMove(item.previous);next.onclick=()=>item.onMove(item.next);
    current=item;trigger=seatButton;const id=++revision;

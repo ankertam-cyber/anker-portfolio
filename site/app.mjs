@@ -119,13 +119,16 @@ seatJourney=mountSeatJourney($('seat-journey'),getMotion,{
 const programmeSeat=project=>{const location=projectLocation(state.entries,project.id);return `CINEMA ${CINEMAS.find(c=>c.id===location.cinema).number} / PAGE ${location.page+1} / SEAT ${location.seat}`;};
 seatPrompt=mountSeatPrompt($('seat-prompt'),{onConfirm:({id,trigger})=>{selectProject(id,{issue:true});seatJourney.open(selected(),{seat:$('selected-seat').textContent,trigger,programme:cinemaEntries(state.entries,state.cinema),seatLabelFor:programmeSeat});}});
 $('cinema-map').addEventListener('click',event=>{const btn=event.target.closest('.seat[data-project]');if(btn)enterSeat(btn.dataset.project)});
-function enterSeat(id){
+function enterSeat(id,filmId){
  selectProject(id);
  const btn=document.querySelector('.seat[aria-pressed=true][data-project]');
- const p=selected(),programme=cinemaEntries(state.entries,state.cinema),position=programme.findIndex(entry=>entry.id===id),media=projectMedia(p),film=media.find(m=>m.type==='video'),still=media.find(m=>m.type==='image');
+ const seat=selected(),channel=seat.channelFilms;
+ const p=channel?.find(entry=>entry.id===filmId)||channel?.[0]||seat;
+ const programme=channel||(seat.cinema==='c4'?[seat]:cinemaEntries(state.entries,state.cinema));
+ const position=programme.findIndex(entry=>entry.id===p.id),media=projectMedia(p),film=media.find(m=>m.type==='video'),still=media.find(m=>m.type==='image');
  const photos=[...new Set([media[0]?.poster,still?.src,still?.thumbnail,...media.filter(m=>m.type==='image').map(m=>m.src)].filter(Boolean))];
  const gallery=media.filter(item=>item.type==='image');
- openAuditorium({filmList:p.cinema==='c4'?programme:null,projectId:id,previous:programme[position-1]?.id,next:programme[position+1]?.id,onMove:enterSeat,photoCount:gallery.length,onGallery:onProject=>viewer.open({media:gallery,index:0,title:p.title,onProject},{fullscreen:true}),title:p.title,youtubeId:p.cinema==='c4'?p.youtubeId:null,onProject:()=>openProject(p.sourceProject||p.id),index:Number(btn.dataset.index),photos,film:film?videoPlaybackSource(film.src):''},btn);
+ openAuditorium({filmList:channel,projectId:p.id,previous:programme[position-1]?.id,next:programme[position+1]?.id,onMove:channel?nextFilm=>enterSeat(id,nextFilm):enterSeat,photoCount:gallery.length,onGallery:onProject=>viewer.open({media:gallery,index:0,title:p.title,onProject},{fullscreen:true}),title:p.title,youtubeId:p.cinema==='c4'?p.youtubeId:null,onProject:()=>openProject(seat.sourceProject||seat.id),index:Number(btn.dataset.index),photos,film:film?videoPlaybackSource(film.src):''},btn);
 }
 $('cinema-map').addEventListener('keydown',event=>{
   const btn=event.target.closest('.seat[data-project]');if(!btn)return;
@@ -211,7 +214,17 @@ function addFilmSeats(entries){
   const opening=bam&&projectMedia(bam).find(m=>m.type==='video'&&m.label==='Opening film');
   const films=[];
   if(opening)films.push({...bam,id:'cinema04-bam-opening',sourceProject:bam.id,cinema:'c4',title:'BAM Festival — Opening film',videos:[opening]});
+  let oddWorld;
   for(const p of entries.filter(p=>p.cinema==='c4')){
+    if(p.id.startsWith('owner-film-')&&p.youtubeId){
+      if(!oddWorld){
+        oddWorld={...p,title:'ODD LITTLE WORLD',images:['https://i.ytimg.com/vi/'+p.youtubeId+'/hqdefault.jpg'],channelFilms:[]};
+        films.push(oddWorld)
+      }
+      oddWorld.channelFilms.push(p);
+      if(p.id!==oddWorld.id)state.redirects[p.id]=oddWorld.id;
+      continue
+    }
     if(p.youtubeId){films.push({...p,images:p.images.length?p.images:['https://i.ytimg.com/vi/'+p.youtubeId+'/hqdefault.jpg']});continue}
     const videos=projectMedia(p).filter(m=>m.type==='video');
     videos.forEach((video,i)=>films.push({...p,id:i?p.id+'-film-'+(i+1):p.id,title:videos.length>1?p.title+' — '+(video.label||String(i+1)):p.title,videos:[video]}));
