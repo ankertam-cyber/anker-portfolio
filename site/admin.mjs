@@ -474,7 +474,7 @@ async function monitorDeployment(pending){
  const show=(copy,url,retry=false)=>{status.replaceChildren(document.createTextNode(copy+' '));if(url){const link=node('a','','查看發佈記錄');link.href=url;link.target='_blank';link.rel='noopener noreferrer';status.append(link);}if(retry)status.append(button('重新檢查狀態',()=>void monitorDeployment(pending)));};
  while(run===monitorId&&Date.now()-start<15*60*1000){
   try{
-   const live=await readSiteJson(new URL('content.json?revision='+encodeURIComponent(pending.revision),SITE),{attempts:1});
+   const live=await readSiteJson(new URL('content.json?revision='+encodeURIComponent(pending.revision)+'&check='+Date.now(),SITE),{attempts:1});
    const receipt=live.revision===pending.revision&&pending.sources?.length?await readSiteJson(new URL('storage-cleanup.json?revision='+encodeURIComponent(pending.revision),SITE),{attempts:1}):null;
    if(run!==monitorId)return;
    if(publicationIsLive(pending,live,receipt)){
@@ -521,6 +521,7 @@ function renderComparisons(){
     try{const record=await preparePhotoUpload(file,row.target);await ownerUploads.put(record);
      if(stale)throw Error('請重開後台再揀相。');
      busy=false;change(items=>items[i][key]=record.src);
+     if(storageOK)notice((key==='before'?'Before':'After')+' 圖片已加入草稿。撳「發佈」後先會更新正式網站。');
     }catch(error){notice(error.message,true)}finally{busy=false;staging=false;updateToolbar();input.value=''}
    };
    label.append(input);card.append(label)

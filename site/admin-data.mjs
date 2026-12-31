@@ -20,7 +20,7 @@ export async function readPublishedContent(site,{onStatus=()=>{},...options}={})
  onStatus('正在讀取作品清單及正式內容…');
  const names=['projects.v28.json','content.json'];let completed=0,active=true,data;
  const report=copy=>{if(active)onStatus(copy);};
- try{data=await Promise.all(names.map(name=>readSiteJson(new URL(name,site),{...options,cache:name==='content.json'?'no-store':'no-cache',onRetry:()=>report('網絡較慢，正在重試讀取'+(name==='content.json'?'正式內容':'作品清單')+'…')}).then(data=>{completed++;report('已讀取 '+completed+' / 2 份網站資料…');return data;})));}finally{active=false;}
+ try{data=await Promise.all(names.map(name=>readSiteJson(new URL(name==='content.json'?name+'?read='+Date.now():name,site),{...options,cache:name==='content.json'?'no-store':'no-cache',onRetry:()=>report('網絡較慢，正在重試讀取'+(name==='content.json'?'正式內容':'作品清單')+'…')}).then(data=>{completed++;report('已讀取 '+completed+' / 2 份網站資料…');return data;})));}finally{active=false;}
  const [catalogue,content]=data;
  if(!Array.isArray(catalogue?.entries))throw Error('作品清單格式有誤，請稍後重試');
  const entries=catalogue.entries.filter(p=>p.publicationStatus==='published');validateContent(content,entries);

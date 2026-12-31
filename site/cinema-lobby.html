@@ -41,7 +41,7 @@ function render(posters){
 }
 const preview=window.frameElement && new URLSearchParams(parent.location.search).get('owner-preview')==='1';
 try{
- const doc=preview?JSON.parse(localStorage.getItem(DRAFT_KEY)).draft:await fetch('content.json',{cache:'no-store'}).then(r=>r.json());
+ const doc=preview?JSON.parse(localStorage.getItem(DRAFT_KEY)).draft:await fetch('content.json?read='+Date.now(),{cache:'no-store'}).then(r=>r.json());
  render(doc.posters??defaultPosters);
 }catch{render(defaultPosters)}
 const prev=document.querySelector('#prev'),next=document.querySelector('#next');

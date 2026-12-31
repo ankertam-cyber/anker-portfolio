@@ -8,7 +8,7 @@ export function openingFrame(progress,motion=true){
   return {
     curtain:ease(.045,.49,p),hero,heroLift:-16*(1-hero),
     reveal:ease(.16,.36,p),
-    revealLift:18*(1-ease(.10,.30,p)),
+    revealLift:18*(1-ease(.10,.30,p))-72*ease(.42,.90,p),
     stage:1,cinema:ease(.36,.70,p),
     title,titleLift:52*(1-title),screen,screenLift:36*(1-screen),screenScale:.974+.026*screen,
     projection:Math.sin(screen*Math.PI)*.16
@@ -25,7 +25,7 @@ export function mountOpeningTransition(opening,work,getMotion){
   const screen=work.querySelector('.screen-shell'),projection=work.querySelector('.screen-arrival-light');
   const panels=[...opening.querySelectorAll('.hero-curtain')],footnote=opening.querySelector('.opening-footnote');
   if(!stage||!hero||!reveal||!title||!screen)return {refresh(){}};
-  const root=document.documentElement,rowLifts=new WeakMap();let queued=0,stageHeight=0;
+  const root=document.documentElement,rowLifts=new WeakMap();let queued=0,stageHeight=0,titleOffset=0;
   root.dataset.stageTransition='on';
   function paint(){
     queued=0;
@@ -42,7 +42,10 @@ export function mountOpeningTransition(opening,work,getMotion){
     stage.style.opacity=String(frame.stage);stage.style.visibility=frame.stage<.002?'hidden':'visible';
     if(footnote)footnote.style.opacity=String(frame.hero);
     work.style.opacity=String(frame.cinema);work.style.pointerEvents=frame.cinema<.35?'none':'';
-    title.style.opacity=String(frame.cinema ? Math.min(1,frame.title/frame.cinema) : 0);title.style.transform=`translate3d(0,${frame.titleLift}px,0)`;
+    const titleTop=title.getBoundingClientRect().top-titleOffset;
+    const arrival=motion?ease(innerHeight*.98,innerHeight*.62,titleTop):1;
+    titleOffset=48*(1-arrival);
+    title.style.opacity=String(arrival);title.style.transform=`translate3d(0,${titleOffset}px,0)`;
     screen.style.opacity=String(frame.screen);screen.style.transform=`translate3d(0,${frame.screenLift}px,0) scale(${frame.screenScale})`;
     if(projection)projection.style.opacity=String(frame.projection);
     rows.forEach((row,index)=>{const lift=24*(1-rowFrames[index]);rowLifts.set(row,lift);row.style.opacity=String(rowFrames[index]);row.style.transform=`translate3d(0,${lift}px,0)`;});
