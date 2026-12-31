@@ -33,3 +33,6 @@ dialog.screening-room[open]{position:fixed;inset:0;box-sizing:border-box;margin:
  :is(.screening-back,.screening-gallery,.lightbox-arrow):enabled:hover{box-shadow:0 0 12px #a5d9ff52}
  #work .seat:enabled:hover .seat-visual{filter:brightness(1.22) drop-shadow(0 0 5px #92c6f2)}
 }
+.screening-room .screening-details{min-height:44px;padding:8px 12px;border:0;background:transparent;color:#c9d5e3;font:500 12px var(--sans);cursor:pointer}
+.screening-details:is(:hover,:focus-visible){text-shadow:0 0 8px #a5d9ff}
+.lightbox-surface{grid-template-columns:minmax(0,1fr)}
