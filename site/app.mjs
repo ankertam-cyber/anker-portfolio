@@ -296,7 +296,7 @@ function showComparisons(){
     btn.onclick=()=>display((current+step+cases.length)%cases.length);
     nav.append(btn);
   }
-  section.append(nav,make('small','compare-hint','Drag to compare'),panel);$('selection').after(section);display(0);
+  section.append(nav,make('small','compare-hint','Drag to compare'),panel);$('work').after(section);display(0);
 }
 function featureStudy(p,container){
   const f=features.find(item=>item.id===p.id);

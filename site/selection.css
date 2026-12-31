@@ -177,3 +177,5 @@ main :is(h1,h2,h3,h4,p,figcaption),.project-dialog :is(h2,h3,h4,p,figcaption),.a
 #comparisons .compare-nav h3{flex:1;min-width:0;margin:0;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 #comparisons .compare-nav button{flex:none;width:44px;height:44px;border-radius:50%;background:#101720;color:#dbe8f3}
 #comparisons .compare-nav button svg{filter:drop-shadow(0 0 3px #a5d9ff88)}
+
+#comparisons{width:min(760px,calc(100% - 44px));text-align:center}#comparisons .compare-nav h3{font-size:clamp(16px,1.55vw,22px);line-height:1.25}
