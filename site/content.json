@@ -73,7 +73,8 @@
     "owner-original-receipts",
     "owner-original-quotes",
     "owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9",
-    "owner-93718646-fd5b-4d77-be68-40865b3ece55"
+    "owner-93718646-fd5b-4d77-be68-40865b3ece55",
+    "owner-ae4919ce-d5f0-401e-9229-f731434dae71"
   ],
   "overrides": {
     "1HzrCC4WXfdJPcGMIH98CTaufv4oauGLG": {
@@ -2798,6 +2799,142 @@
           "height": 1296
         }
       ]
+    },
+    "owner-ae4919ce-d5f0-401e-9229-f731434dae71": {
+      "media": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/5986d866-6730-48f7-a243-27af4dcae6f3.jpg",
+          "mediaKind": "photo",
+          "label": "1_The Winter's Call_Night.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/5986d866-6730-48f7-a243-27af4dcae6f3-preview.jpg",
+          "alt": "1_The Winter's Call_Night.jpg",
+          "width": 2317,
+          "height": 1294
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/b1e91e96-920f-469d-b3bf-4f90f693fa6e.jpg",
+          "mediaKind": "photo",
+          "label": "1_The Winter's Call_Day.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/b1e91e96-920f-469d-b3bf-4f90f693fa6e-preview.jpg",
+          "alt": "1_The Winter's Call_Day.jpg",
+          "width": 2317,
+          "height": 1294
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/9521aa56-f996-454a-a0e8-d0858fb8e1fc.jpg",
+          "mediaKind": "photo",
+          "label": "1_The Winter's Call_Front.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/9521aa56-f996-454a-a0e8-d0858fb8e1fc-preview.jpg",
+          "alt": "1_The Winter's Call_Front.jpg",
+          "width": 2752,
+          "height": 1536
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/8813df2a-ac3d-49e4-b020-eebad0f4de3d.jpg",
+          "mediaKind": "photo",
+          "label": "1_The Winter's Call_Lightup.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/8813df2a-ac3d-49e4-b020-eebad0f4de3d-preview.jpg",
+          "alt": "1_The Winter's Call_Lightup.jpg",
+          "width": 2752,
+          "height": 1536
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/c1c4a182-33df-4f0c-937b-05cf87f6df43.jpg",
+          "mediaKind": "photo",
+          "label": "2_Wish Upon A Time_Night_V2.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/c1c4a182-33df-4f0c-937b-05cf87f6df43-preview.jpg",
+          "alt": "2_Wish Upon A Time_Night_V2.jpg",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/a4d323fd-c7b8-4831-94dd-880ebf2e39d6.png",
+          "mediaKind": "photo",
+          "label": "4_The Library of Tides_Left.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/a4d323fd-c7b8-4831-94dd-880ebf2e39d6-preview.jpg",
+          "alt": "4_The Library of Tides_Left.png",
+          "width": 1342,
+          "height": 750
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/0a74dbdf-90ae-43d4-81db-3355eefeb8d5.jpg",
+          "mediaKind": "photo",
+          "label": "4_The Library of Tides_Night.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/0a74dbdf-90ae-43d4-81db-3355eefeb8d5-preview.jpg",
+          "alt": "4_The Library of Tides_Night.jpg",
+          "width": 1342,
+          "height": 750
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/06c3ed0f-a212-40b7-a1dc-5734b881224b.jpg",
+          "mediaKind": "photo",
+          "label": "4_The Library of Tides_Photo Frame.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/06c3ed0f-a212-40b7-a1dc-5734b881224b-preview.jpg",
+          "alt": "4_The Library of Tides_Photo Frame.jpg",
+          "width": 2548,
+          "height": 1422
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/484ca556-f3d4-465d-bce2-4191f5fc06f7.png",
+          "mediaKind": "photo",
+          "label": "4_The Library of Tides_Right.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/484ca556-f3d4-465d-bce2-4191f5fc06f7-preview.jpg",
+          "alt": "4_The Library of Tides_Right.png",
+          "width": 1342,
+          "height": 750
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/c188bc9b-4bb0-4456-8513-2ad95c0f3539.jpg",
+          "mediaKind": "photo",
+          "label": "4_The Library of Tides_Simple_Day.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/c188bc9b-4bb0-4456-8513-2ad95c0f3539-preview.jpg",
+          "alt": "4_The Library of Tides_Simple_Day.jpg",
+          "width": 2752,
+          "height": 1536
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/82f0f1af-4061-4396-954f-b336ffa72fd2.png",
+          "mediaKind": "photo",
+          "label": "4_The Library of Tides_simple_Left.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/82f0f1af-4061-4396-954f-b336ffa72fd2-preview.jpg",
+          "alt": "4_The Library of Tides_simple_Left.png",
+          "width": 2752,
+          "height": 1536
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/b3d680b0-2fe0-4ce0-ab3f-08afed6fc118.jpg",
+          "mediaKind": "photo",
+          "label": "4_The Library of Tides_Top.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/b3d680b0-2fe0-4ce0-ab3f-08afed6fc118-preview.jpg",
+          "alt": "4_The Library of Tides_Top.jpg",
+          "width": 1312,
+          "height": 708
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/4ab749e9-c6bc-4671-af7c-7df2d69c2e5e.jpg",
+          "mediaKind": "photo",
+          "label": "5_The Winter Salon_Clear.jpg",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/4ab749e9-c6bc-4671-af7c-7df2d69c2e5e-preview.jpg",
+          "alt": "5_The Winter Salon_Clear.jpg",
+          "width": 3286,
+          "height": 1946
+        }
+      ],
+      "title": "K11 Musea 2026 11 Christmas",
+      "year": "2026"
     }
   },
   "additions": [
@@ -2891,6 +3028,16 @@
       "title": "YSL Spinning Club 2027",
       "year": "2027",
       "cinema": "c2",
+      "description": "",
+      "hidden": false,
+      "media": [],
+      "story": null
+    },
+    {
+      "id": "owner-ae4919ce-d5f0-401e-9229-f731434dae71",
+      "title": "z",
+      "year": "z",
+      "cinema": "c1",
       "description": "",
       "hidden": false,
       "media": [],
@@ -3863,6 +4010,136 @@
       },
       {
         "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/5986d866-6730-48f7-a243-27af4dcae6f3.jpg",
+        "mediaKind": "photo",
+        "label": "1_The Winter's Call_Night.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/5986d866-6730-48f7-a243-27af4dcae6f3-preview.jpg",
+        "alt": "1_The Winter's Call_Night.jpg",
+        "width": 2317,
+        "height": 1294
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/c1c4a182-33df-4f0c-937b-05cf87f6df43.jpg",
+        "mediaKind": "photo",
+        "label": "2_Wish Upon A Time_Night_V2.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/c1c4a182-33df-4f0c-937b-05cf87f6df43-preview.jpg",
+        "alt": "2_Wish Upon A Time_Night_V2.jpg",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/a4d323fd-c7b8-4831-94dd-880ebf2e39d6.png",
+        "mediaKind": "photo",
+        "label": "4_The Library of Tides_Left.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/a4d323fd-c7b8-4831-94dd-880ebf2e39d6-preview.jpg",
+        "alt": "4_The Library of Tides_Left.png",
+        "width": 1342,
+        "height": 750
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/0a74dbdf-90ae-43d4-81db-3355eefeb8d5.jpg",
+        "mediaKind": "photo",
+        "label": "4_The Library of Tides_Night.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/0a74dbdf-90ae-43d4-81db-3355eefeb8d5-preview.jpg",
+        "alt": "4_The Library of Tides_Night.jpg",
+        "width": 1342,
+        "height": 750
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/06c3ed0f-a212-40b7-a1dc-5734b881224b.jpg",
+        "mediaKind": "photo",
+        "label": "4_The Library of Tides_Photo Frame.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/06c3ed0f-a212-40b7-a1dc-5734b881224b-preview.jpg",
+        "alt": "4_The Library of Tides_Photo Frame.jpg",
+        "width": 2548,
+        "height": 1422
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/484ca556-f3d4-465d-bce2-4191f5fc06f7.png",
+        "mediaKind": "photo",
+        "label": "4_The Library of Tides_Right.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/484ca556-f3d4-465d-bce2-4191f5fc06f7-preview.jpg",
+        "alt": "4_The Library of Tides_Right.png",
+        "width": 1342,
+        "height": 750
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/c188bc9b-4bb0-4456-8513-2ad95c0f3539.jpg",
+        "mediaKind": "photo",
+        "label": "4_The Library of Tides_Simple_Day.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/c188bc9b-4bb0-4456-8513-2ad95c0f3539-preview.jpg",
+        "alt": "4_The Library of Tides_Simple_Day.jpg",
+        "width": 2752,
+        "height": 1536
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/82f0f1af-4061-4396-954f-b336ffa72fd2.png",
+        "mediaKind": "photo",
+        "label": "4_The Library of Tides_simple_Left.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/82f0f1af-4061-4396-954f-b336ffa72fd2-preview.jpg",
+        "alt": "4_The Library of Tides_simple_Left.png",
+        "width": 2752,
+        "height": 1536
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/b3d680b0-2fe0-4ce0-ab3f-08afed6fc118.jpg",
+        "mediaKind": "photo",
+        "label": "4_The Library of Tides_Top.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/b3d680b0-2fe0-4ce0-ab3f-08afed6fc118-preview.jpg",
+        "alt": "4_The Library of Tides_Top.jpg",
+        "width": 1312,
+        "height": 708
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/4ab749e9-c6bc-4671-af7c-7df2d69c2e5e.jpg",
+        "mediaKind": "photo",
+        "label": "5_The Winter Salon_Clear.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/4ab749e9-c6bc-4671-af7c-7df2d69c2e5e-preview.jpg",
+        "alt": "5_The Winter Salon_Clear.jpg",
+        "width": 3286,
+        "height": 1946
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/b1e91e96-920f-469d-b3bf-4f90f693fa6e.jpg",
+        "mediaKind": "photo",
+        "label": "1_The Winter's Call_Day.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/b1e91e96-920f-469d-b3bf-4f90f693fa6e-preview.jpg",
+        "alt": "1_The Winter's Call_Day.jpg",
+        "width": 2317,
+        "height": 1294
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/9521aa56-f996-454a-a0e8-d0858fb8e1fc.jpg",
+        "mediaKind": "photo",
+        "label": "1_The Winter's Call_Front.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/9521aa56-f996-454a-a0e8-d0858fb8e1fc-preview.jpg",
+        "alt": "1_The Winter's Call_Front.jpg",
+        "width": 2752,
+        "height": 1536
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/8813df2a-ac3d-49e4-b020-eebad0f4de3d.jpg",
+        "mediaKind": "photo",
+        "label": "1_The Winter's Call_Lightup.jpg",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/8813df2a-ac3d-49e4-b020-eebad0f4de3d-preview.jpg",
+        "alt": "1_The Winter's Call_Lightup.jpg",
+        "width": 2752,
+        "height": 1536
+      },
+      {
+        "type": "image",
         "src": "assets/imported/graphics/graphics/1iXa3HQmT5YLpRg5zEjW1-COcA5h4x8-G.jpg",
         "mediaKind": "graphic",
         "label": "Invitation Card of Peak Galleria ",
@@ -4417,11 +4694,12 @@
       "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/1-3cUKo9TawuDZ_Vyydn4cVvIVQUl_3QP-54571e99c1-v27.jpg",
       "https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5-39f9930cc1536bbabc4c.mp4",
       "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5.mp4",
-      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ef6ebfae-dde4-4a57-8a85-52031aa5674b.png"
+      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ef6ebfae-dde4-4a57-8a85-52031aa5674b.png",
+      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/58dba284-d3e4-4b64-9f06-5525b2064c92.png"
     ]
   },
-  "revision": "3d17e2ce-668f-47d9-b64b-e0d3ceec167b",
-  "updatedAt": "2026-12-31T19:45:45.356Z",
+  "revision": "c21cf18a-adbd-4952-9d90-bbdfdd64a619",
+  "updatedAt": "2026-12-31T19:53:30.546Z",
   "deletedProjects": [
     "1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr",
     "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW",
