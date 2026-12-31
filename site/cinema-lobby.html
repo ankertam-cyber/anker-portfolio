@@ -18,10 +18,11 @@ article.lit{box-shadow:0 0 0 2px #def3ff,0 0 18px #bdeaff,0 0 38px #5598daaa}
  main{display:flex;gap:clamp(20px,2vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6%;padding:28px 6% 44px;scrollbar-width:none}
  article{flex:0 0 clamp(290px,27vw,390px);scroll-snap-align:start;padding:8px}
  header{height:48px;font-size:13px}figure{margin-top:6px}
- .rail-arrow{position:fixed;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:46px;height:46px;border:1px solid #8da1b5;border-radius:50%;background:#0a121dee;color:#eef4fa;font:30px/1 Arial;cursor:pointer}
+ .rail-arrow{position:fixed;top:50%;transform:translateY(-50%);display:grid;place-items:center;width: clamp(44px,6vw,58px);height:58px;padding:0;border:0;background:radial-gradient(ellipse,#090e15cc,transparent 72%);color:#eef4fa;cursor:pointer}
+ .rail-arrow svg{width:22px;height:22px}#prev svg{transform:rotate(180deg)}
  #prev{left:1%}#next{right:1%}.rail-arrow:disabled{opacity:.32;cursor:default}
 }
-</style><main></main><button type="button" id="prev" class="rail-arrow" aria-label="Previous posters">&#8249;</button><button type="button" id="next" class="rail-arrow" aria-label="Next posters">&#8250;</button><script type="module">
+</style><main></main><button type="button" id="prev" class="rail-arrow" aria-label="Previous posters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><button type="button" id="next" class="rail-arrow" aria-label="Next posters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><script type="module">
 import {defaultPosters} from './poster-defaults.mjs';
 import {DRAFT_KEY} from './content-model.mjs';
 const gallery=document.querySelector('main');
