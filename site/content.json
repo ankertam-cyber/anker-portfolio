@@ -3532,8 +3532,8 @@
       "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5.mp4"
     ]
   },
-  "revision": "ed3be901-5b81-4975-b25f-d2a71c8d46dd",
-  "updatedAt": "2026-12-31T04:58:01.604Z",
+  "revision": "c312f389-6a65-465b-bd9b-29fbeca198c5",
+  "updatedAt": "2026-12-31T19:33:57.585Z",
   "deletedProjects": [
     "1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr",
     "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW"
@@ -3542,7 +3542,12 @@
     {
       "target": "1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td",
       "before": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/df3c9bb9-6753-4d3e-9d00-15942cca2585.jpg",
-      "after": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/08d0f117-4f1c-4741-b020-43ec34e5cde6.jpg"
+      "after": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/08d0f117-4f1c-4741-b020-43ec34e5cde6.jpg",
+      "beforeFrame": {
+        "zoom": 1.23,
+        "x": 45,
+        "y": 73
+      }
     },
     {
       "target": "1izI9spxl5fjwdvyw8g6iowBpPPAE5p0j",
