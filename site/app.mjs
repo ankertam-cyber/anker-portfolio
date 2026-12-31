@@ -214,15 +214,17 @@ function addFilmSeats(entries){
   const opening=bam&&projectMedia(bam).find(m=>m.type==='video'&&m.label==='Opening film');
   const films=[];
   if(opening)films.push({...bam,id:'cinema04-bam-opening',sourceProject:bam.id,cinema:'c4',title:'BAM Festival — Opening film',videos:[opening]});
-  let oddWorld;
+  const channels=new Map();
   for(const p of entries.filter(p=>p.cinema==='c4')){
-    if(p.id.startsWith('owner-film-')&&p.youtubeId){
-      if(!oddWorld){
-        oddWorld={...p,title:'ODD LITTLE WORLD',images:['https://i.ytimg.com/vi/'+p.youtubeId+'/hqdefault.jpg'],channelFilms:[]};
-        films.push(oddWorld)
+    const channelName=p.id.startsWith('owner-hush-')?'hushandwonder':p.id.startsWith('owner-film-')?'ODD LITTLE WORLD':null;
+    if(channelName&&p.youtubeId){
+      let channel=channels.get(channelName);
+      if(!channel){
+        channel={...p,title:channelName,images:['https://i.ytimg.com/vi/'+p.youtubeId+'/hqdefault.jpg'],channelFilms:[]};
+        channels.set(channelName,channel);films.push(channel)
       }
-      oddWorld.channelFilms.push(p);
-      if(p.id!==oddWorld.id)state.redirects[p.id]=oddWorld.id;
+      channel.channelFilms.push(p);
+      if(p.id!==channel.id)state.redirects[p.id]=channel.id;
       continue
     }
     if(p.youtubeId){films.push({...p,images:p.images.length?p.images:['https://i.ytimg.com/vi/'+p.youtubeId+'/hqdefault.jpg']});continue}
