@@ -2934,7 +2934,8 @@
         }
       ],
       "title": "K11 Musea 2026 11 Christmas",
-      "year": "2026"
+      "year": "2026",
+      "cinema": "c2"
     }
   },
   "additions": [
@@ -4698,8 +4699,8 @@
       "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/58dba284-d3e4-4b64-9f06-5525b2064c92.png"
     ]
   },
-  "revision": "c21cf18a-adbd-4952-9d90-bbdfdd64a619",
-  "updatedAt": "2026-12-31T19:53:30.546Z",
+  "revision": "8e1d0fd3-0def-4e2f-aa79-15042a2bb724",
+  "updatedAt": "2026-12-31T19:55:55.082Z",
   "deletedProjects": [
     "1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr",
     "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW",
