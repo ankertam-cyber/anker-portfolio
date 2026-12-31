@@ -1,3 +1,4 @@
+import {filmChannels,filmChannel} from './film-channels.mjs';
 import {frameComparison} from './compare-frame.mjs';
 import {defaultComparisons} from './comparison-defaults.mjs';
 import {defaultPosters} from './poster-defaults.mjs';
@@ -214,6 +215,7 @@ function renderEditor(){
  editor.append(node('p','small','第一張圖片會釘喺展示櫃。其餘相片會加入介紹頁，可以用素材排序調整。'));
  }
  if(p.cinema==='c4'){
+   field(editor,'播放位置',filmChannel(p),value=>mutate(()=>patchProject(p.id,'filmChannel',value)),{options:[['','獨立座位'],...filmChannels],help:'同一頻道嘅影片會放喺同一張座位。要移除其中一條，可喺作品列表刪除該影片，再發佈。'});
    const link=field(editor,'YouTube 影片連結',p.youtubeId?'https://youtu.be/'+p.youtubeId:'',()=>{},{type:'url',help:'貼上後按套用。留空並套用，即會播放作品內第一條上載影片。第一張相會用作自訂封面。'});
    editor.append(button('套用影片連結',()=>{
      let id='';
@@ -384,6 +386,7 @@ function showNewProject(){
 function duplicate(p){
  const id='owner-'+crypto.randomUUID(),copy={id,title:p.title+' — Copy',year:p.year||'',category:p.category||'',location:p.location||'',cinema:p.cinema||'c1',description:p.description||'',hidden:true,media:mediaForEditor(p),story:normalizeStory(projectStoryFor(p.id,p))};
  const candidate=clone(draft);
+ if(p.cinema==='c4'){copy.filmChannel=filmChannel(p);if(p.youtubeId)copy.youtubeId=p.youtubeId}
  candidate.additions.push(copy);
  try{validateEditorDraft(candidate,entries);}catch(error){notice(error.message,true);return;}
  mutate(()=>{draft=candidate;selected=id;},{render:false,list:false});

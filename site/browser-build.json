@@ -1,8 +1,9 @@
 {
-  "entry": "browser-app.b42992d0a830.js",
-  "sha256": "b42992d0a8305928f6c3c1da65b40a49781ad3189208fb63b48c59b162957609",
+  "entry": "browser-app.b5138dd94f04.js",
+  "sha256": "b5138dd94f04d3531e3824f87ec14667c7fd0f7d3f542b1786975c88cfb93b4d",
   "modules": [
     "app.mjs",
+    "film-channels.mjs",
     "compare-frame.mjs",
     "auditorium.mjs",
     "drive-video.mjs",

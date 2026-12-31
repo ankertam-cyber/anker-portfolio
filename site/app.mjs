@@ -1,3 +1,4 @@
+import {filmChannels,filmChannel} from './film-channels.mjs';
 import {frameComparison} from './compare-frame.mjs';
 import {mountAuditorium} from './auditorium.mjs';
 import {isDriveVideo} from './drive-video.mjs';
@@ -216,12 +217,12 @@ function addFilmSeats(entries){
   if(opening)films.push({...bam,id:'cinema04-bam-opening',sourceProject:bam.id,cinema:'c4',title:'BAM Festival — Opening film',videos:[opening]});
   const channels=new Map();
   for(const p of entries.filter(p=>p.cinema==='c4')){
-    const channelName=p.id.startsWith('owner-hush-')?'hushandwonder':p.id.startsWith('owner-film-')?'ODD LITTLE WORLD':null;
-    if(channelName&&p.youtubeId){
+    const channelName=filmChannels.find(([key])=>key===filmChannel(p))?.[1];
+    if(channelName&&(p.youtubeId||projectMedia(p).some(item=>item.type==='video'))){
       let channel=channels.get(channelName);
       if(!channel){
-        channel={...p,title:channelName,images:['https://i.ytimg.com/vi/'+p.youtubeId+'/hqdefault.jpg'],channelFilms:[]};
-        channels.set(channelName,channel);films.push(channel)
+        channel={...p,title:channelName,images:p.images.length?p.images:p.youtubeId?['https://i.ytimg.com/vi/'+p.youtubeId+'/hqdefault.jpg']:[],channelFilms:[]};
+        channels.set(channelName,channel)
       }
       channel.channelFilms.push(p);
       if(p.id!==channel.id)state.redirects[p.id]=channel.id;
@@ -231,6 +232,8 @@ function addFilmSeats(entries){
     const videos=projectMedia(p).filter(m=>m.type==='video');
     videos.forEach((video,i)=>films.push({...p,id:i?p.id+'-film-'+(i+1):p.id,title:videos.length>1?p.title+' — '+(video.label||String(i+1)):p.title,videos:[video]}));
   }
+  const grouped=filmChannels.map(([,name])=>channels.get(name)).filter(Boolean);
+  films.splice(opening?1:0,0,...grouped);
   return [...entries.filter(p=>p.cinema!=='c4'),...films]
 }
 function showSelection(){

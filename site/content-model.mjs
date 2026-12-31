@@ -1,3 +1,4 @@
+import {filmChannels} from './film-channels.mjs';
 import {projectMedia} from './project-media.mjs';
 import {isDriveVideo} from './drive-video.mjs';
 
@@ -8,7 +9,7 @@ export const clone=value=>JSON.parse(JSON.stringify(value));
 export function canonical(value){if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';return JSON.stringify(value);}
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const badKeys=new Set(['__proto__','prototype','constructor']);
-const patchKeys=new Set(['title','year','category','location','cinema','description','hidden','media','story','youtubeId','originalType','storeUrl']);
+const patchKeys=new Set(['title','year','category','location','cinema','description','hidden','media','story','youtubeId','filmChannel','originalType','storeUrl']);
 const storyKeys=new Set(['eyebrow','intro','challenge','approach','role','outcome','highlights','stage','spotlight']);
 export function normalizeStory(story){return story===null?null:Object.fromEntries(Object.entries(story||{}).filter(([k])=>storyKeys.has(k)));}
 export const hasEmoji=text=>/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u20E3]/u.test(text.replaceAll('©',''));
@@ -56,6 +57,7 @@ function validatePatch(patch){
  if(own(patch,'cinema')&&!['c1','c2','c3','c4'].includes(patch.cinema))throw Error('請選擇影院');
  if(own(patch,'originalType')&&!['app','tool'].includes(patch.originalType))throw Error('請選擇 App 或工具');
  if(own(patch,'storeUrl')&&patch.storeUrl&&!/^https:\/\/apps\.apple\.com\/[^\s]+\/id\d+([?#].*)?$/.test(patch.storeUrl))throw Error('請輸入 Apple App Store 作品網址');
+ if(own(patch,'filmChannel')&&patch.filmChannel!==''&&!filmChannels.some(([key])=>key===patch.filmChannel))throw Error('請選擇有效影片頻道');
  if(own(patch,'youtubeId')&&(typeof patch.youtubeId!=='string'||(patch.youtubeId&&!/^[a-zA-Z0-9_-]{11}$/.test(patch.youtubeId))))throw Error('YouTube 影片編號不正確');
  if(own(patch,'hidden')&&typeof patch.hidden!=='boolean')throw Error('作品顯示狀態不正確');
  if(own(patch,'media'))validateMedia(patch.media);
