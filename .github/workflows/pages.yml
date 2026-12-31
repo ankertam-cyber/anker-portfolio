@@ -23,15 +23,23 @@ jobs:
           path: .media-cache/web-v1
           key: ${{ runner.os }}-portfolio-web-v1-${{ hashFiles('media-sources.json', 'scripts/web-video.mjs') }}${{ steps.media-cache.outputs.suffix }}
           restore-keys: ${{ runner.os }}-portfolio-web-v1-${{ hashFiles('media-sources.json', 'scripts/web-video.mjs') }}
-      - name: Ensure the video encoder is available
+      - name: Restore portable FFmpeg
+        id: encoder-cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/portfolio-encoder
+          key: portfolio-encoder-${{ runner.os }}-${{ runner.arch }}-imageio-0.6.0-v1
+      - name: Prepare FFmpeg on cache miss
+        if: steps.encoder-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 3
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y ffmpeg
-          fi
+          python3 -m pip install --only-binary=:all: --no-deps --retries 1 --timeout 20 --target "$RUNNER_TEMP/encoder-wheel" imageio-ffmpeg==0.6.0
+          encoder=$(PYTHONPATH="$RUNNER_TEMP/encoder-wheel" python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          install -Dm755 "$encoder" "$RUNNER_TEMP/portfolio-encoder/ffmpeg"
       - name: Build and verify the portfolio
         run: node scripts/build-public.mjs
         env:
+          FFMPEG_PATH: ${{ runner.temp }}/portfolio-encoder/ffmpeg
           GH_TOKEN: ${{ github.token }}
       - uses: actions/cache/save@v6
         if: steps.restore-media.outputs.cache-hit != 'true'
