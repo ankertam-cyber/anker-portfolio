@@ -2,7 +2,7 @@ export function mountAuditorium(getMotion){
  const root=document.createElement('dialog');
  root.className='screening-room';
  root.setAttribute('aria-labelledby','screening-title');
- root.innerHTML='<div class="screening-stage"><canvas width="960" height="540"></canvas><video playsinline preload="none" hidden></video></div><button type="button" class="screening-back" aria-label="Back to seats">←</button><footer><div class="seat-switch"><button type="button" aria-label="Previous seat">←</button><small aria-live="polite"></small><button type="button" aria-label="Next seat">→</button></div><h2><button id="screening-title" type="button"></button></h2><div class="screening-actions"><button type="button" class="screening-film" hidden>Watch film</button><button type="button" class="screening-gallery" hidden>View photos</button><button type="button" class="screening-details">Project details</button></div></footer>';
+ root.innerHTML='<div class="screening-stage"><canvas width="960" height="540"></canvas><video playsinline preload="none" hidden></video></div><button type="button" class="screening-back" aria-label="Back to seats">←</button><footer><div class="seat-switch"><button type="button" aria-label="Previous seat">←</button><small aria-live="polite"></small><select class="film-picker" aria-label="Choose film" hidden></select><button type="button" aria-label="Next seat">→</button></div><h2><button id="screening-title" type="button"></button></h2><div class="screening-actions"><button type="button" class="screening-film" hidden>Watch film</button><button type="button" class="screening-gallery" hidden>View photos</button><button type="button" class="screening-details">Project details</button></div></footer>';
  document.body.append(root);
 const c=root.querySelector('canvas'),ctx=c.getContext('2d'),stage=document.createElement('canvas');stage.width=1008;stage.height=567;
 const scene=stage.getContext('2d'),base=new Image(),chair=new Image(),video=root.querySelector('video');
@@ -79,7 +79,14 @@ function transition(n){
    prev.onclick=()=>item.onMove(item.previous);next.onclick=()=>item.onMove(item.next);
    current=item;trigger=seatButton;const id=++revision;
    poster?.remove();poster=new Image();poster.className='seated-poster';poster.hidden=true;poster.alt=item.title;c.before(poster);composed=false;video.hidden=true;ctx.clearRect(0,0,960,540);
-   root.querySelector('small').textContent='Seat '+seatButton.dataset.seat;
+   const seatLabel=root.querySelector('small'),picker=root.querySelector('.film-picker');
+   seatLabel.textContent='Seat '+seatButton.dataset.seat;
+   seatLabel.hidden=Boolean(item.filmList);picker.hidden=!item.filmList;
+   picker.replaceChildren();
+   if(item.filmList){
+     item.filmList.forEach((film,i)=>picker.add(new Option((i+1)+' / '+item.filmList.length+' · '+film.title,film.id)));
+     picker.value=item.projectId;picker.onchange=()=>item.onMove(picker.value)
+   }
    root.querySelector('#screening-title').textContent=item.title;root.querySelector('#screening-title').setAttribute('aria-label','View project: '+item.title);root.querySelector('#screening-title').onclick=()=>{root.close();item.onProject()};
    const details=root.querySelector('.screening-details');
    details.onclick=()=>{root.close();item.onProject()};
