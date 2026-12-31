@@ -21,7 +21,9 @@ dialog.screening-room[open]{position:fixed;inset:0;box-sizing:border-box;margin:
 .channel-film{width:min(96vw,1100px);padding:12px;background:#080d15;color:white;border:0}.channel-film::backdrop{background:#020408ef}.channel-film button{display:block;margin-left:auto;min-height:44px}.channel-film iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 
 .screening-stage :is(.seated-poster,video,.screening-embed){box-shadow:0 0 2px #cee3f480,0 0 9px 2px #91b8dc40}
-.screening-gallery{min-height:44px;margin:0 6px;padding:8px 17px;background:#101923;color:#e0ebf5;border:1px solid #63778b;border-radius:24px;font:inherit;cursor:pointer}
+.screening-actions{display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap}
+.screening-actions button{min-height:44px;margin:0;padding:0 6px;border:0;border-radius:0;background:transparent;color:#c9d5e3;font:500 13px/1.4 var(--sans);cursor:pointer}
+.screening-actions button:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px;color:white}
 
 @media (hover:hover) and (pointer:fine){
  :is(.icon-button,.lightbox-arrow,.screening-back,.screening-gallery,.screening-film,.text-button,.outline-button):enabled:hover{
@@ -30,9 +32,9 @@ dialog.screening-room[open]{position:fixed;inset:0;box-sizing:border-box;margin:
  :is(.icon-button,.lightbox-arrow,.text-button,.outline-button):enabled:hover svg{
   filter:drop-shadow(0 0 4px #a5d9ff);
  }
- :is(.screening-back,.screening-gallery,.lightbox-arrow):enabled:hover{box-shadow:0 0 12px #a5d9ff52}
+ :is(.screening-back,.lightbox-arrow):enabled:hover{box-shadow:0 0 12px #a5d9ff52}
  #work .seat:enabled:hover .seat-visual{filter:brightness(1.22) drop-shadow(0 0 5px #92c6f2)}
 }
-.screening-room .screening-details{min-height:44px;padding:8px 12px;border:0;background:transparent;color:#c9d5e3;font:500 12px var(--sans);cursor:pointer}
+
 .screening-details:is(:hover,:focus-visible){text-shadow:0 0 8px #a5d9ff}
 .lightbox-surface{grid-template-columns:minmax(0,1fr)}

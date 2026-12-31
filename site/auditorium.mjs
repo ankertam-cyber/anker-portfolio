@@ -2,7 +2,7 @@ export function mountAuditorium(getMotion){
  const root=document.createElement('dialog');
  root.className='screening-room';
  root.setAttribute('aria-labelledby','screening-title');
- root.innerHTML='<div class="screening-stage"><canvas width="960" height="540"></canvas><video playsinline preload="none" hidden></video></div><button type="button" class="screening-back" aria-label="Back to seats">←</button><footer><small></small><h2><button id="screening-title" type="button"></button></h2><button type="button" class="screening-film" hidden>Watch film</button><button type="button" class="screening-gallery" hidden>View photos</button><button type="button" class="screening-details">Project details</button></footer>';
+ root.innerHTML='<div class="screening-stage"><canvas width="960" height="540"></canvas><video playsinline preload="none" hidden></video></div><button type="button" class="screening-back" aria-label="Back to seats">←</button><footer><small></small><h2><button id="screening-title" type="button"></button></h2><div class="screening-actions"><button type="button" class="screening-film" hidden>Watch film</button><button type="button" class="screening-gallery" hidden>View photos</button><button type="button" class="screening-details">Project details</button></div></footer>';
  document.body.append(root);
 const c=root.querySelector('canvas'),ctx=c.getContext('2d'),stage=document.createElement('canvas');stage.width=1008;stage.height=567;
 const scene=stage.getContext('2d'),base=new Image(),chair=new Image(),video=root.querySelector('video');

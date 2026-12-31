@@ -1,6 +1,6 @@
 {
-  "entry": "browser-app.71e16f72fb4c.js",
-  "sha256": "71e16f72fb4cae0c18e186aa38c1e4562323e2de5518d01cacc2334a983b6548",
+  "entry": "browser-app.28d05aeef913.js",
+  "sha256": "28d05aeef9133a7cca80e18cef0d21451e812f13c426705cc3b16c63a26e692d",
   "modules": [
     "app.mjs",
     "compare-frame.mjs",
