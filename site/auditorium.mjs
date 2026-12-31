@@ -2,7 +2,7 @@ export function mountAuditorium(getMotion){
  const root=document.createElement('dialog');
  root.className='screening-room';
  root.setAttribute('aria-labelledby','screening-title');
- root.innerHTML='<div class="screening-stage"><canvas width="960" height="540"></canvas><video playsinline preload="none" hidden></video></div><button type="button" class="screening-back" aria-label="Back to seats">←</button><footer><small></small><h2><button id="screening-title" type="button"></button></h2><div class="screening-actions"><button type="button" class="screening-film" hidden>Watch film</button><button type="button" class="screening-gallery" hidden>View photos</button><button type="button" class="screening-details">Project details</button></div></footer>';
+ root.innerHTML='<div class="screening-stage"><canvas width="960" height="540"></canvas><video playsinline preload="none" hidden></video></div><button type="button" class="screening-back" aria-label="Back to seats">←</button><footer><div class="seat-switch"><button type="button" aria-label="Previous seat">←</button><small aria-live="polite"></small><button type="button" aria-label="Next seat">→</button></div><h2><button id="screening-title" type="button"></button></h2><div class="screening-actions"><button type="button" class="screening-film" hidden>Watch film</button><button type="button" class="screening-gallery" hidden>View photos</button><button type="button" class="screening-details">Project details</button></div></footer>';
  document.body.append(root);
 const c=root.querySelector('canvas'),ctx=c.getContext('2d'),stage=document.createElement('canvas');stage.width=1008;stage.height=567;
 const scene=stage.getContext('2d'),base=new Image(),chair=new Image(),video=root.querySelector('video');
@@ -72,6 +72,11 @@ function transition(n){
  base.onload=()=>{if(root.open)transition(current.index)};
  chair.onload=()=>{if(root.open)draw()};
  return function open(item,seatButton){
+   const switching=root.open;
+   if(switching){embedded?.remove();embedded=null;video.pause();video.removeAttribute('src');video.load()}
+   const [prev,next]=root.querySelectorAll('.seat-switch button');
+   prev.disabled=!item.previous;next.disabled=!item.next;
+   prev.onclick=()=>item.onMove(item.previous);next.onclick=()=>item.onMove(item.next);
    current=item;trigger=seatButton;const id=++revision;
    poster?.remove();poster=new Image();poster.className='seated-poster';poster.hidden=true;poster.alt=item.title;c.before(poster);composed=false;video.hidden=true;ctx.clearRect(0,0,960,540);
    root.querySelector('small').textContent='Seat '+seatButton.dataset.seat;
@@ -83,7 +88,7 @@ function transition(n){
    gallery.textContent=item.photoCount===1?'View photo':'View photos ('+item.photoCount+')';
    gallery.onclick=()=>{video.pause();if(embedded)embedded.src='about:blank';if(embedded)root.close();item.onGallery(()=>{if(root.open)root.close();item.onProject()})};
    watch.hidden=!item.film||Boolean(item.youtubeId);watch.textContent='Watch film';
-   root.showModal();document.body.classList.add('cinema-in-seat');
+   if(!switching)root.showModal();document.body.classList.add('cinema-in-seat');
    if(!base.src){base.src='auditorium-stage.jpg';chair.src='velvet-back.png'}
    transition(item.index);
    const image=poster,sources=item.photos.values();
@@ -96,6 +101,6 @@ function transition(n){
      embedded.src='https://www.youtube-nocookie.com/embed/'+item.youtubeId+'?playsinline=1&autoplay=1&mute=1';
      video.after(embedded);draw()
    }else if(item.film){video.muted=true;video.controls=true;video.src=item.film;video.play().catch(()=>{if(id===revision)watch.textContent='Watch film'})}
-   back.focus({preventScroll:true});
+   if(!switching)back.focus({preventScroll:true});
  };
 }

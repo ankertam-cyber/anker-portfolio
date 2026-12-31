@@ -118,10 +118,15 @@ seatJourney=mountSeatJourney($('seat-journey'),getMotion,{
 });
 const programmeSeat=project=>{const location=projectLocation(state.entries,project.id);return `CINEMA ${CINEMAS.find(c=>c.id===location.cinema).number} / PAGE ${location.page+1} / SEAT ${location.seat}`;};
 seatPrompt=mountSeatPrompt($('seat-prompt'),{onConfirm:({id,trigger})=>{selectProject(id,{issue:true});seatJourney.open(selected(),{seat:$('selected-seat').textContent,trigger,programme:cinemaEntries(state.entries,state.cinema),seatLabelFor:programmeSeat});}});
-$('cinema-map').addEventListener('click',event=>{const btn=event.target.closest('.seat[data-project]');if(!btn)return;selectProject(btn.dataset.project);const p=selected(),media=projectMedia(p),film=media.find(m=>m.type==='video'),still=media.find(m=>m.type==='image');
+$('cinema-map').addEventListener('click',event=>{const btn=event.target.closest('.seat[data-project]');if(btn)enterSeat(btn.dataset.project)});
+function enterSeat(id){
+ selectProject(id);
+ const btn=document.querySelector('.seat[aria-pressed=true][data-project]');
+ const p=selected(),programme=cinemaEntries(state.entries,state.cinema),position=programme.findIndex(entry=>entry.id===id),media=projectMedia(p),film=media.find(m=>m.type==='video'),still=media.find(m=>m.type==='image');
  const photos=[...new Set([media[0]?.poster,still?.src,still?.thumbnail,...media.filter(m=>m.type==='image').map(m=>m.src)].filter(Boolean))];
  const gallery=media.filter(item=>item.type==='image');
- openAuditorium({photoCount:gallery.length,onGallery:onProject=>viewer.open({media:gallery,index:0,title:p.title,onProject},{fullscreen:true}),title:p.title,youtubeId:p.cinema==='c4'?p.youtubeId:null,onProject:()=>openProject(p.sourceProject||p.id),index:Number(btn.dataset.index),photos,film:film?videoPlaybackSource(film.src):''},btn);});
+ openAuditorium({previous:programme[position-1]?.id,next:programme[position+1]?.id,onMove:enterSeat,photoCount:gallery.length,onGallery:onProject=>viewer.open({media:gallery,index:0,title:p.title,onProject},{fullscreen:true}),title:p.title,youtubeId:p.cinema==='c4'?p.youtubeId:null,onProject:()=>openProject(p.sourceProject||p.id),index:Number(btn.dataset.index),photos,film:film?videoPlaybackSource(film.src):''},btn);
+}
 $('cinema-map').addEventListener('keydown',event=>{
   const btn=event.target.closest('.seat[data-project]');if(!btn)return;
   const index=Number(btn.dataset.index),coords=seatCoordinates(index);let next=index;

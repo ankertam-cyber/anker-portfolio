@@ -38,3 +38,4 @@ dialog.screening-room[open]{position:fixed;inset:0;box-sizing:border-box;margin:
 
 .screening-details:is(:hover,:focus-visible){text-shadow:0 0 8px #a5d9ff}
 .lightbox-surface{grid-template-columns:minmax(0,1fr)}
+.seat-switch{display:flex;align-items:center;justify-content:center;gap:12px}.seat-switch button{width:44px;height:44px;border:0;border-radius:50%;background:#101720;color:#dbe8f3;font-size:19px;cursor:pointer;text-shadow:0 0 6px #a5d9ff66}.seat-switch button:disabled{opacity:.32;cursor:default}.seat-switch button:enabled:hover{color:white;text-shadow:0 0 6px #a5d9ff}
