@@ -22,6 +22,7 @@ export function seatRevealProgress(top,viewport,motion=true){
 export function mountOpeningTransition(opening,work,getMotion){
   const stage=opening.querySelector('.opening-stage'),hero=opening.querySelector('.hero-content');
   const reveal=opening.querySelector('.opening-reveal'),title=work.querySelector('.cinema-title');
+  const arrivalGroup=work.querySelector('.lineup-arrival');
   const posters=work.querySelector('.lobby-frame');
   const screen=work.querySelector('.screen-shell'),projection=work.querySelector('.screen-arrival-light');
   const panels=[...opening.querySelectorAll('.hero-curtain')],footnote=opening.querySelector('.opening-footnote');
@@ -47,7 +48,7 @@ export function mountOpeningTransition(opening,work,getMotion){
     const arrival=motion?ease(innerHeight*.98,innerHeight*.62,titleTop):1;
     titleOffset=72*(1-arrival);
     if(posters)posters.style.translate=`0 ${Math.round(32*(1-arrival))}px`;
-    title.style.opacity=String(arrival);title.style.transform=`translate3d(0,${titleOffset}px,0)`;
+    arrivalGroup.style.opacity=String(arrival);arrivalGroup.style.transform=`translate3d(0,${titleOffset}px,0)`;
     screen.style.opacity=String(frame.screen);screen.style.transform=`translate3d(0,${frame.screenLift}px,0) scale(${frame.screenScale})`;
     if(projection)projection.style.opacity=String(frame.projection);
     rows.forEach((row,index)=>{const lift=24*(1-rowFrames[index]);rowLifts.set(row,lift);row.style.opacity=String(rowFrames[index]);row.style.transform=`translate3d(0,${lift}px,0)`;});
