@@ -33,7 +33,7 @@ let removalResolve=null;
 let confirmResolve=null;
 let connectResolve=null;
 function requireGitHub(){if(publisher.connected())return Promise.resolve(true);$('connect-error').hidden=true;$('connect-dialog').showModal();return new Promise(resolve=>connectResolve=resolve);}
-function ask(copy,accept="確認",cancel="返回"){$('confirm-accept').textContent=accept;$('confirm-cancel').textContent=cancel;$('confirm-copy').textContent=copy;$('confirm-dialog').showModal();return new Promise(resolve=>confirmResolve=resolve);}
+function ask(copy,accept="確認",cancel="返回",title="確認草稿操作"){$('confirm-title').textContent=title;$('confirm-accept').textContent=accept;$('confirm-cancel').textContent=cancel;$('confirm-copy').textContent=copy;$('confirm-dialog').showModal();return new Promise(resolve=>confirmResolve=resolve);}
 function answer(value){$('confirm-dialog').close();const resolve=confirmResolve;confirmResolve=null;resolve?.(value);}
 $('confirm-cancel').addEventListener('click',()=>answer(false));$('confirm-accept').addEventListener('click',()=>answer(true));$('confirm-dialog').addEventListener('cancel',event=>{event.preventDefault();answer(false);});
 function mobileFeedback(copy,error=false){const status=$('mobile-status');if(status.textContent!==copy)status.textContent=copy;status.classList.toggle('error',error);}
@@ -462,7 +462,16 @@ $('review-dialog').addEventListener('cancel',event=>{if(busy)event.preventDefaul
 async function publish(){
  if(busy||!$('review-dialog').open)return;
  try{assertDraft();const snapshot=clone(draft);snapshot.revision=crypto.randomUUID();snapshot.updatedAt=new Date().toISOString();busy=true;updateToolbar();$('publish-confirm').disabled=true;$('publish-error').hidden=true;
-  const sources=pendingDeletionSources(published,snapshot);const pending={...await publisher.publish(snapshot,published,{entries,uploads:ownerUploads.referenced(snapshot),onProgress:progress=>{uploadProgress('正在上載 '+progress.completed+' / '+progress.total+' 個素材檔案 · '+progress.name);$('draft-status').textContent='正在上載素材 '+progress.completed+' / '+progress.total+'…';}}),sources,kind:sources.length?'purge':'publish'};published=clone(snapshot);draft=clone(snapshot);undo=[];redo=[];save();try{localStorage.setItem(PENDING_KEY,JSON.stringify(pending));}catch{}$('review-dialog').close();renderList();notice('已提交 GitHub，正式網站正等待部署。你可以繼續編輯下一份草稿。');void monitorDeployment(pending);
+  const sources=pendingDeletionSources(published,snapshot);
+  const removed=(snapshot.deletedProjects||[]).filter(id=>!published.deletedProjects?.includes(id));
+  if(sources.length||removed.length){
+   const impact=[];
+   if(removed.length)impact.push('由正式網站移除 '+removed.length+' 個作品');
+   if(sources.length)impact.push('永久刪除 '+sources.length+' 個素材原檔，發佈後無法喺後台復原');
+   if(!await ask('今次發佈會'+impact.join('，並')+'。取消會保留草稿。','確認刪除並發佈','取消','刪除警告'))return;
+   assertDraft();
+  }
+  const pending={...await publisher.publish(snapshot,published,{entries,uploads:ownerUploads.referenced(snapshot),onProgress:progress=>{uploadProgress('正在上載 '+progress.completed+' / '+progress.total+' 個素材檔案 · '+progress.name);$('draft-status').textContent='正在上載素材 '+progress.completed+' / '+progress.total+'…';}}),sources,kind:sources.length?'purge':'publish'};published=clone(snapshot);draft=clone(snapshot);undo=[];redo=[];save();try{localStorage.setItem(PENDING_KEY,JSON.stringify(pending));}catch{}$('review-dialog').close();renderList();notice('已提交 GitHub，正式網站正等待部署。你可以繼續編輯下一份草稿。');void monitorDeployment(pending);
  }catch(error){$('publish-error').textContent=error.message;$('publish-error').hidden=false;notice(error.message,true);}finally{
   busy=false;
   $('upload-status').hidden=true;
