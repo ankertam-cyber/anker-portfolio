@@ -2799,7 +2799,8 @@
           "width": 2304,
           "height": 1296
         }
-      ]
+      ],
+      "category": "Concept / Design"
     },
     "owner-ae4919ce-d5f0-401e-9229-f731434dae71": {
       "media": [
@@ -2936,7 +2937,8 @@
       ],
       "title": "K11 Musea 2026 11 Christmas",
       "year": "2026",
-      "cinema": "c2"
+      "cinema": "c2",
+      "category": "Concept / Design"
     }
   },
   "additions": [
@@ -4700,8 +4702,8 @@
       "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-ae4919ce-d5f0-401e-9229-f731434dae71/58dba284-d3e4-4b64-9f06-5525b2064c92.png"
     ]
   },
-  "revision": "fb544230-0ce8-4f86-bf03-8da5c9670a30",
-  "updatedAt": "2026-12-31T19:57:38.342Z",
+  "revision": "bfd51e7f-5d04-44f6-ad5a-383644a59403",
+  "updatedAt": "2026-12-31T20:02:24.432Z",
   "deletedProjects": [
     "1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr",
     "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW",
