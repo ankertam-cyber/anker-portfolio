@@ -122,7 +122,9 @@ function renderList(){
   }
   const toggle=button(p.hidden?'顯示':'隱藏',()=>toggleProject(p.id),'visibility-toggle');
   toggle.setAttribute('aria-label',(p.hidden?'重新顯示作品 ':'隱藏作品 ')+p.title);
-  moves.append(toggle);row.append(select,moves);
+  const remove=button('刪除',()=>deleteProject(p.id),'danger');
+  remove.setAttribute('aria-label','刪除作品 '+p.title);
+  moves.append(toggle,remove);row.append(select,moves);
   if(allowDrag){
    row.addEventListener('dragstart',event=>{dragProject=p.id;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',p.id);});
    row.addEventListener('dragover',event=>{event.preventDefault();row.classList.add('drag-over');});
@@ -151,6 +153,25 @@ function moveProject(id,target){
  if(from<0||to<0||Math.abs(from-to)!==1)return;
  [ids[from],ids[to]]=[ids[to],ids[from]];
  saveScopedOrder(visible,ids);
+}
+async function deleteProject(id){
+ const p=projectById(id);
+ if(!p||busy||stale)return;
+ if(!p.hidden&&currentEntries().filter(item=>!item.hidden).length===1){notice('至少需要保留一個顯示中嘅作品。',true);return;}
+ if(!await ask('刪除作品「'+p.title+'」？連到呢個作品嘅海報同對照會一併移除。素材原檔會保留，發佈後先影響正式網站。'))return;
+ mutate(()=>{
+  const posters=draft.posters??defaultPosters;
+  const comparisons=draft.comparisons??defaultComparisons(currentEntries(),mediaForEditor);
+  if(posters.some(row=>row.target===id))draft.posters=posters.filter(row=>row.target!==id);
+  if(comparisons.some(row=>row.target===id))draft.comparisons=comparisons.filter(row=>row.target!==id);
+  rememberLibrary(draft,mediaForEditor(p));
+  draft.order=draft.order.filter(value=>value!==id);
+  delete draft.overrides[id];
+  if(draft.additions.some(item=>item.id===id))draft.additions=draft.additions.filter(item=>item.id!==id);
+  else (draft.deletedProjects??=[]).push(id);
+  if(selected===id)selected=currentEntries()[0]?.id||'';
+ });
+ if(storageOK)notice('已從草稿刪除「'+p.title+'」。可以撤銷。');
 }
 function toggleProject(id){
  const p=projectById(id);
