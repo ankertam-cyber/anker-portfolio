@@ -60,7 +60,6 @@
     "p22",
     "p24",
     "p25",
-    "graphics",
     "wix-35f86cde-dd04-4071-9dea-a3d755da871e",
     "1VvuqxdUW2jjzA5e_ndIebagvWs795-I2",
     "website",
@@ -73,7 +72,8 @@
     "owner-original-titlebar",
     "owner-original-receipts",
     "owner-original-quotes",
-    "owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9"
+    "owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9",
+    "owner-93718646-fd5b-4d77-be68-40865b3ece55"
   ],
   "overrides": {
     "1HzrCC4WXfdJPcGMIH98CTaufv4oauGLG": {
@@ -2614,6 +2614,190 @@
         }
       ],
       "title": "agnès b. & Sport B – In-house Website Design"
+    },
+    "owner-93718646-fd5b-4d77-be68-40865b3ece55": {
+      "media": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ee301f17-fbd1-41f1-9b35-847716551134.png",
+          "mediaKind": "photo",
+          "label": "1_Day_Logo Option.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ee301f17-fbd1-41f1-9b35-847716551134-preview.jpg",
+          "alt": "1_Day_Logo Option.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/fb93c1eb-0c48-471a-aaa9-d21d7aa03ddc.png",
+          "mediaKind": "photo",
+          "label": "2_Day.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/fb93c1eb-0c48-471a-aaa9-d21d7aa03ddc-preview.jpg",
+          "alt": "2_Day.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ad9f6afe-81a6-4c23-86fb-2b85dfc3d87d.png",
+          "mediaKind": "photo",
+          "label": "3.1_Day.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ad9f6afe-81a6-4c23-86fb-2b85dfc3d87d-preview.jpg",
+          "alt": "3.1_Day.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/cf9a7dfd-7932-43f5-8ecc-d4924b340333.png",
+          "mediaKind": "photo",
+          "label": "5_Day.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/cf9a7dfd-7932-43f5-8ecc-d4924b340333-preview.jpg",
+          "alt": "5_Day.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/9da06404-71e5-494f-8372-a7232d35d3f5.png",
+          "mediaKind": "photo",
+          "label": "3.2_Day.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/9da06404-71e5-494f-8372-a7232d35d3f5-preview.jpg",
+          "alt": "3.2_Day.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1f181d93-bc50-4fb0-8630-6a6363bde478.png",
+          "mediaKind": "photo",
+          "label": "3.5_Night.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1f181d93-bc50-4fb0-8630-6a6363bde478-preview.jpg",
+          "alt": "3.5_Night.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1ef06530-86b1-4f55-9e04-c34d6d62db14.png",
+          "mediaKind": "photo",
+          "label": "7.2_Night.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1ef06530-86b1-4f55-9e04-c34d6d62db14-preview.jpg",
+          "alt": "7.2_Night.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/366f5454-6c1e-441a-a965-3d9b6d55e342.png",
+          "mediaKind": "photo",
+          "label": "1_Option B_logo.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/366f5454-6c1e-441a-a965-3d9b6d55e342-preview.jpg",
+          "alt": "1_Option B_logo.png",
+          "width": 2752,
+          "height": 1536
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/b060556e-b416-42b6-a2e8-571ab3d00ef3.png",
+          "mediaKind": "photo",
+          "label": "C01.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/b060556e-b416-42b6-a2e8-571ab3d00ef3-preview.jpg",
+          "alt": "C01.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/767eff4e-9b94-4214-bb84-0d9a2fd9e25a.png",
+          "mediaKind": "photo",
+          "label": "C02.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/767eff4e-9b94-4214-bb84-0d9a2fd9e25a-preview.jpg",
+          "alt": "C02.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/392303ea-27dc-4486-8ca7-7bf11d9b81e4.png",
+          "mediaKind": "photo",
+          "label": "C03.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/392303ea-27dc-4486-8ca7-7bf11d9b81e4-preview.jpg",
+          "alt": "C03.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1b20d638-c9f0-4fb0-941c-2ce04ae7e5a5.png",
+          "mediaKind": "photo",
+          "label": "C04.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1b20d638-c9f0-4fb0-941c-2ce04ae7e5a5-preview.jpg",
+          "alt": "C04.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/2c7faef0-05ed-4556-b93b-16752afe04a8.png",
+          "mediaKind": "photo",
+          "label": "C05.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/2c7faef0-05ed-4556-b93b-16752afe04a8-preview.jpg",
+          "alt": "C05.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/babe37ed-6adc-49d2-aa22-ba08614e5bb0.png",
+          "mediaKind": "photo",
+          "label": "C06.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/babe37ed-6adc-49d2-aa22-ba08614e5bb0-preview.jpg",
+          "alt": "C06.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/19efd4a1-ec9b-4379-92ef-65964c29ac5a.png",
+          "mediaKind": "photo",
+          "label": "C07.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/19efd4a1-ec9b-4379-92ef-65964c29ac5a-preview.jpg",
+          "alt": "C07.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/6432a2bf-0323-49f5-83c4-8bfeb9bc0259.png",
+          "mediaKind": "photo",
+          "label": "C08.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/6432a2bf-0323-49f5-83c4-8bfeb9bc0259-preview.jpg",
+          "alt": "C08.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1024a4d0-74ff-489e-9632-9d6f01131d13.png",
+          "mediaKind": "photo",
+          "label": "C09.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1024a4d0-74ff-489e-9632-9d6f01131d13-preview.jpg",
+          "alt": "C09.png",
+          "width": 2304,
+          "height": 1296
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/3c6c14c2-763a-4461-9e1f-779fe33a2c9b.png",
+          "mediaKind": "photo",
+          "label": "C10.png",
+          "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/3c6c14c2-763a-4461-9e1f-779fe33a2c9b-preview.jpg",
+          "alt": "C10.png",
+          "width": 2304,
+          "height": 1296
+        }
+      ]
     }
   },
   "additions": [
@@ -2697,6 +2881,16 @@
       "title": "Grand Hyatt 2026/25  Festive",
       "year": "2026",
       "cinema": "c1",
+      "description": "",
+      "hidden": false,
+      "media": [],
+      "story": null
+    },
+    {
+      "id": "owner-93718646-fd5b-4d77-be68-40865b3ece55",
+      "title": "YSL Spinning Club 2027",
+      "year": "2027",
+      "cinema": "c2",
       "description": "",
       "hidden": false,
       "media": [],
@@ -3486,6 +3680,699 @@
         "mediaKind": "photo",
         "width": 1365,
         "height": 2048
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/b060556e-b416-42b6-a2e8-571ab3d00ef3.png",
+        "mediaKind": "photo",
+        "label": "C01.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/b060556e-b416-42b6-a2e8-571ab3d00ef3-preview.jpg",
+        "alt": "C01.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/767eff4e-9b94-4214-bb84-0d9a2fd9e25a.png",
+        "mediaKind": "photo",
+        "label": "C02.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/767eff4e-9b94-4214-bb84-0d9a2fd9e25a-preview.jpg",
+        "alt": "C02.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/392303ea-27dc-4486-8ca7-7bf11d9b81e4.png",
+        "mediaKind": "photo",
+        "label": "C03.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/392303ea-27dc-4486-8ca7-7bf11d9b81e4-preview.jpg",
+        "alt": "C03.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1b20d638-c9f0-4fb0-941c-2ce04ae7e5a5.png",
+        "mediaKind": "photo",
+        "label": "C04.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1b20d638-c9f0-4fb0-941c-2ce04ae7e5a5-preview.jpg",
+        "alt": "C04.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/2c7faef0-05ed-4556-b93b-16752afe04a8.png",
+        "mediaKind": "photo",
+        "label": "C05.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/2c7faef0-05ed-4556-b93b-16752afe04a8-preview.jpg",
+        "alt": "C05.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/babe37ed-6adc-49d2-aa22-ba08614e5bb0.png",
+        "mediaKind": "photo",
+        "label": "C06.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/babe37ed-6adc-49d2-aa22-ba08614e5bb0-preview.jpg",
+        "alt": "C06.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/19efd4a1-ec9b-4379-92ef-65964c29ac5a.png",
+        "mediaKind": "photo",
+        "label": "C07.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/19efd4a1-ec9b-4379-92ef-65964c29ac5a-preview.jpg",
+        "alt": "C07.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/6432a2bf-0323-49f5-83c4-8bfeb9bc0259.png",
+        "mediaKind": "photo",
+        "label": "C08.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/6432a2bf-0323-49f5-83c4-8bfeb9bc0259-preview.jpg",
+        "alt": "C08.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1024a4d0-74ff-489e-9632-9d6f01131d13.png",
+        "mediaKind": "photo",
+        "label": "C09.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1024a4d0-74ff-489e-9632-9d6f01131d13-preview.jpg",
+        "alt": "C09.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/3c6c14c2-763a-4461-9e1f-779fe33a2c9b.png",
+        "mediaKind": "photo",
+        "label": "C10.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/3c6c14c2-763a-4461-9e1f-779fe33a2c9b-preview.jpg",
+        "alt": "C10.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ee301f17-fbd1-41f1-9b35-847716551134.png",
+        "mediaKind": "photo",
+        "label": "1_Day_Logo Option.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ee301f17-fbd1-41f1-9b35-847716551134-preview.jpg",
+        "alt": "1_Day_Logo Option.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/366f5454-6c1e-441a-a965-3d9b6d55e342.png",
+        "mediaKind": "photo",
+        "label": "1_Option B_logo.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/366f5454-6c1e-441a-a965-3d9b6d55e342-preview.jpg",
+        "alt": "1_Option B_logo.png",
+        "width": 2752,
+        "height": 1536
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1f181d93-bc50-4fb0-8630-6a6363bde478.png",
+        "mediaKind": "photo",
+        "label": "3.5_Night.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1f181d93-bc50-4fb0-8630-6a6363bde478-preview.jpg",
+        "alt": "3.5_Night.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/cf9a7dfd-7932-43f5-8ecc-d4924b340333.png",
+        "mediaKind": "photo",
+        "label": "5_Day.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/cf9a7dfd-7932-43f5-8ecc-d4924b340333-preview.jpg",
+        "alt": "5_Day.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1ef06530-86b1-4f55-9e04-c34d6d62db14.png",
+        "mediaKind": "photo",
+        "label": "7.2_Night.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/1ef06530-86b1-4f55-9e04-c34d6d62db14-preview.jpg",
+        "alt": "7.2_Night.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/9da06404-71e5-494f-8372-a7232d35d3f5.png",
+        "mediaKind": "photo",
+        "label": "3.2_Day.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/9da06404-71e5-494f-8372-a7232d35d3f5-preview.jpg",
+        "alt": "3.2_Day.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/fb93c1eb-0c48-471a-aaa9-d21d7aa03ddc.png",
+        "mediaKind": "photo",
+        "label": "2_Day.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/fb93c1eb-0c48-471a-aaa9-d21d7aa03ddc-preview.jpg",
+        "alt": "2_Day.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ad9f6afe-81a6-4c23-86fb-2b85dfc3d87d.png",
+        "mediaKind": "photo",
+        "label": "3.1_Day.png",
+        "thumbnail": "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ad9f6afe-81a6-4c23-86fb-2b85dfc3d87d-preview.jpg",
+        "alt": "3.1_Day.png",
+        "width": 2304,
+        "height": 1296
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1iXa3HQmT5YLpRg5zEjW1-COcA5h4x8-G.jpg",
+        "mediaKind": "graphic",
+        "label": "Invitation Card of Peak Galleria ",
+        "thumbnail": "assets/imported/graphics/graphics/1iXa3HQmT5YLpRg5zEjW1-COcA5h4x8-G-thumb.jpg",
+        "width": 1054,
+        "height": 527
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1hRrcmESEcQdpO3wi3HWlKQfwigx51VCH.jpg",
+        "mediaKind": "graphic",
+        "label": "HK Computer & Communications Festival Logo",
+        "thumbnail": "assets/imported/graphics/graphics/1hRrcmESEcQdpO3wi3HWlKQfwigx51VCH-thumb.jpg",
+        "width": 769,
+        "height": 409
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1ysLXMys4gPa74khUF_l4poB3xlJTKyog.jpg",
+        "mediaKind": "graphic",
+        "label": "SAKE Pavilion @ Logo",
+        "thumbnail": "assets/imported/graphics/graphics/1ysLXMys4gPa74khUF_l4poB3xlJTKyog-thumb.jpg",
+        "width": 541,
+        "height": 559
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1zaZpHpvehoBG5YGe_1Xo-SAqSRMmlNmk.jpg",
+        "mediaKind": "graphic",
+        "label": "Fashion Web Banner",
+        "thumbnail": "assets/imported/graphics/graphics/1zaZpHpvehoBG5YGe_1Xo-SAqSRMmlNmk-thumb.jpg",
+        "width": 565,
+        "height": 891
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/11kb4gFpJyj4kUaGwaFLhGq44803cb-G7.jpg",
+        "mediaKind": "graphic",
+        "label": "HKTB - HK Event at SIAM",
+        "thumbnail": "assets/imported/graphics/graphics/11kb4gFpJyj4kUaGwaFLhGq44803cb-G7-thumb.jpg",
+        "width": 1482,
+        "height": 935
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1z5cvlWuF0xZXBicUHU_jVo7St4Gms_ch.jpg",
+        "mediaKind": "graphic",
+        "label": "ullambana festival @ Hand Draw",
+        "thumbnail": "assets/imported/graphics/graphics/1z5cvlWuF0xZXBicUHU_jVo7St4Gms_ch-thumb.jpg",
+        "width": 1482,
+        "height": 982
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1rn38oLfXzXsy0obt2pS1-GpL7dIc_YAX.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz - MBHK - CLA BEV Launch_Airside_Graphics_4.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1rn38oLfXzXsy0obt2pS1-GpL7dIc_YAX-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1J2EvShfMZfXUWkDIjkp0EehmyHb4a7Xk.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz - MBHK - CLA BEV Launch_Airside_Graphics_3.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1J2EvShfMZfXUWkDIjkp0EehmyHb4a7Xk-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1EDOhPs556CKYzCTzwXgwxWhBAsrYEWMp.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz - MBHK - CLA BEV Launch_Airside_Graphics_1.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1EDOhPs556CKYzCTzwXgwxWhBAsrYEWMp-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1t2UWMZzkxk7DjnpGqCWhMpdtqFFskOmi.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz - MBHK - CLA BEV Launch_Airside_Graphics_2.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1t2UWMZzkxk7DjnpGqCWhMpdtqFFskOmi-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1ZHDsxqA5i1SyjbbiBFu72kB6nnzLGfwN.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz - MBHK - CLA BEV Launch_Key Visual_B.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1ZHDsxqA5i1SyjbbiBFu72kB6nnzLGfwN-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/13_k8z1rGkcgkP68GTRId-xHvW3LGzNgK.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz - MBHK - CLA BEV Launch_Key Visual_A.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/13_k8z1rGkcgkP68GTRId-xHvW3LGzNgK-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1Kdh6AoHqDQ4NRPE1GRKRCI118AX81MMP.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes AMG GT 63 4MATIC+ Coupe Launch_CDROM_NFC_02.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1Kdh6AoHqDQ4NRPE1GRKRCI118AX81MMP-thumb.jpg",
+        "width": 468,
+        "height": 468
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1oWFA1mId02A1ASVKMg6TvwGbpZqpyd0w.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes AMG GT 63 4MATIC+ Coupe Launch_KV_B_02.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1oWFA1mId02A1ASVKMg6TvwGbpZqpyd0w-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1ZJNnkU_zQ2uxg8mQEfdRPyWIZ06dxJKD.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes AMG GT 63 4MATIC+ Coupe Launch_KV_A_03.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1ZJNnkU_zQ2uxg8mQEfdRPyWIZ06dxJKD-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1sHp8a5qi3uYrNwh5moHWcGHtj2FVmZH-.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes AMG GT 63 4MATIC+ Coupe Launch_KV_B_01.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1sHp8a5qi3uYrNwh5moHWcGHtj2FVmZH--thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1YlEQiepga19P1UlANbZeKu5oAo_MWSSS.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes AMG GT 63 4MATIC+ Coupe Launch_KV_A_01.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1YlEQiepga19P1UlANbZeKu5oAo_MWSSS-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/13kGUTILy1cCkxKnZSz5Z-pRl4vHRa0PC.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes AMG GT 63 4MATIC+ Coupe Launch_KV_A_02.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/13kGUTILy1cCkxKnZSz5Z-pRl4vHRa0PC-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1vWawbA2MTUNFbTRziVtobyv9orQ0AlpR.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes AMG GT 63 4MATIC+ Coupe Launch_KV-02.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1vWawbA2MTUNFbTRziVtobyv9orQ0AlpR-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1In1BAsM1rICwL65ND4eekBHgcd5trPOH.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes AMG GT 63 4MATIC+ Coupe Launch_KV-03.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1In1BAsM1rICwL65ND4eekBHgcd5trPOH-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1bNYYVKgxeW05Er2m8kY52uJ4u8HgLQF-.jpg",
+        "mediaKind": "graphic",
+        "label": "Bottle Stopper.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1bNYYVKgxeW05Er2m8kY52uJ4u8HgLQF--thumb.jpg",
+        "width": 1000,
+        "height": 1000
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1codn6ni94NK_f55rUKdJQnY1qBXusNMa.jpg",
+        "mediaKind": "graphic",
+        "label": "Magnet-Power-Bank.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1codn6ni94NK_f55rUKdJQnY1qBXusNMa-thumb.jpg",
+        "width": 1658,
+        "height": 2192
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1U27iR56aT1rJ-zQs0V-dFkfkThIEhYlw.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz - G-Class & SUV Tange Driving Event_KV_1.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1U27iR56aT1rJ-zQs0V-dFkfkThIEhYlw-thumb.jpg",
+        "width": 2400,
+        "height": 1295
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1EtCn9T-mA_fOMPqzCWETT2zjjC-9PPlL.jpg",
+        "mediaKind": "graphic",
+        "label": "Magnet Card Holder.webp",
+        "thumbnail": "assets/imported/graphics/graphics/1EtCn9T-mA_fOMPqzCWETT2zjjC-9PPlL-thumb.jpg",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/10MlIwAe-PdEJ8v7nHCYExqGfunLIdZ7A.jpg",
+        "mediaKind": "graphic",
+        "label": "Crew-Pass.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/10MlIwAe-PdEJ8v7nHCYExqGfunLIdZ7A-thumb.jpg",
+        "width": 2400,
+        "height": 1620
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1H2ShtoQc9w-o9AGnLw2NTRCMSYzS4HNU.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes AMG GT 63 4MATIC+ Coupe Launch_KV-01.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1H2ShtoQc9w-o9AGnLw2NTRCMSYzS4HNU-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1kgHsziAIEztKxO3AvADKt13ap1YVX2iw.jpg",
+        "mediaKind": "graphic",
+        "label": "Community Fair_V3_1.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1kgHsziAIEztKxO3AvADKt13ap1YVX2iw-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/172S3Lqs27bC1OJkIlH-lvzTjJtg1LQuE.jpg",
+        "mediaKind": "graphic",
+        "label": "Community Fair_V3_4.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/172S3Lqs27bC1OJkIlH-lvzTjJtg1LQuE-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1eTuq3pH8XdafgFaDK_Vn4RLwsCyhT_Tf.jpg",
+        "mediaKind": "graphic",
+        "label": "Community Fair_V3_2.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1eTuq3pH8XdafgFaDK_Vn4RLwsCyhT_Tf-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1pqrSvpHXHzqszRF4Op5kU0V_Gltf60Wh.jpg",
+        "mediaKind": "graphic",
+        "label": "Community Fair_V3_3.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1pqrSvpHXHzqszRF4Op5kU0V_Gltf60Wh-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1cumvlffAtLq3WVsqGIDLPJtUL63LC7OB.jpg",
+        "mediaKind": "graphic",
+        "label": "1_CITIC Pacific Property_CNY 2024_Key Visual_1.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1cumvlffAtLq3WVsqGIDLPJtUL63LC7OB-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1bESn_6Nnp1weBN2ZRdPOnNgak90b_Bxn.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz Car Innovation Centre at KidZania_Game A_Part2(Window Tablet)_P7.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1bESn_6Nnp1weBN2ZRdPOnNgak90b_Bxn-thumb.jpg",
+        "width": 2400,
+        "height": 1500
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1TE024FhJ6INOwEzDJWcsG9ILzLd3BUk4.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz Car Innovation Centre at KidZania_Game A_Part2(Window Tablet)_P6.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1TE024FhJ6INOwEzDJWcsG9ILzLd3BUk4-thumb.jpg",
+        "width": 2400,
+        "height": 1500
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/15ibTCa_MJa_7x4urFUVjSFRehhvUcGMt.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Mercedes-Benz Car Innovation Centre at KidZania_Game A_Part2(Window Tablet)_P1.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/15ibTCa_MJa_7x4urFUVjSFRehhvUcGMt-thumb.jpg",
+        "width": 2400,
+        "height": 1500
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1CBHde85dDDhtRTyRvFLileL7OBwCkc9E.jpg",
+        "mediaKind": "graphic",
+        "label": "Wilson Group - Collecting Gifts Game_V6_4.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1CBHde85dDDhtRTyRvFLileL7OBwCkc9E-thumb.jpg",
+        "width": 1350,
+        "height": 2400
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1GdQOjpB2gntI36IAsU8tnt4S5Ojbh-er.jpg",
+        "mediaKind": "graphic",
+        "label": "Wilson Group - Collecting Gifts Game_V6_2.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1GdQOjpB2gntI36IAsU8tnt4S5Ojbh-er-thumb.jpg",
+        "width": 1350,
+        "height": 2400
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1OCPKeivipzyPCnj5P9kHiZVdB9WFFgWJ.jpg",
+        "mediaKind": "graphic",
+        "label": "Wilson Group - Collecting Gifts Game_V6_3.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1OCPKeivipzyPCnj5P9kHiZVdB9WFFgWJ-thumb.jpg",
+        "width": 1350,
+        "height": 2400
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1_qApcEbjXtdCvg06-zDIwS1gPqOidWhM.jpg",
+        "mediaKind": "graphic",
+        "label": "Wilson Group - Collecting Gifts Game_V6_1.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1_qApcEbjXtdCvg06-zDIwS1gPqOidWhM-thumb.jpg",
+        "width": 1350,
+        "height": 2400
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1GV23Jg3slrladhKY5QcRY6aFZUG_J9Vu.jpg",
+        "mediaKind": "graphic",
+        "label": "Bubuji_logo Design2_1.jpg",
+        "thumbnail": "assets/imported/graphics/graphics/1GV23Jg3slrladhKY5QcRY6aFZUG_J9Vu-thumb.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1dqFSPoMWzaLmxhoYyk5OJV5_hF_ZDe_g-page-1.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_ZF_Easter Item_Wireless Charger Packing_V4.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1dqFSPoMWzaLmxhoYyk5OJV5_hF_ZDe_g-page-1-thumb.jpg",
+        "width": 2400,
+        "height": 1526
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1BP_8Ea-b_NnOwBg_7OYaIdYH_S_F0myl-page-1.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Van Cleef & Arpels_Tram Model Production_Tram Design_A4.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1BP_8Ea-b_NnOwBg_7OYaIdYH_S_F0myl-page-1-thumb.jpg",
+        "width": 2400,
+        "height": 1697
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1tJ_EBbOwQX-ign3voYAS2YvRGYcSZ6a9-page-1.jpg",
+        "mediaKind": "graphic",
+        "label": "Bubuji_logo Design.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1tJ_EBbOwQX-ign3voYAS2YvRGYcSZ6a9-page-1-thumb.jpg",
+        "width": 2400,
+        "height": 1351
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1tJ_EBbOwQX-ign3voYAS2YvRGYcSZ6a9-page-2.jpg",
+        "mediaKind": "graphic",
+        "label": "Bubuji_logo Design.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1tJ_EBbOwQX-ign3voYAS2YvRGYcSZ6a9-page-2-thumb.jpg",
+        "width": 2400,
+        "height": 1351
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1tJ_EBbOwQX-ign3voYAS2YvRGYcSZ6a9-page-3.jpg",
+        "mediaKind": "graphic",
+        "label": "Bubuji_logo Design.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1tJ_EBbOwQX-ign3voYAS2YvRGYcSZ6a9-page-3-thumb.jpg",
+        "width": 2400,
+        "height": 1351
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1KUlsuancZYXNBJFoF64HYu6OksvivYzo-page-1.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Crew Tee 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1KUlsuancZYXNBJFoF64HYu6OksvivYzo-page-1-thumb.jpg",
+        "width": 2400,
+        "height": 1348
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1KUlsuancZYXNBJFoF64HYu6OksvivYzo-page-2.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Crew Tee 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1KUlsuancZYXNBJFoF64HYu6OksvivYzo-page-2-thumb.jpg",
+        "width": 2400,
+        "height": 1348
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1KUlsuancZYXNBJFoF64HYu6OksvivYzo-page-3.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Crew Tee 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1KUlsuancZYXNBJFoF64HYu6OksvivYzo-page-3-thumb.jpg",
+        "width": 2400,
+        "height": 1348
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1KUlsuancZYXNBJFoF64HYu6OksvivYzo-page-4.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Crew Tee 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1KUlsuancZYXNBJFoF64HYu6OksvivYzo-page-4-thumb.jpg",
+        "width": 2400,
+        "height": 1348
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/19EkAHkYrZ26nQ3JqtTyNxjgLA9RtPXTA-page-1.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Van Cleef & Arpels - L'ECOLE Branding leaflet_V1.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/19EkAHkYrZ26nQ3JqtTyNxjgLA9RtPXTA-page-1-thumb.jpg",
+        "width": 2400,
+        "height": 1201
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/19EkAHkYrZ26nQ3JqtTyNxjgLA9RtPXTA-page-2.jpg",
+        "mediaKind": "graphic",
+        "label": "AT_Van Cleef & Arpels - L'ECOLE Branding leaflet_V1.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/19EkAHkYrZ26nQ3JqtTyNxjgLA9RtPXTA-page-2-thumb.jpg",
+        "width": 2400,
+        "height": 1201
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-1.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Tote Bag 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-1-thumb.jpg",
+        "width": 2400,
+        "height": 1348
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-2.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Tote Bag 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-2-thumb.jpg",
+        "width": 2400,
+        "height": 1348
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-3.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Tote Bag 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-3-thumb.jpg",
+        "width": 2400,
+        "height": 1348
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-4.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Tote Bag 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-4-thumb.jpg",
+        "width": 2400,
+        "height": 1348
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-5.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Tote Bag 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/198C6MbHb6hz7-byEk916NWTjBxmaCuFI-page-5-thumb.jpg",
+        "width": 2400,
+        "height": 1348
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1jMqXwQzfaE5mJNckRPp0WMvUDQJ54gJY-page-1.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Zip Hoddie 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1jMqXwQzfaE5mJNckRPp0WMvUDQJ54gJY-page-1-thumb.jpg",
+        "width": 2400,
+        "height": 1697
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/graphics/graphics/1jMqXwQzfaE5mJNckRPp0WMvUDQJ54gJY-page-2.jpg",
+        "mediaKind": "graphic",
+        "label": "AT Events Zip Hoddie 2023.pdf",
+        "thumbnail": "assets/imported/graphics/graphics/1jMqXwQzfaE5mJNckRPp0WMvUDQJ54gJY-page-2-thumb.jpg",
+        "width": 2400,
+        "height": 1697
       }
     ],
     "removed": [
@@ -3529,14 +4416,16 @@
       "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-1598fcef-a1ff-4378-9e11-d8ea25b360e9/5f572ece-f371-43db-8ff9-7c69a0edae74.jpg",
       "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/1-3cUKo9TawuDZ_Vyydn4cVvIVQUl_3QP-54571e99c1-v27.jpg",
       "https://github.com/ankertam-cyber/anker-portfolio/releases/download/portfolio-media-v1/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5-39f9930cc1536bbabc4c.mp4",
-      "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5.mp4"
+      "assets/portfolio/1n04gvbm6RQ8Jskp3ixGfLvlIgFslv8td/drive-1lI68opSN-xw0f6Z4Owy8YOXQMLLHglV5.mp4",
+      "https://raw.githubusercontent.com/ankertam-cyber/anker-portfolio/main/media-uploads/owner-93718646-fd5b-4d77-be68-40865b3ece55/ef6ebfae-dde4-4a57-8a85-52031aa5674b.png"
     ]
   },
-  "revision": "c312f389-6a65-465b-bd9b-29fbeca198c5",
-  "updatedAt": "2026-12-31T19:33:57.585Z",
+  "revision": "3d17e2ce-668f-47d9-b64b-e0d3ceec167b",
+  "updatedAt": "2026-12-31T19:45:45.356Z",
   "deletedProjects": [
     "1z8XMURUgG1cxku1PTLGmKlnaxkWjYvAr",
-    "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW"
+    "1vGo1eGUlxBPt8KllZRVXb7iOA1sL7HsW",
+    "graphics"
   ],
   "comparisons": [
     {
