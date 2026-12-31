@@ -13,19 +13,6 @@ aside{left:50%;transform:translateX(-50%)}
 article.lit{box-shadow:0 0 0 2px #def3ff,0 0 18px #bdeaff,0 0 38px #5598daaa}
 @media(max-width:700px){main{padding-block:6vw}}
 
-/* The lamp grazes the upper silver lip and falls off across the print. */
-article::before{
- content:"";position:absolute;pointer-events:none;left:4%;right:4%;top:-23px;height:42px;
- background:radial-gradient(ellipse at 50% 73%,#e9f1ff55 0%,#dce8fa20 35%,transparent 70%);
-}
-article::after{
- content:"";position:absolute;pointer-events:none;top:0;left:14%;right:14%;height:2px;
- background:linear-gradient(90deg,transparent,#e4edf8aa 32%,#fff 50%,#e4edf8aa 68%,transparent);
- box-shadow:0 1px 8px #e0eaff55;
-}
-figure::after{
- background:radial-gradient(ellipse 88% 72% at 50% -14%,rgba(255,252,246,.28),rgba(240,246,255,.07) 54%,transparent 90%);
-}
 .rail-arrow{display:none}
 @media(min-width:701px){
  main{display:flex;gap:clamp(20px,2vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6%;padding:28px 6% 44px;scrollbar-width:none}
