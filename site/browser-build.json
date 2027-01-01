@@ -1,6 +1,6 @@
 {
-  "entry": "browser-app.b5138dd94f04.js",
-  "sha256": "b5138dd94f04d3531e3824f87ec14667c7fd0f7d3f542b1786975c88cfb93b4d",
+  "entry": "browser-app.ad601960645a.js",
+  "sha256": "ad601960645a3620018d390733552b1baa5cc0188a442efcdcab88b201a607cc",
   "modules": [
     "app.mjs",
     "film-channels.mjs",

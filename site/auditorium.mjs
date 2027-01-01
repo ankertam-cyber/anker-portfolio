@@ -9,7 +9,7 @@ const scene=stage.getContext('2d'),base=new Image(),chair=new Image(),video=root
 stage.setAttribute('aria-hidden','true');stage.style.cssText='position:absolute;top:0;left:0;width:1008px;height:567px;transform-origin:0 0;pointer-events:none';
 c.before(stage);c.style.cssText='position:relative;background:transparent;pointer-events:none';
 let embedded;let poster;let composed=false;
-let viewSeat=2,viewColumn=2,anim=0,standing=0,lean=0;
+let viewSeat=2,viewColumn=2,anim=0,standing=0,lean=0,screenScale=1;
 const outline=new Path2D('M11 143 C10 103 4 66 14 41 C24 10 52 3 113 4 C174 3 214 7 230 32 C242 50 245 96 251 143 Z');
 let arrivalLean=1,arrivalHeight=0;function draw(){
  if(!base.naturalWidth)return;
@@ -27,7 +27,7 @@ let arrivalLean=1,arrivalHeight=0;function draw(){
  const [lx,ly]=screenPoint(280,84),[rx,ry]=screenPoint(721,84);
  const leftScale=(screenPoint(280,279)[1]-ly)/195;
  const rightScale=(screenPoint(721,279)[1]-ry)/195;
- const q=leftScale/rightScale,g=(q-1)/441,k=c.clientWidth/960;
+ const q=leftScale/rightScale,g=(q-1)/441,k=screenScale;
  video.style.transform='matrix3d('+[(rx*q-lx)/441*k,(ry*q-ly)/441*k,0,g,0,leftScale*k,0,0,0,0,1,0,lx*k,ly*k,0,1].join(',')+')';
  if(embedded)embedded.style.transform=video.style.transform;
  if(poster)poster.style.transform=video.style.transform;
@@ -42,6 +42,7 @@ let arrivalLean=1,arrivalHeight=0;function draw(){
      ctx.clip(outline);ctx.drawImage(chair,0,0);const velvet=ctx.createLinearGradient(0,75,0,143);velvet.addColorStop(0,'transparent');velvet.addColorStop(1,'#060a10');ctx.fillStyle=velvet;ctx.fillRect(0,75,252,68);ctx.restore()}}
 }
 function transition(n){
+   screenScale=c.clientWidth/960;
    let start;
    const reduce=!getMotion();
    cancelAnimationFrame(anim);viewSeat=n;viewColumn=n%6;standing=reduce?0:1;lean=0;
@@ -68,9 +69,18 @@ function transition(n){
  video.onerror=()=>{if(root.open&&video.getAttribute('src')){video.hidden=true;watch.textContent='Retry film'}};
  back.onclick=()=>root.close();
  root.addEventListener('close',()=>{revision++;embedded?.remove();embedded=null;cancelAnimationFrame(anim);video.pause();video.removeAttribute('src');video.load();video.hidden=true;document.body.classList.remove('cinema-in-seat');trigger?.focus({preventScroll:true})});
- window.addEventListener('resize',()=>{if(root.open)draw()});
+ window.addEventListener('resize',()=>{if(root.open){screenScale=c.clientWidth/960;draw()}});
  base.onload=()=>{if(root.open)transition(current.index)};
  chair.onload=()=>{if(root.open)draw()};
+ const seatMap=document.getElementById('cinema-map');
+ if(seatMap){
+   const warmup=new IntersectionObserver(entries=>{
+     if(!entries.some(entry=>entry.isIntersecting))return;
+     if(!base.src){base.src='auditorium-stage.jpg';chair.src='velvet-back.png'}
+     warmup.disconnect();
+   },{rootMargin:'400px'});
+   warmup.observe(seatMap);
+ }
  return function open(item,seatButton){
    const switching=root.open;
    if(switching){embedded?.remove();embedded=null;video.pause();video.removeAttribute('src');video.load()}

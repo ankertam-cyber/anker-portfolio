@@ -1,9 +1,9 @@
 import {DRAFT_KEY,emptyContent,applyContent} from './content-model.mjs';
 import {ownerUploads,uploadedImageSource} from './upload-store.mjs';
 import {previewUploadedEntries} from './photo-upload.mjs';
-export async function loadOwnerContent(entries){
+export async function loadOwnerContent(entries,initialResponse){
  let content;
- const response=await fetch('content.json?read='+Date.now(),{cache:'no-store'});if(response.status===404)content=emptyContent();else{if(!response.ok)throw Error('Website content unavailable');content=await response.json();}
+ const response=initialResponse||await fetch('content.json?read='+Date.now(),{cache:'no-store'});if(response.status===404)content=emptyContent();else{if(!response.ok)throw Error('Website content unavailable');content=await response.json();}
  const preview=new URLSearchParams(location.search).get('owner-preview')==='1';
  if(preview){
   document.documentElement.dataset.ownerPreview='true';
